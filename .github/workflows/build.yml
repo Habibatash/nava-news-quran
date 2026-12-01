@@ -50,6 +50,7 @@ jobs:
               'android.permission.MODIFY_AUDIO_SETTINGS',
               'android.permission.ACCESS_NETWORK_STATE',
               'android.permission.CHANGE_NETWORK_STATE',
+              'android.permission.INTERNET',
           ]
           for permission in permissions:
               node = f'<uses-permission android:name="{permission}" />'
