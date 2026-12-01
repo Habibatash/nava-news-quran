@@ -36,6 +36,19 @@ jobs:
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
       - name: Remove Flutter sample widget test
         run: rm -f test/widget_test.dart
+      - name: Add iOS photo library usage message
+        if: runner.os == 'macOS'
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          path = Path('ios/Runner/Info.plist')
+          with path.open('rb') as file:
+              data = plistlib.load(file)
+          data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
+          with path.open('wb') as file:
+              plistlib.dump(data, file)
+          PY
       - name: Resolve packages
         run: flutter pub get
       - name: Generate NAVA launcher icons
