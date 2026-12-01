@@ -34,6 +34,37 @@ jobs:
           cache: true
       - name: Generate Android and iOS platform projects
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
+      - name: Configure Android Supabase authentication deep link
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          path = Path('android/app/src/main/AndroidManifest.xml')
+          text = path.read_text()
+          if 'android:scheme="com.nava.newsapp"' not in text:
+              activity = re.search(
+                  r'<activity\b(?=[^>]*android:name="[^"]*MainActivity")[^>]*>',
+                  text,
+                  flags=re.DOTALL,
+              )
+              if activity is None:
+                  raise SystemExit('MainActivity was not found in AndroidManifest.xml')
+              closing = text.find('</activity>', activity.end())
+              if closing < 0:
+                  raise SystemExit('MainActivity closing tag was not found')
+              intent_filter = '''
+                  <intent-filter>
+                      <action android:name="android.intent.action.VIEW" />
+                      <category android:name="android.intent.category.DEFAULT" />
+                      <category android:name="android.intent.category.BROWSABLE" />
+                      <data android:scheme="com.nava.newsapp" android:host="auth-callback" />
+                  </intent-filter>
+          '''
+              text = text[:closing] + intent_filter + text[closing:]
+              path.write_text(text)
+          PY
       - name: Remove Flutter sample widget test
         run: rm -f test/widget_test.dart
       - name: Set Android audio permissions and minimum SDK
@@ -153,6 +184,14 @@ jobs:
               data = plistlib.load(file)
           data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
           data['NSMicrophoneUsageDescription'] = 'NAVA uses the microphone for voice messages and one-to-one audio calls.'
+          callback = {
+              'CFBundleURLName': 'com.nava.nava-news-quran.auth',
+              'CFBundleTypeRole': 'Editor',
+              'CFBundleURLSchemes': ['com.nava.newsapp'],
+          }
+          url_types = data.setdefault('CFBundleURLTypes', [])
+          if not any('com.nava.newsapp' in item.get('CFBundleURLSchemes', []) for item in url_types):
+              url_types.append(callback)
           with path.open('wb') as file:
               plistlib.dump(data, file)
           PY

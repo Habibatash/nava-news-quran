@@ -66,6 +66,15 @@ where user_id = 'YOUR_AUTH_USER_UUID';
 
 د لیدنو شمېر د یوه اپ نصب لپاره د هر خبر یوه لیدنه په هره UTC ورځ حسابوي؛ IP پته، برېښنالیک او د کارونکي نوم د کتنو لپاره نه ساتل کېږي. د حذف عمل د تایید کړکۍ لري او تړلې تبصرې/لایکونه د ډیټابېس له cascade سره لرې کېږي.
 
+### د ایمیل تایید او د موبایل Deep Link
+- د NAVA د تایید callback: `com.nava.newsapp://auth-callback/`.
+- په Supabase Dashboard کې Authentication → URL Configuration ته لاړ شئ.
+- `Site URL` په `com.nava.newsapp://auth-callback/` واړوئ؛ په `Redirect URLs` کې هم عین callback اضافه کړئ.
+- په Android کې د `com.nava.newsapp://auth-callback/` scheme/host د Build Workflow له لارې MainActivity ته ثبتېږي؛ په iOS کې په Info.plist کې URL Scheme ثبتېږي.
+- `supabase_flutter` د callback لینک داخلي اداره کوي او د auth session بدلونونه خپروي؛ د مدیر پاڼه همدغه بدلون ته غوږ نیسي.
+- د Site URL له بدلولو وروسته نوی invitation email ولېږئ. مخکې لېږل شوي لینکونه ښايي لا هم پخوانی `localhost:3000` redirect ولري.
+- که د Auth ایمیل template په لاس بدل شوی وي او لینک کې `{{ .SiteURL }}` مستقیم کاروي، د redirect هدف لپاره د Supabase د لارښود مطابق `{{ .RedirectTo }}` وکاروئ.
+
 ## د قرآن کریم ماډیول
 
 - د ۱۱۴ سورتونو فهرست له AlQuranCloud API څخه ترلاسه کېږي.

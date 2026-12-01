@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,13 +19,30 @@ class AdminScreen extends StatefulWidget {
 class _AdminScreenState extends State<AdminScreen> {
   final AdminRepository _repository = AdminRepository();
   Future<String>? _roleFuture;
+  StreamSubscription<AuthState>? _authSubscription;
 
   @override
   void initState() {
     super.initState();
-    if (AppConfig.supabaseInitialized && _repository.currentUser != null) {
-      _roleFuture = _repository.currentRole();
+    if (AppConfig.supabaseInitialized) {
+      if (_repository.currentUser != null) {
+        _roleFuture = _repository.currentRole();
+      }
+      // Supabase Flutter processes the incoming native callback and emits the
+      // authenticated session here, including when NAVA was already open.
+      _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((state) {
+        if (!mounted) return;
+        setState(() {
+          _roleFuture = state.session == null ? null : _repository.currentRole();
+        });
+      });
     }
+  }
+
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
   }
 
   void _refreshRole() {
