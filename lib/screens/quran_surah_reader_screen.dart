@@ -91,7 +91,6 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
           sources,
           initialIndex: index,
           initialPosition: Duration.zero,
-          useLazyPreparation: true,
         );
         _preparedSurahNumber = content.surah.number;
       } else {

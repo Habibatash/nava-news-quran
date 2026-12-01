@@ -38,7 +38,7 @@ class QuranSurah {
       englishName: englishName,
       englishMeaning: meaning,
       numberOfAyahs: count,
-      revelationType: revelation,
+      revelationType: revelation!,
     );
   }
 }
