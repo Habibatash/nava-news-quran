@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../app/app_config.dart';
-import '../../l10n/chat_strings.dart';
+import 'chat_strings.dart';
 import '../../widgets/empty_state.dart';
 import 'chat_conversation_screen.dart';
 import 'chat_models.dart';

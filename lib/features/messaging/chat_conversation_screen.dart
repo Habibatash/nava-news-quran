@@ -6,7 +6,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
-import '../../l10n/chat_strings.dart';
+import 'chat_strings.dart';
 import 'audio_call_screen.dart';
 import 'audio_call_service.dart';
 import 'chat_models.dart';

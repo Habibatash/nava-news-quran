@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/chat_strings.dart';
+import 'chat_strings.dart';
 import 'audio_call_service.dart';
 
 class AudioCallScreen extends StatefulWidget {
