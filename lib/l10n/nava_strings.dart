@@ -10,6 +10,7 @@ class NavaStrings {
 
   static const Map<String, Map<String, String>> _values = {
     'ps': {
+      'messages': 'پیغامونه',
       'like': 'لایک', 'liked': 'لایک شو', 'comments': 'تبصرې', 'write_comment': 'خپله تبصره ولیکئ...', 'send_comment': 'تبصره ولېږئ', 'comment_pending': 'تبصره مو ولېږل شوه؛ د خپرېدو لپاره به وکتل شي.', 'login_to_interact': 'د لایک او تبصرې لپاره لومړی ننوتل اړین دي.', 'no_comments': 'تر اوسه تبصره نشته.', 'share_story': 'خبر شریک کړئ', 'social_error': 'دا کړنه ترسره نه شوه؛ بیا هڅه وکړئ.', 'reader': 'لوستونکی',
       'app_name': 'NAVA', 'home': 'کور', 'categories': 'کټګورۍ', 'quran': 'قرآن',
       'settings': 'تنظیمات', 'latest': 'وروستي خبرونه', 'featured': 'ځانګړي خبرونه',
@@ -33,6 +34,7 @@ class NavaStrings {
       'quran_accuracy_note': 'د قرآن کریم د متن او تلاوت د کره‌والي لپاره به د سرچینې نوم، د قاري معلومات او د غږیز فایل لینک له ازموینې وروسته ثبت شي.',
     },
     'fa': {
+      'messages': 'پیام‌ها',
       'like': 'پسندیدن', 'liked': 'پسندیده شد', 'comments': 'دیدگاه‌ها', 'write_comment': 'دیدگاه خود را بنویسید...', 'send_comment': 'ارسال دیدگاه', 'comment_pending': 'دیدگاه شما ارسال شد و پیش از نمایش بررسی می‌شود.', 'login_to_interact': 'برای پسندیدن و دیدگاه گذاشتن ابتدا وارد شوید.', 'no_comments': 'هنوز دیدگاهی ثبت نشده است.', 'share_story': 'اشتراک‌گذاری خبر', 'social_error': 'این کار انجام نشد؛ دوباره تلاش کنید.', 'reader': 'خواننده',
       'app_name': 'NAVA', 'home': 'خانه', 'categories': 'دسته‌بندی‌ها', 'quran': 'قرآن',
       'settings': 'تنظیمات', 'latest': 'آخرین خبرها', 'featured': 'خبرهای ویژه',
@@ -56,6 +58,7 @@ class NavaStrings {
       'quran_accuracy_note': 'برای اطمینان از درستی متن و تلاوت قرآن، نام منبع، اطلاعات قاری و لینک صوتی پس از بررسی ثبت می‌شود.',
     },
     'en': {
+      'messages': 'Messages',
       'like': 'Like', 'liked': 'Liked', 'comments': 'Comments', 'write_comment': 'Write a comment...', 'send_comment': 'Post comment', 'comment_pending': 'Your comment was sent for review before publication.', 'login_to_interact': 'Please sign in to like or comment.', 'no_comments': 'No comments yet.', 'share_story': 'Share story', 'social_error': 'Could not complete this action. Please try again.', 'reader': 'Reader',
       'app_name': 'NAVA', 'home': 'Home', 'categories': 'Categories', 'quran': 'Quran',
       'settings': 'Settings', 'latest': 'Latest news', 'featured': 'Featured stories',
@@ -79,6 +82,7 @@ class NavaStrings {
       'quran_accuracy_note': 'The source name, reciter details, and audio link will be recorded after accuracy and availability checks.',
     },
     'ar': {
+      'messages': 'الرسائل',
       'like': 'إعجاب', 'liked': 'تم الإعجاب', 'comments': 'التعليقات', 'write_comment': 'اكتب تعليقك...', 'send_comment': 'إرسال التعليق', 'comment_pending': 'تم إرسال تعليقك للمراجعة قبل النشر.', 'login_to_interact': 'يرجى تسجيل الدخول للإعجاب أو التعليق.', 'no_comments': 'لا توجد تعليقات بعد.', 'share_story': 'مشاركة الخبر', 'social_error': 'تعذر تنفيذ هذا الإجراء. حاول مرة أخرى.', 'reader': 'قارئ',
       'app_name': 'NAVA', 'home': 'الرئيسية', 'categories': 'التصنيفات', 'quran': 'القرآن',
       'settings': 'الإعدادات', 'latest': 'أحدث الأخبار', 'featured': 'أخبار مميزة',

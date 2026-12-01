@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
 import '../l10n/nava_strings.dart';
+import '../features/messaging/chat_inbox_screen.dart';
 import 'categories_screen.dart';
 import 'home_screen.dart';
 import 'quran_screen.dart';
@@ -26,6 +27,7 @@ class _AppShellState extends State<AppShell> {
       const HomeScreen(),
       const CategoriesScreen(),
       const QuranScreen(),
+      const ChatInboxScreen(),
       SettingsScreen(controller: widget.controller),
     ];
 
@@ -49,6 +51,11 @@ class _AppShellState extends State<AppShell> {
             icon: const Icon(Icons.menu_book_outlined),
             selectedIcon: const Icon(Icons.menu_book_rounded),
             label: strings.get('quran'),
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.forum_outlined),
+            selectedIcon: const Icon(Icons.forum_rounded),
+            label: strings.get('messages'),
           ),
           NavigationDestination(
             icon: const Icon(Icons.tune_outlined),

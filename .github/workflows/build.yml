@@ -36,18 +36,32 @@ jobs:
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
       - name: Remove Flutter sample widget test
         run: rm -f test/widget_test.dart
-      - name: Add iOS photo library usage message
-        if: runner.os == 'macOS'
+      - name: Set Android audio permissions and minimum SDK
+        shell: bash
         run: |
           python3 - <<'PY'
-          import plistlib
           from pathlib import Path
-          path = Path('ios/Runner/Info.plist')
-          with path.open('rb') as file:
-              data = plistlib.load(file)
-          data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
-          with path.open('wb') as file:
-              plistlib.dump(data, file)
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          if not manifest.exists():
+              raise SystemExit('Android manifest not found')
+          text = manifest.read_text()
+          permissions = [
+              'android.permission.RECORD_AUDIO',
+              'android.permission.MODIFY_AUDIO_SETTINGS',
+              'android.permission.ACCESS_NETWORK_STATE',
+              'android.permission.CHANGE_NETWORK_STATE',
+          ]
+          for permission in permissions:
+              node = f'<uses-permission android:name="{permission}" />'
+              if permission not in text:
+                  text = text.replace('<application', f'    {node}\\n    <application', 1)
+          manifest.write_text(text)
+          gradle = Path('android/app/build.gradle.kts')
+          if gradle.exists():
+              gradle_text = gradle.read_text()
+              gradle_text = gradle_text.replace(
+                  'minSdk = flutter.minSdkVersion', 'minSdk = 23')
+              gradle.write_text(gradle_text)
           PY
       - name: Disable crashing Android release lint detector
         if: runner.os == 'Linux'
@@ -113,6 +127,19 @@ jobs:
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
       - name: Remove Flutter sample widget test
         run: rm -f test/widget_test.dart
+      - name: Add iOS media privacy messages
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          path = Path('ios/Runner/Info.plist')
+          with path.open('rb') as file:
+              data = plistlib.load(file)
+          data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
+          data['NSMicrophoneUsageDescription'] = 'NAVA uses the microphone for voice messages and one-to-one audio calls.'
+          with path.open('wb') as file:
+              plistlib.dump(data, file)
+          PY
       - name: Resolve packages
         run: flutter pub get
       - name: Generate NAVA launcher icons

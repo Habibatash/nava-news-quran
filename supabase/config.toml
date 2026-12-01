@@ -1,0 +1,4 @@
+project_id = "nava-news-quran"
+
+[functions.nava-ice-servers]
+verify_jwt = true
