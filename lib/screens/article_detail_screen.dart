@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -8,6 +10,7 @@ import '../app/app_config.dart';
 import '../l10n/nava_strings.dart';
 import '../models/news_article.dart';
 import '../services/social_repository.dart';
+import '../services/news_repository.dart';
 
 class ArticleDetailScreen extends StatefulWidget {
   const ArticleDetailScreen({super.key, required this.article});
@@ -19,10 +22,12 @@ class ArticleDetailScreen extends StatefulWidget {
 
 class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
   final SocialRepository _social = SocialRepository();
+  final NewsRepository _news = NewsRepository();
   final TextEditingController _commentController = TextEditingController();
   late Future<List<ArticleComment>> _comments;
   bool _liked = false;
   int _likeCount = 0;
+  int _viewCount = 0;
   bool _socialLoading = true;
   bool _sendingComment = false;
 
@@ -30,13 +35,24 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
   void initState() {
     super.initState();
     _comments = _social.fetchComments(widget.article.id);
+    _viewCount = widget.article.viewCount;
     _loadLikes();
+    unawaited(_recordArticleView());
   }
 
   @override
   void dispose() {
     _commentController.dispose();
     super.dispose();
+  }
+
+  Future<void> _recordArticleView() async {
+    try {
+      final count = await _news.recordArticleView(widget.article.id);
+      if (mounted && count != null) setState(() => _viewCount = count);
+    } catch (_) {
+      // View tracking must never stop a reader from opening a story.
+    }
   }
 
   Future<void> _loadLikes() async {
@@ -121,6 +137,17 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
               const SizedBox(height: 10),
               Text(article.publishedAt!.toLocal().toString().split('.').first,
                 style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            ],
+            if (_viewCount > 0) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Icon(Icons.visibility_outlined, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                  const SizedBox(width: 5),
+                  Text('$_viewCount ${strings.get('views')}',
+                    style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                ],
+              ),
             ],
             if (article.summary != null) ...[
               const SizedBox(height: 16),

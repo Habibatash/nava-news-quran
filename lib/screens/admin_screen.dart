@@ -280,16 +280,30 @@ class _AdminWorkspace extends StatefulWidget {
 }
 
 class _AdminWorkspaceState extends State<_AdminWorkspace> {
-  late Future<List<Map<String, dynamic>>> _articles;
+  late Future<({
+    List<Map<String, dynamic>> articles,
+    List<Map<String, dynamic>> comments,
+  })> _dashboard;
 
   @override
   void initState() {
     super.initState();
-    _articles = widget.repository.loadArticles();
+    _dashboard = _loadDashboard();
+  }
+
+  Future<({
+    List<Map<String, dynamic>> articles,
+    List<Map<String, dynamic>> comments,
+  })> _loadDashboard() async {
+    final values = await Future.wait([
+      widget.repository.loadArticles(),
+      widget.repository.loadPendingComments(),
+    ]);
+    return (articles: values[0], comments: values[1]);
   }
 
   void _refresh() {
-    setState(() => _articles = widget.repository.loadArticles());
+    setState(() => _dashboard = _loadDashboard());
   }
 
   Future<void> _openEditor([Map<String, dynamic>? article]) async {
@@ -299,6 +313,60 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
       ),
     );
     if (changed == true && mounted) _refresh();
+  }
+
+  Future<void> _moderateComment(Map<String, dynamic> comment, String status) async {
+    final id = (comment['id'] as num?)?.toInt();
+    if (id == null) return;
+    try {
+      await widget.repository.moderateComment(commentId: id, status: status);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AdminStrings.of(context).get(
+            status == 'published' ? 'comment_approved' : 'comment_rejected',
+          ))),
+        );
+        _refresh();
+      }
+    } catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
+    }
+  }
+
+  Future<void> _deleteArticle(Map<String, dynamic> article) async {
+    final strings = AdminStrings.of(context);
+    final id = (article['id'] as num?)?.toInt();
+    if (id == null) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(strings.get('delete_article')),
+        content: Text(strings.get('confirm_delete_article')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(strings.get('cancel')),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(dialogContext).colorScheme.error),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(strings.get('delete_article')),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await widget.repository.deleteArticle(id);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.get('article_deleted'))),
+        );
+        _refresh();
+      }
+    } catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
+    }
   }
 
   Future<void> _changeStatus(Map<String, dynamic> article, String status) async {
@@ -352,8 +420,11 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
       ),
       body: RefreshIndicator(
         onRefresh: () async => _refresh(),
-        child: FutureBuilder<List<Map<String, dynamic>>>(
-          future: _articles,
+        child: FutureBuilder<({
+          List<Map<String, dynamic>> articles,
+          List<Map<String, dynamic>> comments,
+        })>(
+          future: _dashboard,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
@@ -374,7 +445,15 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
               );
             }
 
-            final articles = snapshot.data ?? const <Map<String, dynamic>>[];
+            final dashboard = snapshot.data!;
+            final articles = dashboard.articles;
+            final comments = dashboard.comments;
+            final publishedCount = articles.where((item) => item['status'] == 'published').length;
+            final draftCount = articles.where((item) => item['status'] == 'draft').length;
+            final totalViews = articles.fold<int>(
+              0,
+              (sum, item) => sum + ((item['view_count'] as num?)?.toInt() ?? 0),
+            );
             return ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 92),
@@ -402,7 +481,53 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 15),
+                Wrap(
+                  spacing: 9,
+                  runSpacing: 9,
+                  children: [
+                    _AdminMetricCard(icon: Icons.article_outlined, label: strings.get('total_articles'), value: articles.length.toString()),
+                    _AdminMetricCard(icon: Icons.public, label: strings.get('published_count'), value: publishedCount.toString()),
+                    _AdminMetricCard(icon: Icons.edit_note_rounded, label: strings.get('draft_count'), value: draftCount.toString()),
+                    _AdminMetricCard(icon: Icons.visibility_outlined, label: strings.get('total_views'), value: totalViews.toString()),
+                  ],
+                ),
+                const SizedBox(height: 22),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(strings.get('comments_queue'),
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                    ),
+                    if (comments.isNotEmpty)
+                      CircleAvatar(
+                        radius: 13,
+                        backgroundColor: theme.colorScheme.errorContainer,
+                        child: Text(comments.length.toString()),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 9),
+                if (comments.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Text(strings.get('no_pending_comments'),
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  )
+                else
+                  for (final comment in comments)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 9),
+                      child: _PendingCommentCard(
+                        comment: comment,
+                        articleTitle: (comment['articles'] is Map
+                            ? (comment['articles'] as Map)['title'] as String?
+                            : null) ?? strings.get('article'),
+                        onApprove: () => _moderateComment(comment, 'published'),
+                        onReject: () => _moderateComment(comment, 'rejected'),
+                      ),
+                    ),
+                const SizedBox(height: 16),
                 Text(
                   strings.get('manage_articles'),
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
@@ -422,6 +547,7 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
                         article: article,
                         onEdit: () => _openEditor(article),
                         onStatus: (status) => _changeStatus(article, status),
+                        onDelete: () => _deleteArticle(article),
                       ),
                     ),
               ],
@@ -438,11 +564,13 @@ class _AdminArticleTile extends StatelessWidget {
     required this.article,
     required this.onEdit,
     required this.onStatus,
+    required this.onDelete,
   });
 
   final Map<String, dynamic> article;
   final VoidCallback onEdit;
   final ValueChanged<String> onStatus;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -489,11 +617,22 @@ class _AdminArticleTile extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 5),
-                  Text(
-                    [if (category != null) category, '#$id'].join(' • '),
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          [if (category != null) category, '#$id'].join(' • '),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.visibility_outlined, size: 14),
+                      const SizedBox(width: 3),
+                      Text(((article['view_count'] as num?)?.toInt() ?? 0).toString(),
+                        style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
+                    ],
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -508,6 +647,8 @@ class _AdminArticleTile extends StatelessWidget {
               onSelected: (value) {
                 if (value == 'edit') {
                   onEdit();
+                } else if (value == 'delete') {
+                  onDelete();
                 } else {
                   onStatus(value);
                 }
@@ -520,6 +661,86 @@ class _AdminArticleTile extends StatelessWidget {
                   PopupMenuItem(value: 'draft', child: Text(strings.get('move_to_draft'))),
                 if (status != 'archived')
                   PopupMenuItem(value: 'archived', child: Text(strings.get('archive'))),
+                PopupMenuItem(
+                  value: 'delete',
+                  child: Text(strings.get('delete_article'), style: TextStyle(color: theme.colorScheme.error)),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AdminMetricCard extends StatelessWidget {
+  const _AdminMetricCard({required this.icon, required this.label, required this.value});
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: 148,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: theme.colorScheme.primary, size: 20),
+          const SizedBox(height: 7),
+          Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+          Text(label, maxLines: 2, overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        ],
+      ),
+    );
+  }
+}
+
+class _PendingCommentCard extends StatelessWidget {
+  const _PendingCommentCard({
+    required this.comment, required this.articleTitle,
+    required this.onApprove, required this.onReject,
+  });
+  final Map<String, dynamic> comment;
+  final String articleTitle;
+  final VoidCallback onApprove;
+  final VoidCallback onReject;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AdminStrings.of(context);
+    final theme = Theme.of(context);
+    final body = comment['body'] as String? ?? '';
+    final authorId = comment['user_id'] as String? ?? '';
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(articleTitle, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 7),
+            Text(body, style: theme.textTheme.bodyMedium?.copyWith(height: 1.5)),
+            const SizedBox(height: 7),
+            Text('${strings.get('reader')} · ${authorId.length > 8 ? authorId.substring(0, 8) : authorId}',
+              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(child: OutlinedButton.icon(onPressed: onReject,
+                  icon: const Icon(Icons.close_rounded), label: Text(strings.get('reject_comment')))),
+                const SizedBox(width: 9),
+                Expanded(child: FilledButton.icon(onPressed: onApprove,
+                  icon: const Icon(Icons.check_rounded), label: Text(strings.get('approve_comment')))),
               ],
             ),
           ],

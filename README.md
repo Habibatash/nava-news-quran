@@ -15,6 +15,10 @@
 - Light، Dark او System theme؛ د کاروونکي انتخاب خوندي کېږي.
 - متحرک Splash، کورپاڼه، کټګورۍ، لټون او د خبر تفصیلي پاڼه.
 - د خبرونو Supabase repository او د تازه/عاجل/ځانګړو خبرونو ښودلو منطق.
+- د مدیر پینل: د مدیر/اېډېټر ننوتل، د خبر جوړول/سمون، مسوده، خپرول، آرشیف او حذف.
+- د خبر سرلیک، لنډیز او متن په پښتو، دري، انګلیسي او عربي ژبو کې د داخلولو اختیار.
+- د پوښ انځور upload د ۱۵ MB حد او د فایل د ریښتینې بڼې signature check سره؛ د ویډیو لپاره یوازې HTTPS لینک.
+- د تبصرو د تایید/رد مدیر کتار، د خبر کتنې شمېر او د ډېرو لوستل شویو خبرونو برخه.
 - د Supabase schema، RLS او د مدیر/اېډېټر رول بنسټ.
 - د قرآن آنلاین فهرست، د سورتونو عربي متن، د متن/آډیو د آیتونو د شمېر او ترتیب تایید، آنلاین تلاوت او د وروستي لوست ځای ساتل.
 - د NewsArticle او NewsCategory لپاره unit tests.
@@ -37,7 +41,7 @@ flutter run
 iOS workflow اوس یوازې unsigned compile check دی. د iPhone لپاره TestFlight/App Store نصبېدونکی build د Apple Developer حساب، لاسلیک certificate، provisioning profile او App Store Connect تنظیماتو ته اړتیا لري.
 
 ## Supabase Backend
-د ژوندیو خبرونو لپاره باید جلا Supabase پروژه جوړه شي او `supabase/schema.sql` د SQL Editor له لارې اجرا شي. بیا اپ د `SUPABASE_URL` او `SUPABASE_ANON_KEY` د Dart define له لارې ونښلوئ:
+د ژوندیو خبرونو او مدیر پینل د فعالولو لپاره باید جلا Supabase پروژه جوړه شي. لومړی `supabase/schema.sql` د SQL Editor له لارې اجرا کړئ، بیا `supabase/migrations/20261202_news_management.sql` اجرا کړئ. دغه migration د کتنو د ورځني شمېر خوندي RPC برابروي. د اپ د اتصال لپاره `SUPABASE_URL` او `SUPABASE_ANON_KEY` د Dart define له لارې ورکړئ:
 
 ```bash
 flutter run \
@@ -47,7 +51,20 @@ flutter run \
 
 **د Supabase service-role/secret key هېڅکله په موبایل اپ یا عام GitHub فایلونو کې مه اچوئ.**
 
-د مدیر لومړنی رول باید د باوري حساب له جوړېدو وروسته د SQL په وروستي امنیتي لارښود کې تشریح شوي ډول وټاکل شي. عام کارنان یوازې خپاره شوي خبرونه لوستلی شي.
+د مدیر د لومړي حساب جوړولو طریقه:
+1. په Supabase Authentication > Users کې د خپل باوري برېښنالیک لپاره حساب جوړ کړئ.
+2. د هغه حساب UUID کاپي کړئ.
+3. په SQL Editor کې دا query اجرا کړئ، د UUID پر ځای خپل UUID ولیکئ:
+
+```sql
+update public.user_profiles
+set role = 'admin'
+where user_id = 'YOUR_AUTH_USER_UUID';
+```
+
+وروسته د اپ Settings > News management ته لاړ شئ او په همدې حساب ننوتل وکړئ. یوازې `admin` او `editor` رولونه د منځپانګې مدیریت کولای شي؛ عام کارنان یوازې خپاره شوي خبرونه ویني. د تبصرو منظوري/ردول هم د همدې مدیر پینل له لارې کېږي.
+
+د لیدنو شمېر د یوه اپ نصب لپاره د هر خبر یوه لیدنه په هره UTC ورځ حسابوي؛ IP پته، برېښنالیک او د کارونکي نوم د کتنو لپاره نه ساتل کېږي. د حذف عمل د تایید کړکۍ لري او تړلې تبصرې/لایکونه د ډیټابېس له cascade سره لرې کېږي.
 
 ## د قرآن کریم ماډیول
 
@@ -72,10 +89,11 @@ flutter run \
 
 ### د پیغامونو Backend فعالول
 1. د Supabase لومړنی `supabase/schema.sql` په SQL Editor کې اجرا کړئ.
-2. بیا `supabase/migrations/20261201_chat_module.sql` اجرا کړئ.
-3. په Supabase کې Realtime private channels فعال کړئ او `chat_messages` publication وګورئ.
-4. د TURN لپاره `TURN_URLS` او `TURN_SHARED_SECRET` د Supabase Edge Function secrets کې تنظیم کړئ؛ دا رازونه هېڅکله په موبایل یا GitHub کې مه ساتئ.
-5. `supabase/functions/nava-ice-servers/index.ts` د `supabase functions deploy nava-ice-servers` په وسیله خپور کړئ.
+2. د خبرونو د کتنو لپاره `supabase/migrations/20261202_news_management.sql` اجرا کړئ.
+3. د شخصي خبرو لپاره `supabase/migrations/20261201_chat_module.sql` اجرا کړئ.
+4. په Supabase کې Realtime private channels فعال کړئ او `chat_messages` publication وګورئ.
+5. د TURN لپاره `TURN_URLS` او `TURN_SHARED_SECRET` د Supabase Edge Function secrets کې تنظیم کړئ؛ دا رازونه هېڅکله په موبایل یا GitHub کې مه ساتئ.
+6. `supabase/functions/nava-ice-servers/index.ts` د `supabase functions deploy nava-ice-servers` په وسیله خپور کړئ.
 
 **یادونه:** د Supabase URL او public/anon key تر نښلېدو، SQL migration تر اجرا، او TURN خدمت تر تنظیم مخکې د پیغامونو او زنګونو برخې په ژوندۍ بڼه نه فعالېږي. د STUN-only تماسونه په ټولو شبکو کې د باور وړ نه وي. شخصي تماسونه تر هغه نه پیلېږي څو د اړیکې غوښتنه ومنل شي.
 

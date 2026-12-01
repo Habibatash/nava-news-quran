@@ -21,6 +21,7 @@ void main() {
       'video_url': null,
       'is_breaking': true,
       'is_featured': false,
+      'view_count': 287,
       'published_at': '2026-11-30T10:00:00Z',
       'categories': <String, dynamic>{
         'name_ps': 'افغانستان',
@@ -38,6 +39,7 @@ void main() {
       expect(article.body, 'Article body');
       expect(article.categoryName, 'Afghanistan');
       expect(article.isBreaking, isTrue);
+      expect(article.viewCount, 287);
     });
 
     test('falls back to Pashto when translation is missing', () {
@@ -47,11 +49,18 @@ void main() {
       expect(article.body, 'متن خبر');
     });
 
+    test('defaults view count to zero for older article rows', () {
+      final data = Map<String, dynamic>.from(row)..remove('view_count');
+      final article = NewsArticle.fromMap(data, languageCode: 'ps');
+      expect(article.viewCount, 0);
+    });
+
     test('parses published date and optional fields', () {
       final article = NewsArticle.fromMap(row, languageCode: 'ps');
       expect(article.publishedAt, isNotNull);
       expect(article.coverImageUrl, 'https://example.invalid/news.webp');
       expect(article.videoUrl, isNull);
+      expect(article.viewCount, 287);
     });
   });
 }

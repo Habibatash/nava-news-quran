@@ -64,13 +64,27 @@ class NewsArticleCard extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (article.publishedAt != null) ...[
+                    if (article.publishedAt != null || article.viewCount > 0) ...[
                       const SizedBox(height: 7),
-                      Text(
-                        _formatDate(article.publishedAt!),
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
+                      Wrap(
+                        spacing: 9,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (article.publishedAt != null)
+                            Text(_formatDate(article.publishedAt!),
+                              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                          if (article.viewCount > 0)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.visibility_outlined, size: 13, color: theme.colorScheme.onSurfaceVariant),
+                                const SizedBox(width: 3),
+                                Text('${article.viewCount} ${strings.get('views')}',
+                                  style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                              ],
+                            ),
+                        ],
                       ),
                     ],
                   ],

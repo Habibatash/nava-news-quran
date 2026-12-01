@@ -24,6 +24,15 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
   final _body = TextEditingController();
   final _coverUrl = TextEditingController();
   final _videoUrl = TextEditingController();
+  final _titleFa = TextEditingController();
+  final _titleEn = TextEditingController();
+  final _titleAr = TextEditingController();
+  final _summaryFa = TextEditingController();
+  final _summaryEn = TextEditingController();
+  final _summaryAr = TextEditingController();
+  final _bodyFa = TextEditingController();
+  final _bodyEn = TextEditingController();
+  final _bodyAr = TextEditingController();
 
   late final Future<List<NewsCategory>> _categoriesFuture;
   int? _categoryId;
@@ -44,6 +53,15 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
     _body.text = article?['body'] as String? ?? '';
     _coverUrl.text = article?['cover_image_url'] as String? ?? '';
     _videoUrl.text = article?['video_url'] as String? ?? '';
+    _titleFa.text = article?['title_fa'] as String? ?? '';
+    _titleEn.text = article?['title_en'] as String? ?? '';
+    _titleAr.text = article?['title_ar'] as String? ?? '';
+    _summaryFa.text = article?['summary_fa'] as String? ?? '';
+    _summaryEn.text = article?['summary_en'] as String? ?? '';
+    _summaryAr.text = article?['summary_ar'] as String? ?? '';
+    _bodyFa.text = article?['body_fa'] as String? ?? '';
+    _bodyEn.text = article?['body_en'] as String? ?? '';
+    _bodyAr.text = article?['body_ar'] as String? ?? '';
     _categoryId = (article?['category_id'] as num?)?.toInt();
     _breaking = article?['is_breaking'] == true;
     _featured = article?['is_featured'] == true;
@@ -57,6 +75,15 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
     _body.dispose();
     _coverUrl.dispose();
     _videoUrl.dispose();
+    _titleFa.dispose();
+    _titleEn.dispose();
+    _titleAr.dispose();
+    _summaryFa.dispose();
+    _summaryEn.dispose();
+    _summaryAr.dispose();
+    _bodyFa.dispose();
+    _bodyEn.dispose();
+    _bodyAr.dispose();
     super.dispose();
   }
 
@@ -89,8 +116,14 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
 
   Future<void> _save(String status) async {
     if (!_formKey.currentState!.validate()) return;
-    final categoryId = _categoryId;
-    if (categoryId == null) return;
+    final categories = await _categoriesFuture;
+    final categoryId = _categoryId ?? (categories.isEmpty ? null : categories.first.id);
+    if (categoryId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AdminStrings.of(context).get('categories_missing'))),
+      );
+      return;
+    }
 
     setState(() => _busy = true);
     try {
@@ -103,6 +136,15 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
         title: _title.text,
         summary: _summary.text,
         body: _body.text,
+        titleFa: _titleFa.text,
+        titleEn: _titleEn.text,
+        titleAr: _titleAr.text,
+        summaryFa: _summaryFa.text,
+        summaryEn: _summaryEn.text,
+        summaryAr: _summaryAr.text,
+        bodyFa: _bodyFa.text,
+        bodyEn: _bodyEn.text,
+        bodyAr: _bodyAr.text,
         coverImageUrl: _coverUrl.text,
         videoUrl: _videoUrl.text,
         isBreaking: _breaking,
@@ -124,6 +166,35 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Widget _localizedField(
+    TextEditingController controller,
+    String label, {
+    required TextDirection direction,
+    int minLines = 1,
+    int maxLines = 3,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 11),
+      child: TextFormField(
+        controller: controller,
+        textDirection: direction,
+        minLines: minLines,
+        maxLines: maxLines,
+        decoration: InputDecoration(labelText: label, alignLabelWithHint: minLines > 1),
+      ),
+    );
+  }
+
+  String? _validateHttpsUrl(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return null;
+    final uri = Uri.tryParse(text);
+    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
+      return AdminStrings.of(context).get('https_link_required');
+    }
+    return null;
   }
 
   @override
@@ -204,6 +275,27 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
                     alignLabelWithHint: true,
                   ),
                 ),
+                const SizedBox(height: 8),
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(strings.get('other_languages'),
+                    style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900)),
+                  subtitle: Text(strings.get('translation_optional')),
+                  children: [
+                    _localizedField(_titleFa, strings.get('title_fa'), direction: TextDirection.rtl, maxLines: 2),
+                    _localizedField(_summaryFa, strings.get('summary_fa'), direction: TextDirection.rtl, minLines: 2, maxLines: 4),
+                    _localizedField(_bodyFa, strings.get('body_fa'), direction: TextDirection.rtl, minLines: 4, maxLines: 10),
+                    const Divider(height: 22),
+                    _localizedField(_titleEn, strings.get('title_en'), direction: TextDirection.ltr, maxLines: 2),
+                    _localizedField(_summaryEn, strings.get('summary_en'), direction: TextDirection.ltr, minLines: 2, maxLines: 4),
+                    _localizedField(_bodyEn, strings.get('body_en'), direction: TextDirection.ltr, minLines: 4, maxLines: 10),
+                    const Divider(height: 22),
+                    _localizedField(_titleAr, strings.get('title_ar'), direction: TextDirection.rtl, maxLines: 2),
+                    _localizedField(_summaryAr, strings.get('summary_ar'), direction: TextDirection.rtl, minLines: 2, maxLines: 4),
+                    _localizedField(_bodyAr, strings.get('body_ar'), direction: TextDirection.rtl, minLines: 4, maxLines: 10),
+                    const SizedBox(height: 12),
+                  ],
+                ),
                 const SizedBox(height: 13),
                 TextFormField(
                   controller: _body,
@@ -263,6 +355,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
                     labelText: strings.get('image_url_optional'),
                     prefixIcon: const Icon(Icons.link),
                   ),
+                  validator: _validateHttpsUrl,
                 ),
                 const SizedBox(height: 13),
                 TextFormField(
@@ -272,6 +365,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
                     labelText: strings.get('video_url_optional'),
                     prefixIcon: const Icon(Icons.play_circle_outline),
                   ),
+                  validator: _validateHttpsUrl,
                 ),
                 const SizedBox(height: 13),
                 SwitchListTile(

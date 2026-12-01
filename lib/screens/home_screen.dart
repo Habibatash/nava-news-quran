@@ -23,12 +23,14 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final NewsRepository _repository = NewsRepository();
   late Future<List<NewsArticle>> _feed;
+  late Future<List<NewsArticle>> _mostRead;
   String? _activeLanguage;
 
   @override
   void initState() {
     super.initState();
     _feed = _loadFeed('ps');
+    _mostRead = _repository.fetchMostReadArticles(languageCode: 'ps');
   }
 
   Future<List<NewsArticle>> _loadFeed(String languageCode) =>
@@ -41,15 +43,20 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_activeLanguage != language) {
       _activeLanguage = language;
       _feed = _loadFeed(language);
+      _mostRead = _repository.fetchMostReadArticles(languageCode: language);
     }
   }
 
   Future<void> _refresh() async {
-    setState(() => _feed = _loadFeed(_activeLanguage ?? 'ps'));
+    final language = _activeLanguage ?? 'ps';
+    setState(() {
+      _feed = _loadFeed(language);
+      _mostRead = _repository.fetchMostReadArticles(languageCode: language);
+    });
     try {
-      await _feed;
+      await Future.wait([_feed, _mostRead]);
     } catch (_) {
-      // The screen renders the connection error state.
+      // Each section renders its own connection/error state.
     }
   }
 
@@ -185,6 +192,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
+            if (AppConfig.supabaseInitialized) ...[
+              const SizedBox(height: 24),
+              _SectionTitle(title: strings.get('most_read')),
+              const SizedBox(height: 10),
+              FutureBuilder<List<NewsArticle>>(
+                future: _mostRead,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData) {
+                    return const Padding(
+                      padding: EdgeInsets.all(20),
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+                  if (snapshot.hasError) return const SizedBox.shrink();
+                  final mostRead = snapshot.data ?? const <NewsArticle>[];
+                  if (mostRead.isEmpty) return const SizedBox.shrink();
+                  return Column(
+                    children: [
+                      for (final article in mostRead)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 9),
+                          child: NewsArticleCard(article: article, onTap: () => _openArticle(article)),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
           ],
         ),
       ),
