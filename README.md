@@ -2,28 +2,26 @@
 
 **د خپلواک خبري او قرآني اپلیکیشن Flutter پروژه** د Android او iPhone لپاره.
 
-دا یوه روانه پرمختیایي پروژه ده. پړاوونه به په همدې اصلي کوډبیس کې بشپړېږي؛ منځني ZIP فایلونه به نه صادرېږي.
+دا یوه روانه پرمختیایي پروژه ده. ټول پړاوونه به په همدې Repository کې ساتل کېږي؛ منځني ZIP فایلونه نه صادریږي.
 
 ## د NAVA نښه
+- `assets/icon/nava_app_icon.png` د Android/iOS launcher-icon سرچینه ده.
+- `assets/brand/nava_icon_user_source.webp` ستا د ورکړل شوي اصلي NAVA نښان د اپ دننه انځور دی.
+- د Splash Screen او د اپ دننه برانډ له همدې نښې استفاده کوي.
 
-- `assets/icon/nava_app_icon.png` د اپلیکیشن launcher icon دی.
-- `assets/brand/nava_icon_user_source.webp` د کاروونکي د سپارل شوي آیکون اصلي فایل دی.
-- Splash او د اپ دننه برانډ هم د NAVA له همدې نښې استفاده کوي.
-
-## موجود بنسټ
-
-- Flutter/Dart اپلیکیشن د Android او iOS لپاره.
+## په دې بنسټیز پړاو کې
+- Flutter/Dart بنسټ د Android او iOS لپاره.
 - پښتو، دري، انګلیسي او عربي؛ د ژبې له مخې RTL/LTR.
 - Light، Dark او System theme؛ د کاروونکي انتخاب خوندي کېږي.
-- متحرک Splash، کورپاڼه، کټګورۍ، د خبر لټون او تفصیلي لوستل.
-- د Supabase لپاره د خبرونو Repository.
-- د قرآن برخه تر تایید شوې سرچینې مخکې اټکلي آیتونه نه ښکاره کوي.
-- د Supabase schema، RLS او د مدیر/ایډیټر رول بنسټ.
-- د NewsArticle او NewsCategory unit tests.
+- متحرک Splash، کورپاڼه، کټګورۍ، لټون او د خبر تفصیلي پاڼه.
+- د خبرونو Supabase repository او د تازه/عاجل/ځانګړو خبرونو ښودلو منطق.
+- د Supabase schema، RLS او د مدیر/اېډېټر رول بنسټ.
+- د قرآن برخه د کره سرچینې تر تایید پورې تشریحي حالت ښيي؛ اټکلي آیتونه نه ښيي.
+- د NewsArticle او NewsCategory لپاره unit tests.
+- GitHub Actions د Android APK او د iOS بې‌لاسلیکه compile ازموینه.
 
-## چلول
-
-اړتیاوې: Flutter stable، Dart، Android SDK؛ د iOS لپاره macOS او Xcode.
+## محلي چلول
+اړتیاوې: Flutter stable او Dart SDK. د Android لپاره Android SDK؛ د iOS لپاره macOS او Xcode.
 
 ```bash
 flutter pub get
@@ -33,13 +31,13 @@ flutter test
 flutter run
 ```
 
-## Supabase
+## د Build بهیر
+په GitHub کې د `main` څانګې هر push د Actions workflow فعالوي. که تحلیل او ازموینې بریالۍ شي، د Android release APK به د `nava-android-apk` artifact په توګه د ۳۰ ورځو لپاره موجود وي.
 
-1. په Supabase کې پروژه جوړه کړئ.
-2. د SQL Editor له لارې `supabase/schema.sql` اجرا کړئ.
-3. د Auth له لارې باوري مدیر حساب جوړ کړئ.
-4. د پروفایل role د خپل مدیر UUID لپاره `admin` کړئ؛ اړونده SQL په schema کې تشریح شوی.
-5. یوازې Project URL او anon/public key وکاروئ:
+iOS workflow اوس یوازې unsigned compile check دی. د iPhone لپاره TestFlight/App Store نصبېدونکی build د Apple Developer حساب، لاسلیک certificate، provisioning profile او App Store Connect تنظیماتو ته اړتیا لري.
+
+## Supabase Backend
+د ژوندیو خبرونو لپاره باید جلا Supabase پروژه جوړه شي او `supabase/schema.sql` د SQL Editor له لارې اجرا شي. بیا اپ د `SUPABASE_URL` او `SUPABASE_ANON_KEY` د Dart define له لارې ونښلوئ:
 
 ```bash
 flutter run \
@@ -47,20 +45,14 @@ flutter run \
   --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY
 ```
 
-**Service-role/secret key هېڅکله په موبایل اپ کې مه اچوئ.**
+**د Supabase service-role/secret key هېڅکله په موبایل اپ یا عام GitHub فایلونو کې مه اچوئ.**
 
-## اتومات Build
+د مدیر لومړنی رول باید د باوري حساب له جوړېدو وروسته د SQL په وروستي امنیتي لارښود کې تشریح شوي ډول وټاکل شي. عام کارنان یوازې خپاره شوي خبرونه لوستلی شي.
 
-`.github/workflows/build.yml` د main پر push او PR د Android او iOS CI اجرا کوي. د Android Release APK د `nava-android-apk` په نوم د Actions artifact په توګه ۳۰ ورځې ساتل کېږي. دا د ازمایښتي نصب لپاره build دی؛ د Play Store لپاره به وروسته د شخصي release signing key جلا او خوندي تنظیم شي.
-
-iOS job اوس بې‌لاسلیکه compile check کوي. د iPhone لپاره د نصبېدونکي TestFlight/App Store build د Apple Developer حساب، signing certificate، provisioning profile او App Store Connect تنظیماتو ته اړتیا لري.
-
-## لا پاتې کارونه
-
-- د Supabase URL او anon key تر برابرېدو وروسته د ژوندیو خبرونو فعالول.
-- د مدیر ننوتل او د خبر جوړول/سمول/خپرول.
-- د قرآن بشپړ کره متن، ۱۱۴ سورتونه او آنلاین تلاوت.
-- ویډیو، Push notifications، خوښې، شریکول او پرمختللي رسنیز امکانات.
+## لا پاتې برخې
+- د مدیر ننوتل او د خبر جوړول، سمول، مسوده، خپرول او آرشیف.
+- د قرآن بشپړ تایید شوی متن، ټول ۱۱۴ سورتونه، او آنلاین غږیز تلاوت.
+- د ویډیو، Push Notifications، خوښې، شریکولو او خبر کتنو شمېر.
 - د Android/iOS واقعي ازموینې او د Store لاسلیک.
 
-د بشپړ پړاوونو نقشه په `docs/PROJECT_PLAN_PS.md` کې ده. د قرآن لپاره تر تایید شوې سرچینې مخکې نمونه آیتونه نه کارول کېږي.
+د پړاوونو تفصیلي نقشه: `docs/PROJECT_PLAN_PS.md`.

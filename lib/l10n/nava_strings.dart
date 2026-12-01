@@ -1,0 +1,103 @@
+import 'package:flutter/widgets.dart';
+
+class NavaStrings {
+  const NavaStrings(this.languageCode);
+
+  final String languageCode;
+
+  static NavaStrings of(BuildContext context) =>
+      NavaStrings(Localizations.localeOf(context).languageCode);
+
+  static const Map<String, Map<String, String>> _values = {
+    'ps': {
+      'app_name': 'NAVA', 'home': 'کور', 'categories': 'کټګورۍ', 'quran': 'قرآن',
+      'settings': 'تنظیمات', 'latest': 'وروستي خبرونه', 'featured': 'ځانګړي خبرونه',
+      'breaking': 'عاجل خبر', 'all_categories': 'ټولې کټګورۍ', 'search': 'لټون',
+      'search_hint': 'د خبر سرلیک ولټوئ', 'retry': 'بیا هڅه', 'refresh': 'تازه کول',
+      'no_news': 'اوس مهال خبر نشته', 'backend_title': 'د خبرونو سرچینه لا نه ده نښلول شوې',
+      'backend_body': 'د ژوندیو خبرونو لپاره باید د NAVA سرور او ډیټابېس تنظیم شي. دا اپ به جعلي خبرونه نه ښکاره کوي.',
+      'open_search': 'د خبرونو لټون', 'read_more': 'بشپړ خبر ولولئ',
+      'language': 'د اپ ژبه', 'theme': 'د اپ بڼه', 'system': 'د موبایل له سیستم سره',
+      'light': 'روښانه', 'dark': 'تیاره', 'notifications': 'خبرتیاوې',
+      'notifications_note': 'د عاجلو خبرونو خبرتیاوې به د سرور له نښلېدو وروسته فعالې شي.',
+      'about': 'د اپ په اړه', 'about_note': 'NAVA — خبرونه او قرآن کریم',
+      'quran_title': 'قرآن کریم', 'quran_subtitle': 'د قرآن لوستل او آنلاین تلاوت',
+      'quran_pending_title': 'د قرآن باوري سرچینه په چمتو کېدو ده',
+      'quran_pending_body': 'د قرآن بشپړ عربي متن، د سورتونو لېست او غږیز تلاوت به د کره او باوري سرچینې له تایید وروسته ونښلول شي. تر هغې به ناسم یا اټکلي آیتونه نه ښودل کېږي.',
+      'online_only': 'یوازې آنلاین لوستل او اورېدل', 'published': 'خپر شوی',
+      'connection_error': 'له خبرونو سرور سره اړیکه ټینګه نه شوه.',
+      'category_empty': 'په دې کټګورۍ کې لا خبر نه دی خپور شوی.',
+      'no_search_results': 'د دې لټون لپاره خبر ونه موندل شو.', 'copy': 'متن کاپي شو',
+      'share': 'شریکول', 'copy_action': 'کاپي', 'open_video': 'ویډیو پرانیستل', 'video': 'ویډیو', 'photos': 'انځورونه',
+      'quran_accuracy_note': 'د قرآن کریم د متن او تلاوت د کره‌والي لپاره به د سرچینې نوم، د قاري معلومات او د غږیز فایل لینک له ازموینې وروسته ثبت شي.',
+    },
+    'fa': {
+      'app_name': 'NAVA', 'home': 'خانه', 'categories': 'دسته‌بندی‌ها', 'quran': 'قرآن',
+      'settings': 'تنظیمات', 'latest': 'آخرین خبرها', 'featured': 'خبرهای ویژه',
+      'breaking': 'خبر فوری', 'all_categories': 'همه دسته‌بندی‌ها', 'search': 'جستجو',
+      'search_hint': 'عنوان خبر را جستجو کنید', 'retry': 'تلاش دوباره', 'refresh': 'تازه‌سازی',
+      'no_news': 'فعلاً خبری وجود ندارد', 'backend_title': 'منبع خبر هنوز وصل نشده است',
+      'backend_body': 'برای دریافت خبرهای زنده، سرور و پایگاه داده NAVA باید تنظیم شود. برنامه خبر جعلی نمایش نمی‌دهد.',
+      'open_search': 'جستجوی خبرها', 'read_more': 'خواندن متن کامل',
+      'language': 'زبان برنامه', 'theme': 'ظاهر برنامه', 'system': 'مطابق سیستم',
+      'light': 'روشن', 'dark': 'تیره', 'notifications': 'اعلان‌ها',
+      'notifications_note': 'اعلان خبرهای فوری پس از اتصال سرور فعال می‌شود.',
+      'about': 'درباره برنامه', 'about_note': 'NAVA — خبرها و قرآن کریم',
+      'quran_title': 'قرآن کریم', 'quran_subtitle': 'خواندن قرآن و تلاوت آنلاین',
+      'quran_pending_title': 'منبع معتبر قرآن در حال آماده‌سازی است',
+      'quran_pending_body': 'متن کامل عربی، فهرست سوره‌ها و تلاوت صوتی پس از تأیید منبع معتبر متصل می‌شود. تا آن زمان آیه نادرست یا حدسی نمایش داده نخواهد شد.',
+      'online_only': 'فقط مطالعه و شنیدن آنلاین', 'published': 'منتشر شده',
+      'connection_error': 'اتصال به سرور خبر برقرار نشد.',
+      'category_empty': 'هنوز خبری در این دسته منتشر نشده است.',
+      'no_search_results': 'خبری برای این جستجو پیدا نشد.', 'copy': 'متن کپی شد',
+      'share': 'اشتراک‌گذاری', 'copy_action': 'کپی', 'open_video': 'باز کردن ویدیو', 'video': 'ویدیو', 'photos': 'تصاویر',
+      'quran_accuracy_note': 'برای اطمینان از درستی متن و تلاوت قرآن، نام منبع، اطلاعات قاری و لینک صوتی پس از بررسی ثبت می‌شود.',
+    },
+    'en': {
+      'app_name': 'NAVA', 'home': 'Home', 'categories': 'Categories', 'quran': 'Quran',
+      'settings': 'Settings', 'latest': 'Latest news', 'featured': 'Featured stories',
+      'breaking': 'Breaking', 'all_categories': 'All categories', 'search': 'Search',
+      'search_hint': 'Search news headlines', 'retry': 'Try again', 'refresh': 'Refresh',
+      'no_news': 'No news available yet', 'backend_title': 'News service is not connected',
+      'backend_body': 'Connect the NAVA server and database to receive live news. The app will not display fabricated stories.',
+      'open_search': 'Search news', 'read_more': 'Read full story',
+      'language': 'App language', 'theme': 'Appearance', 'system': 'System default',
+      'light': 'Light', 'dark': 'Dark', 'notifications': 'Notifications',
+      'notifications_note': 'Breaking-news notifications will be enabled after the server is connected.',
+      'about': 'About', 'about_note': 'NAVA — News & Quran',
+      'quran_title': 'The Holy Quran', 'quran_subtitle': 'Read and listen online',
+      'quran_pending_title': 'Verified Quran source is being prepared',
+      'quran_pending_body': 'The complete Arabic text, surah index, and recitations will be connected after a trusted source is verified. No guessed or inaccurate verses will be shown.',
+      'online_only': 'Online reading and listening only', 'published': 'Published',
+      'connection_error': 'Could not connect to the news service.',
+      'category_empty': 'No stories have been published in this category yet.',
+      'no_search_results': 'No stories matched this search.', 'copy': 'Text copied',
+      'share': 'Share', 'copy_action': 'Copy', 'open_video': 'Open video', 'video': 'Video', 'photos': 'Photos',
+      'quran_accuracy_note': 'The source name, reciter details, and audio link will be recorded after accuracy and availability checks.',
+    },
+    'ar': {
+      'app_name': 'NAVA', 'home': 'الرئيسية', 'categories': 'التصنيفات', 'quran': 'القرآن',
+      'settings': 'الإعدادات', 'latest': 'أحدث الأخبار', 'featured': 'أخبار مميزة',
+      'breaking': 'عاجل', 'all_categories': 'جميع التصنيفات', 'search': 'بحث',
+      'search_hint': 'ابحث عن عناوين الأخبار', 'retry': 'إعادة المحاولة', 'refresh': 'تحديث',
+      'no_news': 'لا توجد أخبار حالياً', 'backend_title': 'خدمة الأخبار غير متصلة',
+      'backend_body': 'يجب إعداد خادم NAVA وقاعدة البيانات لاستقبال الأخبار المباشرة. لن يعرض التطبيق أخباراً وهمية.',
+      'open_search': 'البحث في الأخبار', 'read_more': 'اقرأ الخبر كاملاً',
+      'language': 'لغة التطبيق', 'theme': 'المظهر', 'system': 'حسب إعدادات الجهاز',
+      'light': 'فاتح', 'dark': 'داكن', 'notifications': 'الإشعارات',
+      'notifications_note': 'سيتم تفعيل إشعارات الأخبار العاجلة بعد ربط الخادم.',
+      'about': 'حول التطبيق', 'about_note': 'NAVA — الأخبار والقرآن الكريم',
+      'quran_title': 'القرآن الكريم', 'quran_subtitle': 'القراءة والاستماع عبر الإنترنت',
+      'quran_pending_title': 'يجري إعداد مصدر موثوق للقرآن',
+      'quran_pending_body': 'سيتم ربط النص العربي الكامل وفهرس السور والتلاوات بعد التحقق من مصدر موثوق. لن تُعرض آيات مخمّنة أو غير دقيقة.',
+      'online_only': 'القراءة والاستماع عبر الإنترنت فقط', 'published': 'منشور',
+      'connection_error': 'تعذر الاتصال بخدمة الأخبار.',
+      'category_empty': 'لم تُنشر أخبار في هذا التصنيف بعد.',
+      'no_search_results': 'لم يتم العثور على أخبار مطابقة.', 'copy': 'تم نسخ النص',
+      'share': 'مشاركة', 'copy_action': 'نسخ', 'open_video': 'فتح الفيديو', 'video': 'فيديو', 'photos': 'صور',
+      'quran_accuracy_note': 'سيتم تسجيل اسم المصدر ومعلومات القارئ ورابط الصوت بعد التحقق من الدقة وإمكانية الوصول.',
+    },
+  };
+
+  String get(String key) => _values[languageCode]?[key] ?? _values['en']![key] ?? key;
+}

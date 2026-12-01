@@ -1,0 +1,38 @@
+name: nava_news_quran
+description: NAVA — a cross-platform news and Quran reading application.
+publish_to: "none"
+version: 0.2.0+2
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.18.3
+  shared_preferences: ^2.5.6
+  just_audio: ^0.10.6
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/nava_app_icon.png
+  adaptive_icon_background: "#10152F"
+  adaptive_icon_foreground: assets/icon/nava_app_icon.png
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/nava_app_icon.png
+    - assets/brand/nava_icon_user_source.webp
