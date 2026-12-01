@@ -60,6 +60,16 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  String _backendConnectionMessage(NavaStrings strings) {
+    final issue = AppConfig.supabaseStartupIssue;
+    if (issue == null) return strings.get('backend_body');
+    if (issue.startsWith('backend_init_failed:')) {
+      final errorType = issue.substring('backend_init_failed:'.length);
+      return '${strings.get('backend_init_failed')} ($errorType)';
+    }
+    return strings.get(issue);
+  }
+
   void _openArticle(NewsArticle article) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -134,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
               EmptyState(
                 icon: Icons.cloud_off_outlined,
                 title: strings.get('backend_title'),
-                message: strings.get('backend_body'),
+                message: _backendConnectionMessage(strings),
               )
             else
               FutureBuilder<List<NewsArticle>>(

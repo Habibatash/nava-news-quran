@@ -134,7 +134,7 @@ class SettingsScreen extends StatelessWidget {
               leading: const Icon(Icons.info_outline_rounded),
               title: const Text('NAVA'),
               subtitle: Text(strings.get('about_note')),
-              trailing: const Text('0.7.1', style: TextStyle(fontWeight: FontWeight.w700)),
+              trailing: const Text('0.7.2', style: TextStyle(fontWeight: FontWeight.w700)),
             ),
           ),
         ],

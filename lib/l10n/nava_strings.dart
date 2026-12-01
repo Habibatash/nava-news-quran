@@ -10,6 +10,11 @@ class NavaStrings {
 
   static const Map<String, Map<String, String>> _values = {
     'ps': {
+      'backend_missing_url': 'د GitHub Build کې SUPABASE_URL نه دی ورکړل شوی.',
+      'backend_missing_key': 'د GitHub Build کې Publishable Key نه دی ورکړل شوی.',
+      'backend_invalid_url': 'د Supabase URL ناسم دی. باید په https:// پیل او د پروژې سم کوربه ولري.',
+      'backend_invalid_key': 'د Supabase Key بڼه ناسمه ده. Publishable Key وکاروئ؛ Secret Key په اپ کې مه کاروئ.',
+      'backend_init_failed': 'Supabase د پیل پر مهال خطا ورکړه. URL او Publishable Key په GitHub Secrets کې بیا وګورئ.',
       'most_read': 'ډېر لوستل شوي',
       'views': 'کتنې',
       'quran_search_hint': 'د سورت نوم، شمېره یا مانا ولټوئ', 'quran_surah_index': 'د سورتونو لېست', 'quran_ayahs': 'آیتونه', 'quran_ayah': 'آیت', 'quran_meccan': 'مکي', 'quran_medinan': 'مدني', 'quran_last_read': 'وروستی لوستل', 'quran_load_error_title': 'د قرآن سرچینه نه پرانیستل کېږي', 'quran_load_error_body': 'د قرآن د سورتونو لېست له آنلاین سرچینې ترلاسه نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ.', 'quran_no_search_results': 'د لټون سره برابر سورت ونه موندل شو.', 'quran_loading': 'د سورت کره متن او تلاوت راځي...', 'quran_integrity_error_title': 'د سورت کره‌والی تایید نه شو', 'quran_integrity_error_body': 'د آیتونو شمېر، ترتیب یا د غږ سرچینه له تایید سره برابره نه وه؛ نو دا سورت مو ښکاره نه کړ. بیا هڅه وکړئ.', 'quran_source_note': 'د عربي متن سرچینه: AlQuranCloud، نسخه quran-uthmani. غږیز تلاوت: مشاري العفاسي. د عربي متن املا او نښې هماغسې ساتل کېږي لکه سرچینه چې یې راکوي.', 'quran_reciter': 'قاري', 'quran_audio_rights': 'غږیز تلاوت د شخصي او تعلیمي کارونې لپاره دی؛ د تجارتي استعمال لپاره د قاري د اجازې شرطونه جلا تایید کړئ.', 'quran_audio_error': 'غږیز تلاوت اوس ونه چلېد؛ انټرنېټ وګورئ او بیا هڅه وکړئ.', 'quran_previous_ayah': 'مخکینی آیت', 'quran_next_ayah': 'راتلونکی آیت', 'quran_play_surah': 'د سورت تلاوت پیل', 'clear': 'پاکول',
@@ -37,6 +42,11 @@ class NavaStrings {
       'quran_accuracy_note': 'د قرآن کریم د متن او تلاوت د کره‌والي لپاره به د سرچینې نوم، د قاري معلومات او د غږیز فایل لینک له ازموینې وروسته ثبت شي.',
     },
     'fa': {
+      'backend_missing_url': 'SUPABASE_URL در فرایند ساخت GitHub تنظیم نشده است.',
+      'backend_missing_key': 'کلید انتشار Supabase در فرایند ساخت GitHub تنظیم نشده است.',
+      'backend_invalid_url': 'نشانی Supabase معتبر نیست؛ باید با https:// آغاز شود.',
+      'backend_invalid_key': 'قالب کلید Supabase نادرست است. از Publishable Key استفاده کنید، نه Secret Key.',
+      'backend_init_failed': 'Supabase هنگام راه‌اندازی خطا داد. URL و Publishable Key را در GitHub Secrets بررسی کنید.',
       'most_read': 'پربازدیدترین خبرها',
       'views': 'بازدید',
       'quran_search_hint': 'نام، شماره یا معنای سوره را جستجو کنید', 'quran_surah_index': 'فهرست سوره‌ها', 'quran_ayahs': 'آیه', 'quran_ayah': 'آیه', 'quran_meccan': 'مکی', 'quran_medinan': 'مدنی', 'quran_last_read': 'آخرین مطالعه', 'quran_load_error_title': 'منبع قرآن باز نشد', 'quran_load_error_body': 'فهرست سوره‌ها از منبع آنلاین دریافت نشد. اینترنت را بررسی و دوباره تلاش کنید.', 'quran_no_search_results': 'سوره‌ای مطابق جستجو پیدا نشد.', 'quran_loading': 'متن و تلاوت سوره دریافت می‌شود...', 'quran_integrity_error_title': 'درستی سوره تأیید نشد', 'quran_integrity_error_body': 'تعداد آیات، ترتیب یا منبع صوتی با اطلاعات تأییدشده مطابقت نداشت؛ بنابراین سوره نمایش داده نشد. دوباره تلاش کنید.', 'quran_source_note': 'منبع متن عربی: AlQuranCloud، نسخه quran-uthmani. تلاوت صوتی: مشاری العفاسی. رسم‌الخط و نشانه‌های متن دقیقاً مطابق منبع حفظ می‌شود.', 'quran_reciter': 'قاری', 'quran_audio_rights': 'تلاوت صوتی برای استفاده شخصی و آموزشی ارائه می‌شود؛ برای استفاده تجاری، مجوز قاری را جداگانه بررسی کنید.', 'quran_audio_error': 'تلاوت صوتی پخش نشد؛ اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'quran_previous_ayah': 'آیه قبلی', 'quran_next_ayah': 'آیه بعدی', 'quran_play_surah': 'شروع تلاوت سوره', 'clear': 'پاک کردن',
@@ -64,6 +74,11 @@ class NavaStrings {
       'quran_accuracy_note': 'برای اطمینان از درستی متن و تلاوت قرآن، نام منبع، اطلاعات قاری و لینک صوتی پس از بررسی ثبت می‌شود.',
     },
     'en': {
+      'backend_missing_url': 'SUPABASE_URL was not supplied to the GitHub build.',
+      'backend_missing_key': 'The Supabase publishable key was not supplied to the GitHub build.',
+      'backend_invalid_url': 'The Supabase URL is invalid. It must use HTTPS and a valid project host.',
+      'backend_invalid_key': 'The Supabase key format is invalid. Use a Publishable Key, never a Secret Key in the app.',
+      'backend_init_failed': 'Supabase failed to initialize. Recheck the URL and Publishable Key in GitHub Secrets.',
       'most_read': 'Most read',
       'views': 'views',
       'quran_search_hint': 'Search by surah name, number, or meaning', 'quran_surah_index': 'Surah index', 'quran_ayahs': 'verses', 'quran_ayah': 'Verse', 'quran_meccan': 'Meccan', 'quran_medinan': 'Medinan', 'quran_last_read': 'Continue reading', 'quran_load_error_title': 'Quran source unavailable', 'quran_load_error_body': 'The surah index could not be loaded from the online source. Check your connection and retry.', 'quran_no_search_results': 'No surah matched your search.', 'quran_loading': 'Loading the verified surah text and recitation...', 'quran_integrity_error_title': 'Surah verification failed', 'quran_integrity_error_body': 'The verse count, ordering, or audio source did not match the verified metadata, so this surah was not displayed. Please retry.', 'quran_source_note': 'Arabic text source: AlQuranCloud, quran-uthmani edition. Recitation: Mishary Alafasy. The Arabic spelling and diacritics are displayed exactly as supplied by the source.', 'quran_reciter': 'Reciter', 'quran_audio_rights': 'Recitation is streamed for personal and educational use. Check the reciter\'s permission terms separately before commercial use.', 'quran_audio_error': 'The recitation could not be played. Check your connection and try again.', 'quran_previous_ayah': 'Previous verse', 'quran_next_ayah': 'Next verse', 'quran_play_surah': 'Play surah', 'clear': 'Clear',
@@ -91,6 +106,11 @@ class NavaStrings {
       'quran_accuracy_note': 'The source name, reciter details, and audio link will be recorded after accuracy and availability checks.',
     },
     'ar': {
+      'backend_missing_url': 'لم يتم تمرير SUPABASE_URL إلى عملية البناء في GitHub.',
+      'backend_missing_key': 'لم يتم تمرير مفتاح Supabase القابل للنشر إلى عملية البناء.',
+      'backend_invalid_url': 'رابط Supabase غير صالح. يجب أن يبدأ بـ https://.',
+      'backend_invalid_key': 'تنسيق مفتاح Supabase غير صالح. استخدم Publishable Key وليس Secret Key داخل التطبيق.',
+      'backend_init_failed': 'حدث خطأ أثناء تهيئة Supabase. تحقق من URL وPublishable Key في GitHub Secrets.',
       'most_read': 'الأكثر قراءة',
       'views': 'مشاهدة',
       'quran_search_hint': 'ابحث باسم السورة أو رقمها أو معناها', 'quran_surah_index': 'فهرس السور', 'quran_ayahs': 'آيات', 'quran_ayah': 'آية', 'quran_meccan': 'مكية', 'quran_medinan': 'مدنية', 'quran_last_read': 'متابعة القراءة', 'quran_load_error_title': 'مصدر القرآن غير متاح', 'quran_load_error_body': 'تعذر تحميل فهرس السور من المصدر عبر الإنترنت. تحقق من الاتصال وحاول مرة أخرى.', 'quran_no_search_results': 'لم يتم العثور على سورة مطابقة للبحث.', 'quran_loading': 'جارٍ تحميل نص السورة وتلاوتها الموثقة...', 'quran_integrity_error_title': 'تعذر التحقق من السورة', 'quran_integrity_error_body': 'لم يتطابق عدد الآيات أو ترتيبها أو مصدر الصوت مع البيانات الموثقة؛ لذلك لم نعرض السورة. حاول مرة أخرى.', 'quran_source_note': 'مصدر النص العربي: AlQuranCloud، إصدار quran-uthmani. التلاوة: مشاري العفاسي. يُعرض الرسم العربي وعلامات التشكيل كما وردت من المصدر تماماً.', 'quran_reciter': 'القارئ', 'quran_audio_rights': 'تُبث التلاوة للاستخدام الشخصي والتعليمي؛ تحقق من شروط إذن القارئ بشكل منفصل قبل الاستخدام التجاري.', 'quran_audio_error': 'تعذر تشغيل التلاوة. تحقق من اتصال الإنترنت وحاول مرة أخرى.', 'quran_previous_ayah': 'الآية السابقة', 'quran_next_ayah': 'الآية التالية', 'quran_play_surah': 'تشغيل السورة', 'clear': 'مسح',

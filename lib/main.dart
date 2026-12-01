@@ -13,16 +13,27 @@ Future<void> main() async {
   final controller = AppController();
   await controller.load();
 
-  if (AppConfig.hasSupabaseCredentials) {
+  final credentialIssue = AppConfig.validateCredentials(
+    url: AppConfig.supabaseUrl,
+    key: AppConfig.supabaseAnonKey,
+  );
+
+  if (credentialIssue != null) {
+    AppConfig.supabaseStartupIssue = credentialIssue;
+  } else {
     try {
       await Supabase.initialize(
         url: AppConfig.supabaseUrl,
         publishableKey: AppConfig.supabaseAnonKey,
       );
       AppConfig.supabaseInitialized = true;
-    } catch (_) {
-      // The UI will explain that the service is unavailable; startup continues.
+      AppConfig.supabaseStartupIssue = null;
+    } catch (error) {
+      // Keep startup available, but surface a safe diagnostic without printing
+      // the URL or publishable key into the UI or logs.
       AppConfig.supabaseInitialized = false;
+      AppConfig.supabaseStartupIssue =
+          'backend_init_failed:${error.runtimeType}';
     }
   }
 
