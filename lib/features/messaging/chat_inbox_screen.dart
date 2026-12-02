@@ -371,6 +371,8 @@ class _MemberAuthPanelState extends State<_MemberAuthPanel> {
   bool _creatingAccount = false;
   bool _busy = false;
   bool _hidePassword = true;
+  bool _awaitingConfirmation = false;
+  String? _pendingConfirmationEmail;
 
   @override
   void dispose() {
@@ -393,6 +395,10 @@ class _MemberAuthPanelState extends State<_MemberAuthPanel> {
         );
         if (!mounted) return;
         if (response.session == null) {
+          setState(() {
+            _awaitingConfirmation = true;
+            _pendingConfirmationEmail = _email.text.trim();
+          });
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(strings.get('check_email'))),
           );
@@ -404,6 +410,7 @@ class _MemberAuthPanelState extends State<_MemberAuthPanel> {
           email: _email.text,
           password: _password.text,
         );
+        _awaitingConfirmation = false;
         widget.onAuthenticated();
       }
     } on AuthException catch (error) {
@@ -493,10 +500,27 @@ class _MemberAuthPanelState extends State<_MemberAuthPanel> {
                               )
                             : Text(strings.get(_creatingAccount ? 'create_account' : 'sign_in')),
                       ),
+                      if (_awaitingConfirmation) ...[
+                        const SizedBox(height: 10),
+                        Text(
+                          strings.get('email_delivery_note'),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(height: 1.5),
+                        ),
+                        TextButton.icon(
+                          onPressed: _busy ? null : _resendConfirmation,
+                          icon: const Icon(Icons.mark_email_read_outlined),
+                          label: Text(strings.get('resend_confirmation')),
+                        ),
+                      ],
                       TextButton(
                         onPressed: _busy
                             ? null
-                            : () => setState(() => _creatingAccount = !_creatingAccount),
+                            : () => setState(() {
+                                  _creatingAccount = !_creatingAccount;
+                                  _awaitingConfirmation = false;
+                                  _pendingConfirmationEmail = null;
+                                }),
                         child: Text(strings.get(_creatingAccount ? 'member_login' : 'member_signup')),
                       ),
                       const SizedBox(height: 8),
