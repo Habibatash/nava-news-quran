@@ -39,9 +39,6 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
           showFullscreenButton: true,
           privacyEnhancedMode: true,
         ),
-        onLoadError: (_) {
-          if (mounted) setState(() => _error = 'unavailable');
-        },
       );
     } else {
       unawaited(_initializeStream());
