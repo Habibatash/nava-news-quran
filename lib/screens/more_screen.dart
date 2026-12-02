@@ -1,0 +1,253 @@
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../app/app_controller.dart';
+import '../l10n/nava_strings.dart';
+import 'settings_screen.dart';
+
+class MoreScreen extends StatelessWidget {
+  const MoreScreen({super.key, required this.controller});
+
+  final AppController controller;
+
+  Future<void> _openLink(BuildContext context, String value) async {
+    final uri = Uri.parse(value);
+    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(NavaStrings.of(context).get('social_error'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = NavaStrings.of(context);
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(s.get('more'))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+        children: [
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                  colors: [Color(0xFF10152F), Color(0xFF283D80)],
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('NAVA', style: theme.textTheme.headlineMedium?.copyWith(
+                    color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 2,
+                  )),
+                  const SizedBox(height: 6),
+                  Text(s.get('more_intro'), style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white.withValues(alpha: 0.88), height: 1.5,
+                  )),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Card(
+            child: ExpansionTile(
+              leading: const Icon(Icons.info_outline_rounded),
+              title: Text(s.get('about_us'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text(s.get('about_us_subtitle')),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              children: [
+                Text(s.get('about_us_body'), style: const TextStyle(height: 1.7)),
+                const SizedBox(height: 12),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FilledButton.icon(
+                    onPressed: () => showAboutDialog(
+                      context: context,
+                      applicationName: 'NAVA',
+                      applicationVersion: '0.7.3',
+                      applicationLegalese: s.get('creator_line'),
+                      children: [Text(s.get('about_us_body'))],
+                    ),
+                    icon: const Icon(Icons.person_outline),
+                    label: Text(s.get('creator_line')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Card(
+            child: ExpansionTile(
+              leading: const Icon(Icons.contact_support_outlined),
+              title: Text(s.get('contact_us'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text(s.get('contact_subtitle')),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              children: [
+                Text(s.get('contact_invitation'), style: const TextStyle(height: 1.6)),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _openLink(
+                      context,
+                      'https://wa.me/93794180038?text=${Uri.encodeComponent(s.get('contact_message'))}',
+                    ),
+                    icon: const Icon(Icons.chat_rounded),
+                    label: Text('WhatsApp  0794180038'),
+                  ),
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _openLink(context, 'https://x.com/Ha_afghan123'),
+                    icon: const Icon(Icons.alternate_email_rounded),
+                    label: const Text('X  @Ha_afghan123'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Card(
+            child: ExpansionTile(
+              leading: const Icon(Icons.public_rounded),
+              title: Text(s.get('world_clock'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text(s.get('world_clock_subtitle')),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              children: [
+                Text(s.get('world_clock_note'), style: const TextStyle(height: 1.6)),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(builder: (_) => const WorldClockScreen()),
+                    ),
+                    icon: const Icon(Icons.schedule_rounded),
+                    label: Text(s.get('open_world_clock')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.settings_outlined),
+              title: Text(s.get('settings'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text(s.get('settings')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => SettingsScreen(controller: controller),
+                ),
+              ),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.notifications_active_outlined),
+              title: Text(s.get('notifications')),
+              subtitle: Text(s.get('notifications_setup_note')),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class WorldClockScreen extends StatefulWidget {
+  const WorldClockScreen({super.key});
+
+  @override
+  State<WorldClockScreen> createState() => _WorldClockScreenState();
+}
+
+class _WorldClockScreenState extends State<WorldClockScreen> {
+  static const _cities = <(String, String, String)>[
+    ('Kabul', 'کابل', 'Asia/Kabul'),
+    ('Dushanbe', 'دوشنبه', 'Asia/Dushanbe'),
+    ('Islamabad', 'اسلام‌آباد', 'Asia/Karachi'),
+    ('Dubai', 'دبي', 'Asia/Dubai'),
+    ('Istanbul', 'استانبول', 'Europe/Istanbul'),
+    ('London', 'لندن', 'Europe/London'),
+    ('New York', 'نیویارک', 'America/New_York'),
+    ('Tokyo', 'توکیو', 'Asia/Tokyo'),
+  ];
+
+  late final Timer _ticker;
+  DateTime _now = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    tzdata.initializeTimeZones();
+    _ticker = Timer.periodic(const Duration(seconds: 20), (_) {
+      if (mounted) setState(() => _now = DateTime.now());
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker.cancel();
+    super.dispose();
+  }
+
+  String _format(DateTime value) {
+    final hour = value.hour.toString().padLeft(2, '0');
+    final minute = value.minute.toString().padLeft(2, '0');
+    final second = value.second.toString().padLeft(2, '0');
+    return '$hour:$minute:$second';
+  }
+
+  String _date(DateTime value) =>
+      '${value.year}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final s = NavaStrings.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(s.get('world_clock'))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.phone_android_rounded)),
+              title: Text(s.get('your_local_time')),
+              subtitle: Text('${_now.timeZoneName} · UTC${_now.timeZoneOffset.isNegative ? '-' : '+'}${_now.timeZoneOffset.inHours.abs()}'),
+              trailing: Text(_format(_now), style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w900, fontFeatures: const [],
+              )),
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final city in _cities)
+            Card(
+              child: Builder(builder: (context) {
+                final location = tzdata.getLocation(city.$3);
+                final cityNow = tzdata.TZDateTime.from(_now.toUtc(), location);
+                return ListTile(
+                  leading: const CircleAvatar(child: Icon(Icons.location_city_rounded)),
+                  title: Text(Localizations.localeOf(context).languageCode == 'ps' ? city.$2 : city.$1),
+                  subtitle: Text('${city.$3} · ${_date(cityNow)}'),
+                  trailing: Text(_format(cityNow), style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  )),
+                );
+              }),
+            ),
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(s.get('world_clock_data_note'), style: Theme.of(context).textTheme.bodySmall),
+          ),
+        ],
+      ),
+    );
+  }
+}
