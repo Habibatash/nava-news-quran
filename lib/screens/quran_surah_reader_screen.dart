@@ -6,6 +6,7 @@ import 'package:just_audio/just_audio.dart';
 import '../l10n/nava_strings.dart';
 import '../models/quran_models.dart';
 import '../services/quran_repository.dart';
+import '../services/quran_sixteen_line_layout.dart';
 import '../widgets/empty_state.dart';
 
 class QuranSurahReaderScreen extends StatefulWidget {
@@ -36,6 +37,9 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
   int? _preparedSurahNumber;
   bool _preparingAudio = false;
   String? _audioError;
+  bool _sixteenLineMode = false;
+  int _mushafPage = 0;
+  final PageController _mushafPageController = PageController();
 
   @override
   void initState() {
@@ -64,6 +68,7 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
   void dispose() {
     _indexSubscription?.cancel();
     _errorSubscription?.cancel();
+    _mushafPageController.dispose();
     unawaited(_player.dispose());
     _repository.close();
     super.dispose();
@@ -252,6 +257,134 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
     );
   }
 
+
+  Widget _buildSixteenLineReader(
+    BuildContext context,
+    QuranSurahContent content,
+  ) {
+    final strings = NavaStrings.of(context);
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final lineStyle = theme.textTheme.bodyLarge!.copyWith(
+          fontSize: 23,
+          height: 1.2,
+          fontWeight: FontWeight.w500,
+        );
+        final pages = QuranSixteenLineLayout.buildPages(
+          ayahs: content.ayahs,
+          maxWidth: (constraints.maxWidth - 64).clamp(120, 1200),
+          textStyle: lineStyle,
+        );
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      strings.get('quran_sixteen_lines'),
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '${_mushafPage + 1} / ${pages.length}',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView.builder(
+                controller: _mushafPageController,
+                itemCount: pages.length,
+                onPageChanged: (page) {
+                  if (mounted) setState(() => _mushafPage = page);
+                },
+                itemBuilder: (context, pageIndex) {
+                  return Container(
+                    margin: const EdgeInsets.fromLTRB(10, 4, 10, 12),
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFAEC),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: const Color(0xFFD9C79F)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.06),
+                          blurRadius: 9,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Text(
+                          content.surah.arabicName,
+                          textDirection: TextDirection.rtl,
+                          style: const TextStyle(
+                            color: Color(0xFF4A3923),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const Divider(color: Color(0xFFD9C79F), height: 18),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              for (final line in pages[pageIndex])
+                                Expanded(
+                                  child: Align(
+                                    alignment: Alignment.center,
+                                    child: line.isEmpty
+                                        ? const SizedBox.shrink()
+                                        : FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            child: Directionality(
+                                              textDirection: TextDirection.rtl,
+                                              child: Text(
+                                                line,
+                                                maxLines: 1,
+                                                textAlign: TextAlign.center,
+                                                style: lineStyle.copyWith(
+                                                  color: const Color(0xFF2D241A),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        const Divider(color: Color(0xFFD9C79F), height: 16),
+                        Text(
+                          strings.get('quran_16line_note'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Color(0xFF776A55),
+                            fontSize: 10,
+                            height: 1.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _buildReader(BuildContext context, QuranSurahContent content) {
     final strings = NavaStrings.of(context);
     final theme = Theme.of(context);
@@ -271,13 +404,31 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: strings.get('quran_play_surah'),
-            onPressed: () => _playFrom(content, 0),
-            icon: const Icon(Icons.play_circle_outline_rounded),
+            tooltip: strings.get(
+              _sixteenLineMode ? 'quran_ayah_view' : 'quran_sixteen_lines',
+            ),
+            onPressed: () => setState(() {
+              _sixteenLineMode = !_sixteenLineMode;
+              _mushafPage = 0;
+              if (_mushafPageController.hasClients) {
+                _mushafPageController.jumpToPage(0);
+              }
+            }),
+            icon: Icon(
+              _sixteenLineMode ? Icons.format_list_bulleted_rounded : Icons.menu_book_rounded,
+            ),
           ),
+          if (!_sixteenLineMode)
+            IconButton(
+              tooltip: strings.get('quran_play_surah'),
+              onPressed: () => _playFrom(content, 0),
+              icon: const Icon(Icons.play_circle_outline_rounded),
+            ),
         ],
       ),
-      body: ListView.builder(
+      body: _sixteenLineMode
+          ? _buildSixteenLineReader(context, content)
+          : ListView.builder(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 22),
         itemCount: content.ayahs.length + 1,
         itemBuilder: (context, itemIndex) {
@@ -396,7 +547,7 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
           );
         },
       ),
-      bottomNavigationBar: _buildPlayer(context, content, strings),
+      bottomNavigationBar: _sixteenLineMode ? null : _buildPlayer(context, content, strings),
     );
   }
 
