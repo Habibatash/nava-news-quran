@@ -332,47 +332,45 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-                    import plistlib
-                    from pathlib import Path
+          import plistlib
+          from pathlib import Path
           
-                    entitlements = Path('ios/Runner/Runner.entitlements')
-                    entitlements.write_bytes(plistlib.dumps({
-                        'aps-environment': '$(APS_ENVIRONMENT)',
-                    }))
-                    project = Path('ios/Runner.xcodeproj/project.pbxproj')
-                    text = project.read_text()
-                    for configuration in ('Debug', 'Release', 'Profile'):
-                        marker = f'/* {configuration} */ = {'
-                        cursor = 0
-                        while True:
-                            start = text.find(marker, cursor)
-                            if start < 0:
-                                break
-                            settings = text.find('buildSettings = {', start)
-                            end = text.find('name = ' + configuration + ';', settings)
-                            if settings < 0 or end < 0:
-                                cursor = start + len(marker)
-                                continue
-                            block = text[settings:end]
-                            if 'PRODUCT_BUNDLE_IDENTIFIER' not in block:
-                                cursor = end + len(configuration) + 8
-                                continue
-                            additions = []
-                            if 'CODE_SIGN_ENTITLEMENTS' not in block:
-                                additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
-                            if 'APS_ENVIRONMENT' not in block:
-                                value = 'development' if configuration == 'Debug' else 'production'
-                                additions.append('APS_ENVIRONMENT = ' + value + ';')
-                            if additions:
-                                insert_at = settings + len('buildSettings = {')
-                                text = text[:insert_at] + '\\n\\t\\t\\t\\t' + '\\n\\t\\t\\t\\t'.join(additions) + text[insert_at:]
-                                end += sum(len(line) + 5 for line in additions)
-                            cursor = end + len(configuration) + 8
-                    if text.count('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;') < 3:
-                        raise SystemExit('Could not configure Runner APNs entitlements in all build configurations')
-                    project.write_text(text)
-                    print('iOS APNs entitlement configured for Debug/Release/Profile.')
-                    PY
+          entitlements = Path('ios/Runner/Runner.entitlements')
+          entitlements.write_bytes(plistlib.dumps({'aps-environment': '$(APS_ENVIRONMENT)'}))
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          text = project.read_text()
+          for configuration in ('Debug', 'Release', 'Profile'):
+              marker = '/* ' + configuration + ' */ = {'
+              cursor = 0
+              while True:
+                  start = text.find(marker, cursor)
+                  if start < 0:
+                      break
+                  settings = text.find('buildSettings = {', start)
+                  end = text.find('name = ' + configuration + ';', settings)
+                  if settings < 0 or end < 0:
+                      cursor = start + len(marker)
+                      continue
+                  block = text[settings:end]
+                  if 'PRODUCT_BUNDLE_IDENTIFIER' not in block:
+                      cursor = end + len(configuration) + 8
+                      continue
+                  additions = []
+                  if 'CODE_SIGN_ENTITLEMENTS' not in block:
+                      additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
+                  if 'APS_ENVIRONMENT' not in block:
+                      value = 'development' if configuration == 'Debug' else 'production'
+                      additions.append('APS_ENVIRONMENT = ' + value + ';')
+                  if additions:
+                      insert_at = settings + len('buildSettings = {')
+                      text = text[:insert_at] + '\n\t\t\t\t' + '\n\t\t\t\t'.join(additions) + text[insert_at:]
+                      end += sum(len(line) + 5 for line in additions)
+                  cursor = end + len(configuration) + 8
+          if text.count('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;') < 3:
+              raise SystemExit('Could not configure Runner APNs entitlements in all build configurations')
+          project.write_text(text)
+          print('iOS APNs entitlement configured for Debug/Release/Profile.')
+          PY
       - name: Resolve packages
         run: flutter pub get
       - name: Generate NAVA launcher icons
@@ -482,47 +480,45 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-                    import plistlib
-                    from pathlib import Path
+          import plistlib
+          from pathlib import Path
           
-                    entitlements = Path('ios/Runner/Runner.entitlements')
-                    entitlements.write_bytes(plistlib.dumps({
-                        'aps-environment': '$(APS_ENVIRONMENT)',
-                    }))
-                    project = Path('ios/Runner.xcodeproj/project.pbxproj')
-                    text = project.read_text()
-                    for configuration in ('Debug', 'Release', 'Profile'):
-                        marker = f'/* {configuration} */ = {'
-                        cursor = 0
-                        while True:
-                            start = text.find(marker, cursor)
-                            if start < 0:
-                                break
-                            settings = text.find('buildSettings = {', start)
-                            end = text.find('name = ' + configuration + ';', settings)
-                            if settings < 0 or end < 0:
-                                cursor = start + len(marker)
-                                continue
-                            block = text[settings:end]
-                            if 'PRODUCT_BUNDLE_IDENTIFIER' not in block:
-                                cursor = end + len(configuration) + 8
-                                continue
-                            additions = []
-                            if 'CODE_SIGN_ENTITLEMENTS' not in block:
-                                additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
-                            if 'APS_ENVIRONMENT' not in block:
-                                value = 'development' if configuration == 'Debug' else 'production'
-                                additions.append('APS_ENVIRONMENT = ' + value + ';')
-                            if additions:
-                                insert_at = settings + len('buildSettings = {')
-                                text = text[:insert_at] + '\\n\\t\\t\\t\\t' + '\\n\\t\\t\\t\\t'.join(additions) + text[insert_at:]
-                                end += sum(len(line) + 5 for line in additions)
-                            cursor = end + len(configuration) + 8
-                    if text.count('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;') < 3:
-                        raise SystemExit('Could not configure Runner APNs entitlements in all build configurations')
-                    project.write_text(text)
-                    print('iOS APNs entitlement configured for Debug/Release/Profile.')
-                    PY
+          entitlements = Path('ios/Runner/Runner.entitlements')
+          entitlements.write_bytes(plistlib.dumps({'aps-environment': '$(APS_ENVIRONMENT)'}))
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          text = project.read_text()
+          for configuration in ('Debug', 'Release', 'Profile'):
+              marker = '/* ' + configuration + ' */ = {'
+              cursor = 0
+              while True:
+                  start = text.find(marker, cursor)
+                  if start < 0:
+                      break
+                  settings = text.find('buildSettings = {', start)
+                  end = text.find('name = ' + configuration + ';', settings)
+                  if settings < 0 or end < 0:
+                      cursor = start + len(marker)
+                      continue
+                  block = text[settings:end]
+                  if 'PRODUCT_BUNDLE_IDENTIFIER' not in block:
+                      cursor = end + len(configuration) + 8
+                      continue
+                  additions = []
+                  if 'CODE_SIGN_ENTITLEMENTS' not in block:
+                      additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
+                  if 'APS_ENVIRONMENT' not in block:
+                      value = 'development' if configuration == 'Debug' else 'production'
+                      additions.append('APS_ENVIRONMENT = ' + value + ';')
+                  if additions:
+                      insert_at = settings + len('buildSettings = {')
+                      text = text[:insert_at] + '\n\t\t\t\t' + '\n\t\t\t\t'.join(additions) + text[insert_at:]
+                      end += sum(len(line) + 5 for line in additions)
+                  cursor = end + len(configuration) + 8
+          if text.count('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;') < 3:
+              raise SystemExit('Could not configure Runner APNs entitlements in all build configurations')
+          project.write_text(text)
+          print('iOS APNs entitlement configured for Debug/Release/Profile.')
+          PY
       - name: Resolve Flutter dependencies and lock versions
         run: flutter pub get
       - name: Package complete source and prompt
