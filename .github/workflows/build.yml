@@ -328,6 +328,48 @@ jobs:
           with path.open('wb') as file:
               plistlib.dump(data, file)
           PY
+      - name: Add iOS Push Notifications entitlement
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+
+          entitlements = Path('ios/Runner/Runner.entitlements')
+          entitlements.write_bytes(plistlib.dumps({
+              'aps-environment': '$(APS_ENVIRONMENT)',
+          }))
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          text = project.read_text()
+          for configuration in ('Debug', 'Release', 'Profile'):
+              marker = f'/* {configuration} */ = {{'
+              start = text.find(marker)
+              if start < 0:
+                  continue
+              settings = text.find('buildSettings = {', start)
+              if settings < 0:
+                  continue
+              next_config = text.find('/* ', start + len(marker))
+              if next_config >= 0 and settings > next_config:
+                  continue
+              end = text.find('name = ' + configuration + ';', settings)
+              if end < 0:
+                  continue
+              block = text[settings:end]
+              additions = []
+              if 'CODE_SIGN_ENTITLEMENTS' not in block:
+                  additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
+              if 'APS_ENVIRONMENT' not in block:
+                  value = 'development' if configuration == 'Debug' else 'production'
+                  additions.append('APS_ENVIRONMENT = ' + value + ';')
+              if additions:
+                  insert_at = settings + len('buildSettings = {')
+                  text = text[:insert_at] + '\n\t\t\t\t' + '\n\t\t\t\t'.join(additions) + text[insert_at:]
+          if 'CODE_SIGN_ENTITLEMENTS' not in text:
+              raise SystemExit('Could not configure iOS Push Notifications entitlement')
+          project.write_text(text)
+          print('iOS APNs entitlement configured for Debug/Release/Profile.')
+          PY
       - name: Resolve packages
         run: flutter pub get
       - name: Generate NAVA launcher icons
@@ -432,6 +474,48 @@ jobs:
               url_types.append(callback)
           with plist_path.open('wb') as handle:
               plistlib.dump(data, handle)
+          PY
+      - name: Add iOS Push Notifications entitlement to source package
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+
+          entitlements = Path('ios/Runner/Runner.entitlements')
+          entitlements.write_bytes(plistlib.dumps({
+              'aps-environment': '$(APS_ENVIRONMENT)',
+          }))
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          text = project.read_text()
+          for configuration in ('Debug', 'Release', 'Profile'):
+              marker = f'/* {configuration} */ = {{'
+              start = text.find(marker)
+              if start < 0:
+                  continue
+              settings = text.find('buildSettings = {', start)
+              if settings < 0:
+                  continue
+              next_config = text.find('/* ', start + len(marker))
+              if next_config >= 0 and settings > next_config:
+                  continue
+              end = text.find('name = ' + configuration + ';', settings)
+              if end < 0:
+                  continue
+              block = text[settings:end]
+              additions = []
+              if 'CODE_SIGN_ENTITLEMENTS' not in block:
+                  additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
+              if 'APS_ENVIRONMENT' not in block:
+                  value = 'development' if configuration == 'Debug' else 'production'
+                  additions.append('APS_ENVIRONMENT = ' + value + ';')
+              if additions:
+                  insert_at = settings + len('buildSettings = {')
+                  text = text[:insert_at] + '\n\t\t\t\t' + '\n\t\t\t\t'.join(additions) + text[insert_at:]
+          if 'CODE_SIGN_ENTITLEMENTS' not in text:
+              raise SystemExit('Could not configure iOS Push Notifications entitlement')
+          project.write_text(text)
+          print('iOS APNs entitlement configured for Debug/Release/Profile.')
           PY
       - name: Resolve Flutter dependencies and lock versions
         run: flutter pub get
