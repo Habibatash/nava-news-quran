@@ -92,7 +92,10 @@ class NavaStrings {
       'maghrib': "ماښام",
       'isha': "ماخوستن",
       'notifications_android_ready': "په دې وسیله کې د خبرتیاوو اجازه ورکولای شئ.",
-      'notifications_note': "د خبرتیاوو سویچ اجازه او ګډون فعالوي؛ د نوي خبر د Push لېږلو لپاره د سرور Firebase تنظیم هم اړین دی.",
+      'notifications_note': "دا سویچ د دې وسیلې اجازه او ګډون کنټرولوي؛ د خبرونو د استولو لپاره د سرور Firebase برخه هم اړینه ده.",
+      'notifications_device_enabled': "دا وسیله د خبرتیاوو له ډلې سره ونښلول شوه. د خبرونو رارسېدو لپاره د سرور Push برخه هم باید فعاله وي.",
+      'notifications_device_ready': "د دې وسیلې ګډون فعالولای شئ؛ د سرور د خبرونو لېږلو تنظیم هم اړین دی.",
+      'notifications_setup_required': "د دې وسیلې Firebase تنظیم بشپړ نه دی. د Android یا iPhone تنظیمات وګورئ.",
     },
     'fa': {
       'notifications_enabled': 'اعلان‌های خبر فعال شد.',
@@ -177,7 +180,10 @@ class NavaStrings {
       'asr': "عصر",
       'maghrib': "مغرب",
       'isha': "عشا",
-      'notifications_note': "کلید اعلان، اجازه و اشتراک را فعال می‌کند؛ برای ارسال Push خبر جدید، تنظیم Firebase در سرور نیز لازم است.",
+      'notifications_note': "این کلید مجوز و اشتراک همین دستگاه را کنترل می‌کند؛ ارسال اعلان خبرها به تنظیم Firebase در سرور نیز نیاز دارد.",
+      'notifications_device_enabled': "این دستگاه به گروه اعلان‌ها متصل شد. برای دریافت خبرها، ارسال Push از سرور نیز باید فعال باشد.",
+      'notifications_device_ready': "می‌توانید اشتراک این دستگاه را فعال کنید؛ تنظیم ارسال خبر از سرور نیز لازم است.",
+      'notifications_setup_required': "تنظیم Firebase این دستگاه کامل نیست. تنظیمات Android یا iPhone را بررسی کنید.",
     },
     'en': {
       'notifications_enabled': 'News notifications are enabled.',
@@ -262,7 +268,10 @@ class NavaStrings {
       'maghrib': "Maghrib",
       'isha': "Isha",
       'notifications_android_ready': "You can allow news notifications on this device.",
-      'notifications_note': "The switch requests permission and subscribes this device. Server-side Firebase setup is also required to send breaking-news pushes.",
+      'notifications_note': "This switch controls permission and subscription on this device. Server-side Firebase delivery is also required to send news alerts.",
+      'notifications_device_enabled': "This device joined the news topic. Server-side push delivery must also be configured before news alerts arrive.",
+      'notifications_device_ready': "You can enable this device's subscription. Server-side news delivery must also be configured.",
+      'notifications_setup_required': "Firebase is not configured for this device. Check the Android or iPhone setup.",
     },
     'ar': {
       'notifications_enabled': 'تم تفعيل إشعارات الأخبار.',
@@ -347,7 +356,10 @@ class NavaStrings {
       'asr': "العصر",
       'maghrib': "المغرب",
       'isha': "العشاء",
-      'notifications_note': "يطلب المفتاح الإذن ويشترك الجهاز؛ ويلزم إعداد Firebase على الخادم لإرسال إشعارات الأخبار.",
+      'notifications_note': "يتحكم هذا المفتاح في إذن واشتراك هذا الجهاز؛ ويلزم أيضاً إعداد Firebase على الخادم لإرسال تنبيهات الأخبار.",
+      'notifications_device_enabled': "تم ربط هذا الجهاز بمجموعة الإشعارات. يجب أيضاً إعداد إرسال Push من الخادم لوصول الأخبار.",
+      'notifications_device_ready': "يمكنك تفعيل اشتراك هذا الجهاز؛ كما يلزم إعداد إرسال الأخبار من الخادم.",
+      'notifications_setup_required': "لم يكتمل إعداد Firebase لهذا الجهاز. تحقق من إعدادات Android أو iPhone.",
     },
   };
 
