@@ -163,86 +163,100 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
           child: Container(
             color: Colors.black,
             alignment: Alignment.center,
-            child: const CircularProgressIndicator(),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const CircularProgressIndicator(),
+                const SizedBox(height: 10),
+                Text(
+                  strings.get('video_loading'),
+                  style: const TextStyle(color: Colors.white70),
+                ),
+              ],
+            ),
           ),
         ),
       );
     }
 
-    final value = controller.value;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
-      child: ColoredBox(
-        color: Colors.black,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AspectRatio(
-              aspectRatio: value.aspectRatio > 0 ? value.aspectRatio : 16 / 9,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  VideoPlayer(controller),
-                  if (value.isBuffering)
-                    const CircularProgressIndicator(color: Colors.white),
-                  if (!value.isPlaying)
-                    IconButton.filled(
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.black.withValues(alpha: 0.65),
-                        foregroundColor: Colors.white,
+    return ValueListenableBuilder<VideoPlayerValue>(
+      valueListenable: controller,
+      builder: (context, value, child) {
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: ColoredBox(
+            color: Colors.black,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AspectRatio(
+                  aspectRatio: value.aspectRatio > 0 ? value.aspectRatio : 16 / 9,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      VideoPlayer(controller),
+                      if (value.isBuffering)
+                        const CircularProgressIndicator(color: Colors.white),
+                      if (!value.isPlaying)
+                        IconButton.filled(
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(alpha: 0.65),
+                            foregroundColor: Colors.white,
+                          ),
+                          iconSize: 36,
+                          onPressed: controller.play,
+                          icon: const Icon(Icons.play_arrow_rounded),
+                        ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 2, 10, 8),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          if (value.isPlaying) {
+                            controller.pause();
+                          } else {
+                            controller.play();
+                          }
+                        },
+                        color: Colors.white,
+                        icon: Icon(
+                          value.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                        ),
                       ),
-                      iconSize: 36,
-                      onPressed: controller.play,
-                      icon: const Icon(Icons.play_arrow_rounded),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 2, 10, 8),
-              child: Row(
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      if (value.isPlaying) {
-                        controller.pause();
-                      } else {
-                        controller.play();
-                      }
-                    },
-                    color: Colors.white,
-                    icon: Icon(
-                      value.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    ),
-                  ),
-                  Text(
-                    _duration(value.position),
-                    style: const TextStyle(color: Colors.white70, fontSize: 11),
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: VideoProgressIndicator(
-                      controller,
-                      allowScrubbing: true,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      colors: VideoProgressColors(
-                        playedColor: theme.colorScheme.primary,
-                        bufferedColor: Colors.white54,
-                        backgroundColor: Colors.white24,
+                      Text(
+                        _duration(value.position),
+                        style: const TextStyle(color: Colors.white70, fontSize: 11),
                       ),
-                    ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: VideoProgressIndicator(
+                          controller,
+                          allowScrubbing: true,
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          colors: VideoProgressColors(
+                            playedColor: theme.colorScheme.primary,
+                            bufferedColor: Colors.white54,
+                            backgroundColor: Colors.white24,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        _duration(value.duration),
+                        style: const TextStyle(color: Colors.white70, fontSize: 11),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    _duration(value.duration),
-                    style: const TextStyle(color: Colors.white70, fontSize: 11),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
