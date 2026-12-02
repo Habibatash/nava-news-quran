@@ -49,3 +49,5 @@ flutter:
     - assets/brand/nava_icon_user_source.webp
     - assets/quran/uthmani.json
     - assets/quran/chapters.json
+    - assets/quran/ATTRIBUTION.md
+    - assets/quran/CC-BY-SA-4.0.txt
