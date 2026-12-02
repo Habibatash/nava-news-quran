@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app/app_controller.dart';
 import '../l10n/nava_strings.dart';
@@ -19,6 +20,46 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+  final List<int> _tabHistory = [];
+  DateTime? _lastBackPress;
+
+  void _selectTab(int value) {
+    if (value == _index) return;
+    _tabHistory.add(_index);
+    setState(() => _index = value);
+  }
+
+  void _handleRootBack() {
+    while (_tabHistory.isNotEmpty && _tabHistory.last == _index) {
+      _tabHistory.removeLast();
+    }
+    if (_tabHistory.isNotEmpty) {
+      setState(() => _index = _tabHistory.removeLast());
+      _lastBackPress = null;
+      return;
+    }
+    if (_index != 0) {
+      setState(() => _index = 0);
+      _lastBackPress = null;
+      return;
+    }
+    final now = DateTime.now();
+    final previous = _lastBackPress;
+    if (previous != null && now.difference(previous) <= const Duration(seconds: 2)) {
+      _lastBackPress = null;
+      SystemNavigator.pop();
+      return;
+    }
+    _lastBackPress = now;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(NavaStrings.of(context).get('back_exit_hint')),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +72,21 @@ class _AppShellState extends State<AppShell> {
       MoreScreen(controller: widget.controller),
     ];
 
-    return Scaffold(
-      body: IndexedStack(index: _index, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (value) => setState(() => _index = value),
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+          return;
+        }
+        _handleRootBack();
+      },
+      child: Scaffold(
+        body: IndexedStack(index: _index, children: pages),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: _selectTab,
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.home_outlined),
@@ -64,6 +115,7 @@ class _AppShellState extends State<AppShell> {
           ),
         ],
       ),
+    ),
     );
   }
 }
