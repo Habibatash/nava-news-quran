@@ -15,8 +15,10 @@ import 'services/notification_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Android Firebase settings are supplied by google-services.json at build time.
-  if (Platform.isAndroid) {
+  // Android uses google-services.json; iOS uses GoogleService-Info.plist.
+  // If either platform has not received its Firebase configuration yet, the
+  // rest of NAVA still starts normally and the notification switch stays off.
+  if (Platform.isAndroid || Platform.isIOS) {
     try {
       await Firebase.initializeApp();
       FirebaseMessaging.onBackgroundMessage(

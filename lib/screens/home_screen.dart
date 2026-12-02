@@ -12,6 +12,8 @@ import '../widgets/news_article_card.dart';
 import 'article_detail_screen.dart';
 import 'category_feed_screen.dart';
 import 'search_screen.dart';
+import 'admin_screen.dart';
+import '../l10n/admin_strings.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -119,6 +121,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   onPressed: _openSearch,
                   tooltip: strings.get('search'),
                   icon: const Icon(Icons.search_rounded),
+                ),
+                const SizedBox(width: 5),
+                IconButton.filledTonal(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AdminScreen(),
+                    ),
+                  ),
+                  tooltip: AdminStrings.of(context).get('admin_panel'),
+                  icon: const Icon(Icons.admin_panel_settings_rounded),
                 ),
               ],
             ),
