@@ -34,6 +34,103 @@ jobs:
           cache: true
       - name: Generate Android and iOS platform projects
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
+      - name: Configure Firebase Android app
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import shutil
+          from pathlib import Path
+
+          config_path = Path('google-services.json')
+          if not config_path.is_file():
+              raise SystemExit('google-services.json is missing from the private repository root')
+          config = json.loads(config_path.read_text())
+          clients = config.get('client', [])
+          package_names = [
+              client.get('client_info', {}).get('android_client_info', {}).get('package_name')
+              for client in clients
+          ]
+          expected_package = 'com.nava.nava_news_quran'
+          if expected_package not in package_names:
+              raise SystemExit(
+                  'Firebase Android package mismatch. Expected ' + expected_package
+                  + ', found ' + repr(package_names)
+              )
+
+          destination = Path('android/app/google-services.json')
+          destination.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copyfile(config_path, destination)
+
+          settings_path = Path('android/settings.gradle.kts')
+          settings_text = settings_path.read_text()
+          if 'com.google.gms.google-services' not in settings_text:
+              match = re.search(r'plugins\s*\{.*?\}', settings_text, flags=re.DOTALL)
+              if match is None:
+                  raise SystemExit('Gradle settings plugins block not found')
+              block = match.group(0)
+              block = block[:-1] + '    id("com.google.gms.google-services") version "4.4.2" apply false\n}'
+              settings_text = settings_text[:match.start()] + block + settings_text[match.end():]
+              settings_path.write_text(settings_text)
+
+          app_gradle = Path('android/app/build.gradle.kts')
+          app_text = app_gradle.read_text()
+          if 'com.google.gms.google-services' not in app_text:
+              match = re.search(r'plugins\s*\{.*?\}', app_text, flags=re.DOTALL)
+              if match is None:
+                  raise SystemExit('Android app Gradle plugins block not found')
+              block = match.group(0)
+              block = block[:-1] + '    id("com.google.gms.google-services")\n}'
+              app_text = app_text[:match.start()] + block + app_text[match.end():]
+              app_gradle.write_text(app_text)
+
+
+          # flutter_local_notifications 23 requires Android core-library desugaring.
+          if 'isCoreLibraryDesugaringEnabled' not in app_text:
+              app_text = app_text.replace(
+                  'compileOptions {',
+                  'compileOptions {\n        isCoreLibraryDesugaringEnabled = true',
+                  1,
+              )
+          if 'multiDexEnabled' not in app_text:
+              app_text = app_text.replace(
+                  'defaultConfig {',
+                  'defaultConfig {\n        multiDexEnabled = true',
+                  1,
+              )
+          if 'coreLibraryDesugaring(' not in app_text:
+              app_text += '''
+          dependencies {
+              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+          }
+          '''
+          if 'compileSdk = 36' not in app_text and 'compileSdk = flutter.compileSdkVersion' in app_text:
+              app_text = app_text.replace(
+                  'compileSdk = flutter.compileSdkVersion',
+                  'compileSdk = 36',
+                  1,
+              )
+          app_gradle.write_text(app_text)
+
+          manifest_path = Path('android/app/src/main/AndroidManifest.xml')
+          manifest = manifest_path.read_text()
+          permission = 'android.permission.POST_NOTIFICATIONS'
+          if permission not in manifest:
+              manifest = manifest.replace(
+                  '<application',
+                  '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application',
+                  1,
+              )
+          channel_meta = (
+              '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" '
+              'android:value="nava_news" />'
+          )
+          if 'com.google.firebase.messaging.default_notification_channel_id' not in manifest:
+              manifest = manifest.replace('</application>', '        ' + channel_meta + '\n    </application>', 1)
+          manifest_path.write_text(manifest)
+          print('Firebase Android config validated and installed for', expected_package)
+          PY
       - name: Configure Android Supabase authentication deep link
         shell: bash
         run: |

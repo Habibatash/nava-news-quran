@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:share_plus/share_plus.dart';
@@ -8,12 +9,58 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app/app_controller.dart';
 import '../l10n/nava_strings.dart';
+import '../services/notification_service.dart';
 import 'settings_screen.dart';
 
-class MoreScreen extends StatelessWidget {
+class MoreScreen extends StatefulWidget {
   const MoreScreen({super.key, required this.controller});
 
   final AppController controller;
+
+  @override
+  State<MoreScreen> createState() => _MoreScreenState();
+}
+
+class _MoreScreenState extends State<MoreScreen> {
+  bool _notificationsEnabled = false;
+  bool _notificationLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadNotificationPreference();
+  }
+
+  Future<void> _loadNotificationPreference() async {
+    final enabled = await NotificationService.isNewsNotificationsEnabled();
+    if (mounted) setState(() => _notificationsEnabled = enabled);
+  }
+
+  Future<void> _setNotifications(bool enabled) async {
+    if (_notificationLoading) return;
+    setState(() => _notificationLoading = true);
+    final s = NavaStrings.of(context);
+    var success = false;
+    try {
+      success = enabled
+          ? await NotificationService.enableNewsNotifications()
+          : await NotificationService.disableNewsNotifications();
+    } catch (_) {
+      success = false;
+    }
+    if (!mounted) return;
+    setState(() {
+      _notificationLoading = false;
+      if (success) _notificationsEnabled = enabled;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(s.get(success
+            ? (enabled ? 'notifications_enabled' : 'notifications_disabled')
+            : 'notifications_enable_error')),
+      ),
+    );
+  }
 
   Future<void> _openLink(BuildContext context, String value) async {
     final uri = Uri.parse(value);
@@ -76,7 +123,7 @@ class MoreScreen extends StatelessWidget {
                     onPressed: () => showAboutDialog(
                       context: context,
                       applicationName: 'NAVA',
-                      applicationVersion: '0.7.3',
+                      applicationVersion: '0.7.4',
                       applicationLegalese: s.get('creator_line'),
                       children: [Text(s.get('about_us_body'))],
                     ),
@@ -148,7 +195,7 @@ class MoreScreen extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => SettingsScreen(controller: controller),
+                  builder: (_) => SettingsScreen(controller: widget.controller),
                 ),
               ),
             ),
@@ -166,7 +213,23 @@ class MoreScreen extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.notifications_active_outlined),
               title: Text(s.get('notifications')),
-              subtitle: Text(s.get('notifications_setup_note')),
+              subtitle: Text(
+                defaultTargetPlatform == TargetPlatform.iOS
+                    ? s.get('notifications_ios_pending')
+                    : s.get('notifications_android_ready'),
+              ),
+              trailing: _notificationLoading
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Switch(
+                      value: _notificationsEnabled,
+                      onChanged: NotificationService.isAvailable
+                          ? _setNotifications
+                          : null,
+                    ),
             ),
           ),
         ],

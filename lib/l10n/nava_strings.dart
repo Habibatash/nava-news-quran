@@ -10,6 +10,11 @@ class NavaStrings {
 
   static const Map<String, Map<String, String>> _values = {
     'ps': {
+      'notifications_enabled': 'د خبرونو خبرتیاوې فعاله شوې.',
+      'notifications_disabled': 'د خبرونو خبرتیاوې بندې شوې.',
+      'notifications_enable_error': 'خبرتیاوې فعاله نه شوې. د اجازې او Firebase اتصال وګورئ.',
+      'notifications_android_ready': 'د خبرونو خبرتیاوې په دې Android وسیله کې فعالولای شئ.',
+      'notifications_ios_pending': 'د iPhone لپاره د Firebase فایل او APNs تنظیم لا پاتې دی.',
       'backend_missing_url': 'د GitHub Build کې SUPABASE_URL نه دی ورکړل شوی.',
       'backend_missing_key': 'د GitHub Build کې Publishable Key نه دی ورکړل شوی.',
       'backend_invalid_url': 'د Supabase URL ناسم دی. باید په https:// پیل او د پروژې سم کوربه ولري.',
@@ -43,6 +48,11 @@ class NavaStrings {
       'quran_accuracy_note': 'د قرآن کریم د متن او تلاوت د کره‌والي لپاره به د سرچینې نوم، د قاري معلومات او د غږیز فایل لینک له ازموینې وروسته ثبت شي.',
     },
     'fa': {
+      'notifications_enabled': 'اعلان‌های خبر فعال شد.',
+      'notifications_disabled': 'اعلان‌های خبر غیرفعال شد.',
+      'notifications_enable_error': 'اعلان‌ها فعال نشد. اتصال Firebase و مجوز اعلان‌ها را بررسی کنید.',
+      'notifications_android_ready': 'می‌توانید اعلان خبرها را در این دستگاه Android فعال کنید.',
+      'notifications_ios_pending': 'فایل Firebase و تنظیم APNs برای iPhone هنوز لازم است.',
       'backend_missing_url': 'SUPABASE_URL در فرایند ساخت GitHub تنظیم نشده است.',
       'backend_missing_key': 'کلید انتشار Supabase در فرایند ساخت GitHub تنظیم نشده است.',
       'backend_invalid_url': 'نشانی Supabase معتبر نیست؛ باید با https:// آغاز شود.',
@@ -76,6 +86,11 @@ class NavaStrings {
       'quran_accuracy_note': 'برای اطمینان از درستی متن و تلاوت قرآن، نام منبع، اطلاعات قاری و لینک صوتی پس از بررسی ثبت می‌شود.',
     },
     'en': {
+      'notifications_enabled': 'News notifications are enabled.',
+      'notifications_disabled': 'News notifications are disabled.',
+      'notifications_enable_error': 'Could not enable notifications. Check Firebase setup and permission.',
+      'notifications_android_ready': 'You can enable news alerts on this Android device.',
+      'notifications_ios_pending': 'The iPhone Firebase config file and APNs setup are still required.',
       'backend_missing_url': 'SUPABASE_URL was not supplied to the GitHub build.',
       'backend_missing_key': 'The Supabase publishable key was not supplied to the GitHub build.',
       'backend_invalid_url': 'The Supabase URL is invalid. It must use HTTPS and a valid project host.',
@@ -109,6 +124,11 @@ class NavaStrings {
       'quran_accuracy_note': 'The source name, reciter details, and audio link will be recorded after accuracy and availability checks.',
     },
     'ar': {
+      'notifications_enabled': 'تم تفعيل إشعارات الأخبار.',
+      'notifications_disabled': 'تم إيقاف إشعارات الأخبار.',
+      'notifications_enable_error': 'تعذر تفعيل الإشعارات. تحقق من إعداد Firebase وأذونات الإشعارات.',
+      'notifications_android_ready': 'يمكنك تفعيل إشعارات الأخبار على جهاز Android هذا.',
+      'notifications_ios_pending': 'لا يزال ملف إعداد Firebase وإعداد APNs مطلوبين لجهاز iPhone.',
       'backend_missing_url': 'لم يتم تمرير SUPABASE_URL إلى عملية البناء في GitHub.',
       'backend_missing_key': 'لم يتم تمرير مفتاح Supabase القابل للنشر إلى عملية البناء.',
       'backend_invalid_url': 'رابط Supabase غير صالح. يجب أن يبدأ بـ https://.',

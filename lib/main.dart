@@ -1,3 +1,7 @@
+import 'dart:io' show Platform;
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -6,9 +10,23 @@ import 'app/app_config.dart';
 import 'app/app_controller.dart';
 import 'app/app_theme.dart';
 import 'screens/splash_screen.dart';
+import 'services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Android Firebase settings are supplied by google-services.json at build time.
+  if (Platform.isAndroid) {
+    try {
+      await Firebase.initializeApp();
+      FirebaseMessaging.onBackgroundMessage(
+        navaFirebaseMessagingBackgroundHandler,
+      );
+      await NotificationService.initialize();
+    } catch (_) {
+      // News and Quran remain usable when notification setup is unavailable.
+    }
+  }
 
   final controller = AppController();
   await controller.load();

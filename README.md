@@ -66,6 +66,13 @@ where user_id = 'YOUR_AUTH_USER_UUID';
 
 د لیدنو شمېر د یوه اپ نصب لپاره د هر خبر یوه لیدنه په هره UTC ورځ حسابوي؛ IP پته، برېښنالیک او د کارونکي نوم د کتنو لپاره نه ساتل کېږي. د حذف عمل د تایید کړکۍ لري او تړلې تبصرې/لایکونه د ډیټابېس له cascade سره لرې کېږي.
 
+### Firebase Cloud Messaging (Android setup)
+- د پروژې Android Firebase config د خصوصي Repository په Root کې د `google-services.json` په نوم ساتل کېږي.
+- GitHub Actions د package name `com.nava.nava_news_quran` تاییدوي، فایل د Build په وخت کې `android/app/google-services.json` ته کاپي کوي او Google Services Gradle plugin فعالوي.
+- په Flutter کې `firebase_core`، `firebase_messaging` او `flutter_local_notifications` کارول کېږي؛ د خبرتیاوو اجازه یوازې هغه وخت غوښتل کېږي چې کاروونکی د More برخې Notification switch فعال کړي.
+- د Android وسیله د `nava_news` FCM topic کې ګډون کوي. د واقعي اتومات Push لپاره لا هم باید د Firebase server credential په خوندي Supabase Edge Function Secret کې تنظیم شي او د published article event سره function ونښلول شي؛ د سرور private key په اپ یا ZIP کې مه ږدئ.
+- iOS لا بشپړ نه دی: د Firebase iOS app ثبت، `GoogleService-Info.plist`، Push Notifications capability او APNs authentication key ته اړتیا ده. تر دغو ګامونو iOS notifications مه فعال ګڼئ.
+
 ### د ایمیل تایید او د موبایل Deep Link
 - د NAVA د تایید callback: `com.nava.newsapp://auth-callback/`.
 - په Supabase Dashboard کې Authentication → URL Configuration ته لاړ شئ.

@@ -1,0 +1,110 @@
+import 'dart:io' show Platform;
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class NotificationService {
+  NotificationService._();
+
+  static const _topic = 'nava_news';
+  static const _enabledKey = 'nava_news_notifications_enabled';
+  static const _channelId = 'nava_news';
+  static const _channelName = 'NAVA News';
+  static bool _initialized = false;
+
+  static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  static final FlutterLocalNotificationsPlugin _local =
+      FlutterLocalNotificationsPlugin();
+
+  static bool get isAvailable => Platform.isAndroid && _initialized;
+
+  static Future<void> initialize() async {
+    if (!Platform.isAndroid || _initialized) return;
+
+    const settings = InitializationSettings(
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+    );
+    await _local.initialize(settings: settings);
+
+    final androidPlugin = _local.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    await androidPlugin?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _channelId,
+        _channelName,
+        description: 'Alerts when new stories are published in NAVA.',
+        importance: Importance.high,
+      ),
+    );
+
+    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+    await _messaging.setAutoInitEnabled(true);
+    _initialized = true;
+  }
+
+  static Future<void> _showForegroundNotification(RemoteMessage message) async {
+    final title = message.notification?.title ?? 'NAVA';
+    final body = message.notification?.body ?? '';
+    if (body.isEmpty) return;
+
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        _channelName,
+        channelDescription: 'Alerts when new stories are published in NAVA.',
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      ),
+    );
+    await _local.show(
+      message.messageId?.hashCode ?? DateTime.now().millisecondsSinceEpoch,
+      title,
+      body,
+      details,
+      payload: message.data['article_id']?.toString(),
+    );
+  }
+
+  static Future<bool> isNewsNotificationsEnabled() async {
+    final preferences = await SharedPreferences.getInstance();
+    return preferences.getBool(_enabledKey) ?? false;
+  }
+
+  static Future<bool> enableNewsNotifications() async {
+    if (!isAvailable) return false;
+
+    final authorization = await _messaging.requestPermission(
+      alert: true,
+      badge: true,
+      sound: true,
+      provisional: false,
+    );
+    final allowed =
+        authorization.authorizationStatus == AuthorizationStatus.authorized ||
+        authorization.authorizationStatus == AuthorizationStatus.provisional;
+    if (!allowed) return false;
+
+    await _messaging.subscribeToTopic(_topic);
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setBool(_enabledKey, true);
+    return true;
+  }
+
+  static Future<bool> disableNewsNotifications() async {
+    if (!isAvailable) return false;
+    await _messaging.unsubscribeFromTopic(_topic);
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setBool(_enabledKey, false);
+    return true;
+  }
+}
+
+@pragma('vm:entry-point')
+Future<void> navaFirebaseMessagingBackgroundHandler(
+  RemoteMessage message,
+) async {
+  await Firebase.initializeApp();
+}
