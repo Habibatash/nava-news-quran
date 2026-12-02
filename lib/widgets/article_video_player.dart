@@ -91,7 +91,7 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
 
     final controller = VideoPlayerController.networkUrl(
       uri,
-      videoPlayerOptions: const VideoPlayerOptions(mixWithOthers: true),
+      videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
     );
     _streamController = controller;
     try {
