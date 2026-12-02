@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../app/app_config.dart';
 import '../app/app_theme.dart';
 import '../l10n/nava_strings.dart';
 import '../models/news_article.dart';
@@ -60,16 +59,6 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (_) {
       // Each section renders its own connection/error state.
     }
-  }
-
-  String _backendConnectionMessage(NavaStrings strings) {
-    final issue = AppConfig.supabaseStartupIssue;
-    if (issue == null) return strings.get('backend_body');
-    if (issue.startsWith('backend_init_failed:')) {
-      final errorType = issue.substring('backend_init_failed:'.length);
-      return '${strings.get('backend_init_failed')} ($errorType)';
-    }
-    return strings.get(issue);
   }
 
   void _openArticle(NewsArticle article) {
@@ -144,14 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 22),
             _SectionTitle(title: strings.get('latest')),
             const SizedBox(height: 11),
-            if (!AppConfig.supabaseInitialized)
-              EmptyState(
-                icon: Icons.cloud_off_outlined,
-                title: strings.get('backend_title'),
-                message: _backendConnectionMessage(strings),
-              )
-            else
-              FutureBuilder<List<NewsArticle>>(
+            FutureBuilder<List<NewsArticle>>(
                 future: _feed,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
@@ -206,7 +188,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
-            if (AppConfig.supabaseInitialized) ...[
+            ...[
               const SizedBox(height: 24),
               _SectionTitle(title: strings.get('most_read')),
               const SizedBox(height: 10),
