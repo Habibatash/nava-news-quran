@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform;
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:share_plus/share_plus.dart';
@@ -10,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app/app_controller.dart';
 import '../l10n/nava_strings.dart';
 import '../services/notification_service.dart';
+import '../widgets/app_logo.dart';
 import 'settings_screen.dart';
 import 'prayer_times_screen.dart';
 
@@ -33,7 +33,7 @@ class _MoreScreenState extends State<MoreScreen> {
   }
 
   Future<void> _loadNotificationPreference() async {
-    final enabled = await NotificationService.isNewsNotificationsEnabled();
+    final enabled = NotificationService.isAvailable && await NotificationService.isNewsNotificationsEnabled();
     if (mounted) setState(() => _notificationsEnabled = enabled);
   }
 
@@ -57,7 +57,7 @@ class _MoreScreenState extends State<MoreScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(s.get(success
-            ? (enabled ? 'notifications_enabled' : 'notifications_disabled')
+            ? (enabled ? 'notifications_device_enabled' : 'notifications_disabled')
             : 'notifications_enable_error')),
       ),
     );
@@ -78,7 +78,15 @@ class _MoreScreenState extends State<MoreScreen> {
     final s = NavaStrings.of(context);
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(s.get('more'))),
+      appBar: AppBar(
+        title: Text(s.get('more')),
+        actions: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 14),
+            child: Center(child: Icon(Icons.auto_awesome_rounded, color: theme.colorScheme.primary)),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
         children: [
@@ -94,16 +102,25 @@ class _MoreScreenState extends State<MoreScreen> {
                   colors: [Color(0xFF10152F), Color(0xFF283D80)],
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  Text('NAVA', style: theme.textTheme.headlineMedium?.copyWith(
-                    color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 2,
-                  )),
-                  const SizedBox(height: 6),
-                  Text(s.get('more_intro'), style: theme.textTheme.bodyMedium?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.88), height: 1.5,
-                  )),
+                  const AppLogo(size: 58, radius: 18),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('NAVA', style: theme.textTheme.headlineMedium?.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 2,
+                        )),
+                        const SizedBox(height: 6),
+                        Text(s.get('more_intro'), style: theme.textTheme.bodySmall?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.88), height: 1.5,
+                        )),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.auto_awesome_rounded, color: Color(0xFF9AA8FF), size: 25),
                 ],
               ),
             ),
@@ -151,9 +168,10 @@ class _MoreScreenState extends State<MoreScreen> {
             ),
           ),
           const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Card(
             child: ExpansionTile(
-              leading: const Icon(Icons.info_outline_rounded),
+              leading: const _MoreIcon(icon: Icons.info_outline_rounded),
               title: Text(s.get('about_us'), style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Text(s.get('about_us_subtitle')),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -179,7 +197,7 @@ class _MoreScreenState extends State<MoreScreen> {
           ),
           Card(
             child: ExpansionTile(
-              leading: const Icon(Icons.contact_support_outlined),
+              leading: const _MoreIcon(icon: Icons.contact_support_outlined),
               title: Text(s.get('contact_us'), style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Text(s.get('contact_subtitle')),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -210,7 +228,7 @@ class _MoreScreenState extends State<MoreScreen> {
           ),
           Card(
             child: ExpansionTile(
-              leading: const Icon(Icons.public_rounded),
+              leading: const _MoreIcon(icon: Icons.public_rounded),
               title: Text(s.get('world_clock'), style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Text(s.get('world_clock_subtitle')),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -232,7 +250,7 @@ class _MoreScreenState extends State<MoreScreen> {
           ),
           Card(
             child: ListTile(
-              leading: const Icon(Icons.settings_outlined),
+              leading: const _MoreIcon(icon: Icons.settings_outlined),
               title: Text(s.get('settings'), style: const TextStyle(fontWeight: FontWeight.w800)),
               subtitle: Text(s.get('settings')),
               trailing: const Icon(Icons.chevron_right),
@@ -245,7 +263,7 @@ class _MoreScreenState extends State<MoreScreen> {
           ),
           Card(
             child: ListTile(
-              leading: const Icon(Icons.share_outlined),
+              leading: const _MoreIcon(icon: Icons.share_outlined),
               title: Text(s.get('share_app')),
               subtitle: Text('NAVA'),
               trailing: const Icon(Icons.ios_share_rounded),
@@ -254,12 +272,12 @@ class _MoreScreenState extends State<MoreScreen> {
           ),
           Card(
             child: ListTile(
-              leading: const Icon(Icons.notifications_active_outlined),
+              leading: const _MoreIcon(icon: Icons.notifications_active_outlined),
               title: Text(s.get('notifications')),
               subtitle: Text(
-                defaultTargetPlatform == TargetPlatform.iOS
-                    ? s.get('notifications_ios_pending')
-                    : s.get('notifications_android_ready'),
+                NotificationService.isAvailable
+                    ? s.get('notifications_device_ready')
+                    : s.get('notifications_setup_required'),
               ),
               trailing: _notificationLoading
                   ? const SizedBox(
@@ -368,6 +386,27 @@ class _WorldClockScreenState extends State<WorldClockScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+
+class _MoreIcon extends StatelessWidget {
+  const _MoreIcon({required this.icon});
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    return Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Icon(icon, color: color, size: 22),
     );
   }
 }
