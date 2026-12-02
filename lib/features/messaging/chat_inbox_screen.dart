@@ -430,6 +430,35 @@ class _MemberAuthPanelState extends State<_MemberAuthPanel> {
     }
   }
 
+
+  Future<void> _resendConfirmation() async {
+    final email = (_pendingConfirmationEmail ?? _email.text).trim();
+    if (email.isEmpty || _busy) return;
+    setState(() => _busy = true);
+    final strings = ChatStrings.of(context);
+    try {
+      await widget.repository.resendSignupConfirmation(email);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(strings.get('confirmation_resent'))),
+      );
+    } on AuthException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.errorMessage(error))),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.get('resend_confirmation_error'))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = ChatStrings.of(context);
