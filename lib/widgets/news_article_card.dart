@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/nava_strings.dart';
+import 'cached_news_image.dart';
 import '../models/news_article.dart';
 
 class NewsArticleCard extends StatelessWidget {
@@ -122,19 +123,12 @@ class _ArticleImage extends StatelessWidget {
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(13),
-      child: Image.network(
-        url!,
+      child: CachedNewsImage(
+        url: url!,
         width: width,
         height: height,
         fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => _fallback(color),
-        loadingBuilder: (context, child, progress) => progress == null
-            ? child
-            : _fallback(color, child: const SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )),
+        placeholder: _fallback(color),
       ),
     );
   }

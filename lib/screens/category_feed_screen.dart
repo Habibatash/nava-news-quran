@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../app/app_config.dart';
 import '../l10n/nava_strings.dart';
 import '../models/news_article.dart';
 import '../models/news_category.dart';
@@ -64,19 +63,7 @@ class _CategoryFeedScreenState extends State<CategoryFeedScreen> {
       appBar: AppBar(title: Text(title)),
       body: RefreshIndicator(
         onRefresh: _refresh,
-        child: !AppConfig.supabaseInitialized
-            ? ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  const SizedBox(height: 70),
-                  EmptyState(
-                    icon: Icons.cloud_off_outlined,
-                    title: strings.get('backend_title'),
-                    message: strings.get('backend_body'),
-                  ),
-                ],
-              )
-            : FutureBuilder<List<NewsArticle>>(
+        child: FutureBuilder<List<NewsArticle>>(
                 future: _articles,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {

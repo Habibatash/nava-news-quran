@@ -363,6 +363,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
                   keyboardType: TextInputType.url,
                   decoration: InputDecoration(
                     labelText: strings.get('video_url_optional'),
+                    helperText: strings.get('video_url_help'),
                     prefixIcon: const Icon(Icons.play_circle_outline),
                   ),
                   validator: _validateHttpsUrl,

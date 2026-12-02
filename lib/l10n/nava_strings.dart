@@ -20,7 +20,7 @@ class NavaStrings {
       'backend_init_failed': 'Supabase د پیل پر مهال خطا ورکړه. URL او Publishable Key په GitHub Secrets کې بیا وګورئ.',
       'most_read': 'ډېر لوستل شوي',
       'views': 'کتنې',
-      'quran_search_hint': 'د سورت نوم، شمېره یا مانا ولټوئ', 'quran_surah_index': 'د سورتونو لېست', 'quran_ayahs': 'آیتونه', 'quran_ayah': 'آیت', 'quran_meccan': 'مکي', 'quran_medinan': 'مدني', 'quran_last_read': 'وروستی لوستل', 'quran_load_error_title': 'د قرآن سرچینه نه پرانیستل کېږي', 'quran_load_error_body': 'د قرآن د سورتونو لېست له آنلاین سرچینې ترلاسه نه شو. انټرنېټ وګورئ او بیا هڅه وکړئ.', 'quran_no_search_results': 'د لټون سره برابر سورت ونه موندل شو.', 'quran_loading': 'د سورت کره متن او تلاوت راځي...', 'quran_integrity_error_title': 'د سورت کره‌والی تایید نه شو', 'quran_integrity_error_body': 'د آیتونو شمېر، ترتیب یا د غږ سرچینه له تایید سره برابره نه وه؛ نو دا سورت مو ښکاره نه کړ. بیا هڅه وکړئ.', 'quran_source_note': 'د عربي متن سرچینه: AlQuranCloud، نسخه quran-uthmani. غږیز تلاوت: مشاري العفاسي. د عربي متن املا او نښې هماغسې ساتل کېږي لکه سرچینه چې یې راکوي.', 'quran_reciter': 'قاري', 'quran_audio_rights': 'غږیز تلاوت د شخصي او تعلیمي کارونې لپاره دی؛ د تجارتي استعمال لپاره د قاري د اجازې شرطونه جلا تایید کړئ.', 'quran_audio_error': 'غږیز تلاوت اوس ونه چلېد؛ انټرنېټ وګورئ او بیا هڅه وکړئ.', 'quran_previous_ayah': 'مخکینی آیت', 'quran_next_ayah': 'راتلونکی آیت', 'quran_play_surah': 'د سورت تلاوت پیل', 'clear': 'پاکول',
+      'quran_search_hint': 'د سورت نوم، شمېره یا مانا ولټوئ', 'quran_surah_index': 'د سورتونو لېست', 'quran_ayahs': 'آیتونه', 'quran_ayah': 'آیت', 'quran_meccan': 'مکي', 'quran_medinan': 'مدني', 'quran_last_read': 'وروستی لوستل', 'quran_no_search_results': 'د لټون سره برابر سورت ونه موندل شو.', 'quran_reciter': 'قاري', 'quran_audio_rights': 'غږیز تلاوت د شخصي او تعلیمي کارونې لپاره دی؛ د تجارتي استعمال لپاره د قاري د اجازې شرطونه جلا تایید کړئ.', 'quran_audio_error': 'غږیز تلاوت اوس ونه چلېد؛ انټرنېټ وګورئ او بیا هڅه وکړئ.', 'quran_previous_ayah': 'مخکینی آیت', 'quran_next_ayah': 'راتلونکی آیت', 'quran_play_surah': 'د سورت تلاوت پیل', 'clear': 'پاکول',
       'messages': 'پیغامونه',
       'like': 'لایک', 'liked': 'لایک شو', 'comments': 'تبصرې', 'write_comment': 'خپله تبصره ولیکئ...', 'send_comment': 'تبصره ولېږئ', 'comment_pending': 'تبصره مو ولېږل شوه؛ د خپرېدو لپاره به وکتل شي.', 'login_to_interact': 'د لایک او تبصرې لپاره لومړی ننوتل اړین دي.', 'no_comments': 'تر اوسه تبصره نشته.', 'share_story': 'خبر شریک کړئ', 'social_error': 'دا کړنه ترسره نه شوه؛ بیا هڅه وکړئ.', 'reader': 'لوستونکی',
       'share_app': 'اپلیکیشن شریکول',       'more': 'نور', 'more_intro': 'د NAVA نورې اسانتیاوې او معلومات.', 'about_us': 'زموږ په اړه', 'about_us_subtitle': 'د NAVA پېژندنه او جوړوونکی', 'about_us_body': 'NAVA د خبرونو د لوستلو او د قرآن کریم د مطالعې لپاره یو خپلواک اپلیکیشن دی. زموږ موخه دا ده چې کاروونکو ته خبرونو او ګټورو معلوماتو ته اسانه لاسرسی برابر کړو او د قرآن کریم د لوستلو او اورېدو اسانتیاوې په یوه ساده او منظم چاپېریال کې وړاندې کړو. دا اپلیکیشن حبیب عطاش جوړ کړی دی.', 'creator_line': 'جوړوونکی: حبیب عطاش', 'contact_us': 'زموږ سره اړیکه', 'contact_subtitle': 'WhatsApp او X', 'contact_invitation': 'که غواړئ ستاسو لپاره هم د دې په څېر یو اپلیکیشن جوړ شي، د مشورې او همکارۍ لپاره له موږ سره اړیکه ونیسئ.', 'contact_message': 'سلام، زه غواړم د اپلیکیشن جوړولو په اړه معلومات ترلاسه کړم.', 'world_clock': 'د نړۍ وختونه', 'world_clock_subtitle': 'د خپل ځای او بېلابېلو ښارونو وخت', 'world_clock_note': 'د خپل موبایل ځايي وخت او د نړۍ د بېلابېلو ښارونو اوسنی وخت وګورئ.', 'open_world_clock': 'د وختونو لېست پرانیستل', 'your_local_time': 'ستاسو د موبایل ځايي وخت', 'world_clock_data_note': 'وختونه د وخت‌سیمو له نړیوال ډیټابېس څخه محاسبه کېږي؛ د ښارونو د اوړي/ژمي د وخت بدلون هم په پام کې نیول کېږي.', 'notifications_setup_note': 'د خبر د خپرېدو پر مهال د موبایل خبرتیاوو د فعالولو لپاره د خبرتیاوو سروري تنظیمات لا بشپړېدو ته اړتیا لري.',
@@ -97,6 +97,23 @@ class NavaStrings {
       'notifications_device_ready': "د دې وسیلې ګډون فعالولای شئ؛ د سرور د خبرونو لېږلو تنظیم هم اړین دی.",
       'notifications_setup_required': "د دې وسیلې Firebase تنظیم بشپړ نه دی. د Android یا iPhone تنظیمات وګورئ.",
       'gregorian_date': "میلادي نېټه",
+      'quran_load_error_title': "د قرآن آفلاین متن ونه لوستل شو",
+      'quran_load_error_body': "د قرآن د اپ دننه متن ونه موندل شو یا فایل خراب دی. اپ تازه نصب کړئ.",
+      'quran_loading': "د قرآن خوندي متن پرانیستل کېږي...",
+      'quran_integrity_error_title': "د آیتونو کره‌والی تایید نه شو",
+      'quran_integrity_error_body': "د سورت د آیتونو شمېر یا ترتیب د خوندي قرآن له معلوماتو سره برابر نه و.",
+      'quran_source_note': "د عربي متن سرچینه: د تنزیل (Tanzil) عثماني متن. ټول ۱۱۴ سورتونه او ۶۲۳۶ آیتونه د اپ په فایل کې خوندي دي او له انټرنېټ پرته لوستل کېږي. غږیز تلاوت بیا انټرنېټ غواړي.",
+      'quran_sixteen_lines': "۱۶ کرښه‌ییز لوست",
+      'quran_ayah_view': "آیت په آیت لوست",
+      'quran_16line_note': "د مطالعې لپاره ۱۶ کرښې؛ دا د چاپي مصحف د اصلي مخونو کرښه‌مات نه دي.",
+      'email_smtp_not_configured': "Supabase لا تر عامو ایمیل ته د تایید پیغام نه لېږي. د پروژې مالک باید Custom SMTP فعال کړي؛ د لارښود فایل وګورئ.",
+      'email_rate_limited': "د تایید ایمیل د لېږلو حد پوره شوی. لږ وروسته بیا هڅه وکړئ.",
+      'video_loading': "ویډیو پرانیستل کېږي...",
+      'video_invalid_link': "دا د ویډیو معتبر HTTPS لینک نه دی.",
+      'video_inline_unavailable': "دا ویډیو په اپ کې پلی نه شوه. د YouTube، مستقیم MP4 یا M3U8 لینک وکاروئ.",
+      'video_open_external': "ویډیو بهر پرانیستل",
+      'reader_interaction': "له خبر سره تعامل",
+      'comment_moderation_note': "تبصره مو تر مدیر د تایید وروسته خپرېږي.",
     },
     'fa': {
       'notifications_enabled': 'اعلان‌های خبر فعال شد.',
@@ -111,7 +128,7 @@ class NavaStrings {
       'backend_init_failed': 'Supabase هنگام راه‌اندازی خطا داد. URL و Publishable Key را در GitHub Secrets بررسی کنید.',
       'most_read': 'پربازدیدترین خبرها',
       'views': 'بازدید',
-      'quran_search_hint': 'نام، شماره یا معنای سوره را جستجو کنید', 'quran_surah_index': 'فهرست سوره‌ها', 'quran_ayahs': 'آیه', 'quran_ayah': 'آیه', 'quran_meccan': 'مکی', 'quran_medinan': 'مدنی', 'quran_last_read': 'آخرین مطالعه', 'quran_load_error_title': 'منبع قرآن باز نشد', 'quran_load_error_body': 'فهرست سوره‌ها از منبع آنلاین دریافت نشد. اینترنت را بررسی و دوباره تلاش کنید.', 'quran_no_search_results': 'سوره‌ای مطابق جستجو پیدا نشد.', 'quran_loading': 'متن و تلاوت سوره دریافت می‌شود...', 'quran_integrity_error_title': 'درستی سوره تأیید نشد', 'quran_integrity_error_body': 'تعداد آیات، ترتیب یا منبع صوتی با اطلاعات تأییدشده مطابقت نداشت؛ بنابراین سوره نمایش داده نشد. دوباره تلاش کنید.', 'quran_source_note': 'منبع متن عربی: AlQuranCloud، نسخه quran-uthmani. تلاوت صوتی: مشاری العفاسی. رسم‌الخط و نشانه‌های متن دقیقاً مطابق منبع حفظ می‌شود.', 'quran_reciter': 'قاری', 'quran_audio_rights': 'تلاوت صوتی برای استفاده شخصی و آموزشی ارائه می‌شود؛ برای استفاده تجاری، مجوز قاری را جداگانه بررسی کنید.', 'quran_audio_error': 'تلاوت صوتی پخش نشد؛ اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'quran_previous_ayah': 'آیه قبلی', 'quran_next_ayah': 'آیه بعدی', 'quran_play_surah': 'شروع تلاوت سوره', 'clear': 'پاک کردن',
+      'quran_search_hint': 'نام، شماره یا معنای سوره را جستجو کنید', 'quran_surah_index': 'فهرست سوره‌ها', 'quran_ayahs': 'آیه', 'quran_ayah': 'آیه', 'quran_meccan': 'مکی', 'quran_medinan': 'مدنی', 'quran_last_read': 'آخرین مطالعه', 'quran_no_search_results': 'سوره‌ای مطابق جستجو پیدا نشد.', 'quran_reciter': 'قاری', 'quran_audio_rights': 'تلاوت صوتی برای استفاده شخصی و آموزشی ارائه می‌شود؛ برای استفاده تجاری، مجوز قاری را جداگانه بررسی کنید.', 'quran_audio_error': 'تلاوت صوتی پخش نشد؛ اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'quran_previous_ayah': 'آیه قبلی', 'quran_next_ayah': 'آیه بعدی', 'quran_play_surah': 'شروع تلاوت سوره', 'clear': 'پاک کردن',
       'messages': 'پیام‌ها',
       'like': 'پسندیدن', 'liked': 'پسندیده شد', 'comments': 'دیدگاه‌ها', 'write_comment': 'دیدگاه خود را بنویسید...', 'send_comment': 'ارسال دیدگاه', 'comment_pending': 'دیدگاه شما ارسال شد و پیش از نمایش بررسی می‌شود.', 'login_to_interact': 'برای پسندیدن و دیدگاه گذاشتن ابتدا وارد شوید.', 'no_comments': 'هنوز دیدگاهی ثبت نشده است.', 'share_story': 'اشتراک‌گذاری خبر', 'social_error': 'این کار انجام نشد؛ دوباره تلاش کنید.', 'reader': 'خواننده',
       'share_app': 'اشتراک‌گذاری برنامه',       'more': 'بیشتر', 'more_intro': 'امکانات و اطلاعات بیشتر NAVA.', 'about_us': 'درباره ما', 'about_us_subtitle': 'معرفی NAVA و سازنده آن', 'about_us_body': 'NAVA یک برنامه مستقل برای خواندن خبرها و مطالعه قرآن کریم است. هدف ما فراهم‌کردن دسترسی آسان به خبرها و اطلاعات مفید و ارائه امکانات مطالعه و شنیدن قرآن در محیطی ساده و منظم است. این برنامه را حبیب عطاش ساخته است.', 'creator_line': 'سازنده: حبیب عطاش', 'contact_us': 'ارتباط با ما', 'contact_subtitle': 'WhatsApp و X', 'contact_invitation': 'اگر می‌خواهید برنامه‌ای مشابه این برنامه برای شما ساخته شود، برای مشاوره و همکاری با ما تماس بگیرید.', 'contact_message': 'سلام، می‌خواهم درباره ساخت یک برنامه معلومات بگیرم.', 'world_clock': 'ساعت جهانی', 'world_clock_subtitle': 'زمان محل شما و شهرهای مختلف', 'world_clock_note': 'زمان محلی تلفن خود و ساعت فعلی شهرهای مختلف جهان را ببینید.', 'open_world_clock': 'نمایش ساعت شهرها', 'your_local_time': 'زمان محلی تلفن شما', 'world_clock_data_note': 'زمان‌ها با پایگاه داده مناطق زمانی محاسبه می‌شوند و تغییر ساعت تابستانی و زمستانی نیز در نظر گرفته می‌شود.', 'notifications_setup_note': 'برای فعال‌شدن اعلان‌های تلفن هنگام انتشار خبر، تنظیمات سرور اعلان هنوز باید تکمیل شود.',
@@ -186,6 +203,23 @@ class NavaStrings {
       'notifications_device_ready': "می‌توانید اشتراک این دستگاه را فعال کنید؛ تنظیم ارسال خبر از سرور نیز لازم است.",
       'notifications_setup_required': "تنظیم Firebase این دستگاه کامل نیست. تنظیمات Android یا iPhone را بررسی کنید.",
       'gregorian_date': "تاریخ میلادی",
+      'quran_load_error_title': "متن آفلاین قرآن خوانده نشد",
+      'quran_load_error_body': "متن قرآن در فایل برنامه پیدا نشد یا فایل آسیب دیده است. برنامه را دوباره نصب کنید.",
+      'quran_loading': "در حال باز کردن متن ذخیره‌شده قرآن...",
+      'quran_integrity_error_title': "صحت آیات تأیید نشد",
+      'quran_integrity_error_body': "تعداد یا ترتیب آیات سوره با اطلاعات ذخیره‌شده قرآن مطابقت ندارد.",
+      'quran_source_note': "منبع متن عربی: متن عثمانی Tanzil. هر ۱۱۴ سوره و ۶۲۳۶ آیه داخل برنامه ذخیره شده و بدون اینترنت خوانده می‌شود. پخش تلاوت صوتی همچنان به اینترنت نیاز دارد.",
+      'quran_sixteen_lines': "مطالعه ۱۶ خطی",
+      'quran_ayah_view': "مطالعه آیه به آیه",
+      'quran_16line_note': "چیدمان ۱۶ خطی برای مطالعه؛ شکست‌خط‌ها عین صفحه‌بندی نسخه چاپی نیست.",
+      'email_smtp_not_configured': "SMTP پیش‌فرض Supabase به همه ایمیل‌ها پیام تأیید نمی‌فرستد. مالک پروژه باید SMTP سفارشی را تنظیم کند؛ راهنما را ببینید.",
+      'email_rate_limited': "محدودیت ارسال ایمیل تأیید پر شده است. کمی بعد دوباره تلاش کنید.",
+      'video_loading': "در حال بارگذاری ویدیو...",
+      'video_invalid_link': "این نشانی ویدیو HTTPS معتبر نیست.",
+      'video_inline_unavailable': "ویدیو در برنامه پخش نشد. از پیوند YouTube یا پیوند مستقیم MP4/M3U8 استفاده کنید.",
+      'video_open_external': "باز کردن ویدیو بیرون از برنامه",
+      'reader_interaction': "تعامل با خبر",
+      'comment_moderation_note': "دیدگاه شما پس از تأیید مدیر منتشر می‌شود.",
     },
     'en': {
       'notifications_enabled': 'News notifications are enabled.',
@@ -199,7 +233,7 @@ class NavaStrings {
       'backend_init_failed': 'Supabase failed to initialize. Recheck the URL and Publishable Key in GitHub Secrets.',
       'most_read': 'Most read',
       'views': 'views',
-      'quran_search_hint': 'Search by surah name, number, or meaning', 'quran_surah_index': 'Surah index', 'quran_ayahs': 'verses', 'quran_ayah': 'Verse', 'quran_meccan': 'Meccan', 'quran_medinan': 'Medinan', 'quran_last_read': 'Continue reading', 'quran_load_error_title': 'Quran source unavailable', 'quran_load_error_body': 'The surah index could not be loaded from the online source. Check your connection and retry.', 'quran_no_search_results': 'No surah matched your search.', 'quran_loading': 'Loading the verified surah text and recitation...', 'quran_integrity_error_title': 'Surah verification failed', 'quran_integrity_error_body': 'The verse count, ordering, or audio source did not match the verified metadata, so this surah was not displayed. Please retry.', 'quran_source_note': 'Arabic text source: AlQuranCloud, quran-uthmani edition. Recitation: Mishary Alafasy. The Arabic spelling and diacritics are displayed exactly as supplied by the source.', 'quran_reciter': 'Reciter', 'quran_audio_rights': 'Recitation is streamed for personal and educational use. Check the reciter\'s permission terms separately before commercial use.', 'quran_audio_error': 'The recitation could not be played. Check your connection and try again.', 'quran_previous_ayah': 'Previous verse', 'quran_next_ayah': 'Next verse', 'quran_play_surah': 'Play surah', 'clear': 'Clear',
+      'quran_search_hint': 'Search by surah name, number, or meaning', 'quran_surah_index': 'Surah index', 'quran_ayahs': 'verses', 'quran_ayah': 'Verse', 'quran_meccan': 'Meccan', 'quran_medinan': 'Medinan', 'quran_last_read': 'Continue reading', 'quran_no_search_results': 'No surah matched your search.', 'quran_reciter': 'Reciter', 'quran_audio_rights': 'Recitation is streamed for personal and educational use. Check the reciter\'s permission terms separately before commercial use.', 'quran_audio_error': 'The recitation could not be played. Check your connection and try again.', 'quran_previous_ayah': 'Previous verse', 'quran_next_ayah': 'Next verse', 'quran_play_surah': 'Play surah', 'clear': 'Clear',
       'messages': 'Messages',
       'like': 'Like', 'liked': 'Liked', 'comments': 'Comments', 'write_comment': 'Write a comment...', 'send_comment': 'Post comment', 'comment_pending': 'Your comment was sent for review before publication.', 'login_to_interact': 'Please sign in to like or comment.', 'no_comments': 'No comments yet.', 'share_story': 'Share story', 'social_error': 'Could not complete this action. Please try again.', 'reader': 'Reader',
       'share_app': 'Share app',       'more': 'More', 'more_intro': 'More information and useful features from NAVA.', 'about_us': 'About us', 'about_us_subtitle': 'About NAVA and its creator', 'about_us_body': 'NAVA is an independent app for reading news and studying the Holy Quran. Our goal is to make news and useful information easier to access and to offer Quran reading and listening in a simple, organized experience. This app was created by Habib Attash.', 'creator_line': 'Created by: Habib Attash', 'contact_us': 'Contact us', 'contact_subtitle': 'WhatsApp and X', 'contact_invitation': 'If you would like an app like this to be built for you, contact us to discuss your idea and possible collaboration.', 'contact_message': 'Hello, I would like to learn more about developing an app.', 'world_clock': 'World clock', 'world_clock_subtitle': 'Your local time and times around the world', 'world_clock_note': 'Check your phone’s local time and the current time in cities around the world.', 'open_world_clock': 'Open world clock', 'your_local_time': 'Your device local time', 'world_clock_data_note': 'Times use the international time-zone database, including daylight-saving changes where applicable.', 'notifications_setup_note': 'Server-side push notification setup is still required to alert users when a new story is published.',
@@ -275,6 +309,23 @@ class NavaStrings {
       'notifications_device_ready': "You can enable this device's subscription. Server-side news delivery must also be configured.",
       'notifications_setup_required': "Firebase is not configured for this device. Check the Android or iPhone setup.",
       'gregorian_date': "Gregorian date",
+      'quran_load_error_title': "Offline Quran text could not be opened",
+      'quran_load_error_body': "The bundled Quran text is missing or damaged. Reinstall the app.",
+      'quran_loading': "Opening the bundled Quran text...",
+      'quran_integrity_error_title': "Verse integrity check failed",
+      'quran_integrity_error_body': "The surah verse count or order did not match the bundled Quran data.",
+      'quran_source_note': "Arabic text source: Tanzil Uthmani. All 114 surahs and 6,236 ayahs are bundled in the app and can be read offline. Audio recitation still requires internet.",
+      'quran_sixteen_lines': "16-line reading",
+      'quran_ayah_view': "Ayah-by-ayah reading",
+      'quran_16line_note': "A responsive 16-line reading layout; line breaks are not an exact copy of a printed Mushaf.",
+      'email_smtp_not_configured': "Supabase default SMTP does not send confirmation mail to every address. The project owner must configure custom SMTP; see the setup guide.",
+      'email_rate_limited': "The confirmation email sending limit was reached. Please try again later.",
+      'video_loading': "Loading video...",
+      'video_invalid_link': "This is not a valid HTTPS video link.",
+      'video_inline_unavailable': "This video could not play in the app. Use a YouTube, direct MP4, or M3U8 link.",
+      'video_open_external': "Open video externally",
+      'reader_interaction': "Join the conversation",
+      'comment_moderation_note': "Your comment will appear after moderator approval.",
     },
     'ar': {
       'notifications_enabled': 'تم تفعيل إشعارات الأخبار.',
@@ -289,7 +340,7 @@ class NavaStrings {
       'backend_init_failed': 'حدث خطأ أثناء تهيئة Supabase. تحقق من URL وPublishable Key في GitHub Secrets.',
       'most_read': 'الأكثر قراءة',
       'views': 'مشاهدة',
-      'quran_search_hint': 'ابحث باسم السورة أو رقمها أو معناها', 'quran_surah_index': 'فهرس السور', 'quran_ayahs': 'آيات', 'quran_ayah': 'آية', 'quran_meccan': 'مكية', 'quran_medinan': 'مدنية', 'quran_last_read': 'متابعة القراءة', 'quran_load_error_title': 'مصدر القرآن غير متاح', 'quran_load_error_body': 'تعذر تحميل فهرس السور من المصدر عبر الإنترنت. تحقق من الاتصال وحاول مرة أخرى.', 'quran_no_search_results': 'لم يتم العثور على سورة مطابقة للبحث.', 'quran_loading': 'جارٍ تحميل نص السورة وتلاوتها الموثقة...', 'quran_integrity_error_title': 'تعذر التحقق من السورة', 'quran_integrity_error_body': 'لم يتطابق عدد الآيات أو ترتيبها أو مصدر الصوت مع البيانات الموثقة؛ لذلك لم نعرض السورة. حاول مرة أخرى.', 'quran_source_note': 'مصدر النص العربي: AlQuranCloud، إصدار quran-uthmani. التلاوة: مشاري العفاسي. يُعرض الرسم العربي وعلامات التشكيل كما وردت من المصدر تماماً.', 'quran_reciter': 'القارئ', 'quran_audio_rights': 'تُبث التلاوة للاستخدام الشخصي والتعليمي؛ تحقق من شروط إذن القارئ بشكل منفصل قبل الاستخدام التجاري.', 'quran_audio_error': 'تعذر تشغيل التلاوة. تحقق من اتصال الإنترنت وحاول مرة أخرى.', 'quran_previous_ayah': 'الآية السابقة', 'quran_next_ayah': 'الآية التالية', 'quran_play_surah': 'تشغيل السورة', 'clear': 'مسح',
+      'quran_search_hint': 'ابحث باسم السورة أو رقمها أو معناها', 'quran_surah_index': 'فهرس السور', 'quran_ayahs': 'آيات', 'quran_ayah': 'آية', 'quran_meccan': 'مكية', 'quran_medinan': 'مدنية', 'quran_last_read': 'متابعة القراءة', 'quran_no_search_results': 'لم يتم العثور على سورة مطابقة للبحث.', 'quran_reciter': 'القارئ', 'quran_audio_rights': 'تُبث التلاوة للاستخدام الشخصي والتعليمي؛ تحقق من شروط إذن القارئ بشكل منفصل قبل الاستخدام التجاري.', 'quran_audio_error': 'تعذر تشغيل التلاوة. تحقق من اتصال الإنترنت وحاول مرة أخرى.', 'quran_previous_ayah': 'الآية السابقة', 'quran_next_ayah': 'الآية التالية', 'quran_play_surah': 'تشغيل السورة', 'clear': 'مسح',
       'messages': 'الرسائل',
       'like': 'إعجاب', 'liked': 'تم الإعجاب', 'comments': 'التعليقات', 'write_comment': 'اكتب تعليقك...', 'send_comment': 'إرسال التعليق', 'comment_pending': 'تم إرسال تعليقك للمراجعة قبل النشر.', 'login_to_interact': 'يرجى تسجيل الدخول للإعجاب أو التعليق.', 'no_comments': 'لا توجد تعليقات بعد.', 'share_story': 'مشاركة الخبر', 'social_error': 'تعذر تنفيذ هذا الإجراء. حاول مرة أخرى.', 'reader': 'قارئ',
       'share_app': 'مشاركة التطبيق',       'more': 'المزيد', 'more_intro': 'معلومات وخدمات إضافية من NAVA.', 'about_us': 'من نحن', 'about_us_subtitle': 'تعريف NAVA ومؤسسها', 'about_us_body': 'NAVA تطبيق مستقل لقراءة الأخبار ودراسة القرآن الكريم. هدفنا تسهيل الوصول إلى الأخبار والمعلومات المفيدة وتوفير تجربة بسيطة ومنظمة لقراءة القرآن والاستماع إليه. أنشأ هذا التطبيق حبيب عطاش.', 'creator_line': 'أنشأه: حبيب عطاش', 'contact_us': 'تواصل معنا', 'contact_subtitle': 'واتساب وX', 'contact_invitation': 'إذا كنت ترغب في إنشاء تطبيق مشابه لك، فتواصل معنا لمناقشة فكرتك وإمكانية التعاون.', 'contact_message': 'مرحباً، أود معرفة المزيد عن تطوير تطبيق.', 'world_clock': 'الساعة العالمية', 'world_clock_subtitle': 'توقيت موقعك ومدن العالم', 'world_clock_note': 'اطّلع على التوقيت المحلي لهاتفك والوقت الحالي في مدن مختلفة حول العالم.', 'open_world_clock': 'عرض ساعات المدن', 'your_local_time': 'التوقيت المحلي لجهازك', 'world_clock_data_note': 'تُحسب الأوقات باستخدام قاعدة بيانات المناطق الزمنية، مع مراعاة التوقيت الصيفي عند تطبيقه.', 'notifications_setup_note': 'لا يزال إعداد خدمة الإشعارات على الخادم مطلوباً لتنبيه المستخدمين عند نشر خبر جديد.',
@@ -364,6 +415,23 @@ class NavaStrings {
       'notifications_device_ready': "يمكنك تفعيل اشتراك هذا الجهاز؛ كما يلزم إعداد إرسال الأخبار من الخادم.",
       'notifications_setup_required': "لم يكتمل إعداد Firebase لهذا الجهاز. تحقق من إعدادات Android أو iPhone.",
       'gregorian_date': "التاريخ الميلادي",
+      'quran_load_error_title': "تعذر فتح نص القرآن دون اتصال",
+      'quran_load_error_body': "نص القرآن المضمّن غير موجود أو تالف. أعد تثبيت التطبيق.",
+      'quran_loading': "جارٍ فتح نص القرآن المحفوظ...",
+      'quran_integrity_error_title': "تعذر التحقق من الآيات",
+      'quran_integrity_error_body': "عدد آيات السورة أو ترتيبها لا يطابق بيانات القرآن المحفوظة.",
+      'quran_source_note': "مصدر النص العربي: رسم عثماني من Tanzil. جميع السور الـ114 والآيات الـ6236 محفوظة داخل التطبيق ويمكن قراءتها دون إنترنت. التلاوة الصوتية ما زالت تحتاج إلى الإنترنت.",
+      'quran_sixteen_lines': "قراءة من 16 سطراً",
+      'quran_ayah_view': "قراءة آية بآية",
+      'quran_16line_note': "تنسيق قراءة متجاوب من 16 سطراً؛ فواصل الأسطر ليست نسخة مطابقة لصفحات المصحف المطبوع.",
+      'email_smtp_not_configured': "خدمة SMTP الافتراضية في Supabase لا ترسل رسائل التأكيد إلى جميع العناوين. يجب على مالك المشروع إعداد SMTP مخصص؛ راجع الدليل.",
+      'email_rate_limited': "تم بلوغ حد إرسال رسائل التأكيد. حاول مرة أخرى لاحقاً.",
+      'video_loading': "جارٍ تحميل الفيديو...",
+      'video_invalid_link': "رابط الفيديو هذا ليس رابط HTTPS صالحاً.",
+      'video_inline_unavailable': "تعذر تشغيل الفيديو داخل التطبيق. استخدم رابط YouTube أو رابط MP4 أو M3U8 مباشراً.",
+      'video_open_external': "فتح الفيديو خارج التطبيق",
+      'reader_interaction': "تفاعل مع الخبر",
+      'comment_moderation_note': "سيظهر تعليقك بعد موافقة المشرف.",
     },
   };
 
@@ -372,6 +440,17 @@ class NavaStrings {
   String errorMessage(Object error) {
     final text = error.toString().toLowerCase();
     if (text.contains('invalid login credentials') || text.contains('invalid_credentials') || text.contains('invalid password')) return get('invalid_credentials');
+    if (text.contains('email_address_not_authorized') ||
+        text.contains('email address not authorized') ||
+        text.contains('smtp is not configured') ||
+        text.contains('email sending is disabled')) {
+      return get('email_smtp_not_configured');
+    }
+    if (text.contains('over_email_send_rate_limit') ||
+        text.contains('email rate limit exceeded') ||
+        text.contains('too many requests')) {
+      return get('email_rate_limited');
+    }
     if (text.contains('email not confirmed') || text.contains('email_not_confirmed')) return get('email_not_confirmed');
     if (text.contains('duplicate key') || text.contains('unique constraint') || text.contains('already exists') || text.contains('username_lower_uidx')) return get('username_taken');
     if (text.contains('row-level security') || text.contains('permission denied') || text.contains('not authorized') || text.contains('forbidden')) return get('permission_denied');

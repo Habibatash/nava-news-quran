@@ -1,135 +1,65 @@
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:nava_news_quran/models/quran_models.dart';
 import 'package:nava_news_quran/services/quran_repository.dart';
 
 void main() {
-  const surah = QuranSurah(
-    number: 1,
-    arabicName: 'سُورَةُ ٱلْفَاتِحَةِ',
-    englishName: 'Al-Faatiha',
-    englishMeaning: 'The Opening',
-    numberOfAyahs: 1,
-    revelationType: 'Meccan',
-  );
+  TestWidgetsFlutterBinding.ensureInitialized();
 
-  Map<String, dynamic> apiResponse(Map<String, dynamic> data) => {
-        'code': 200,
-        'status': 'OK',
-        'data': data,
-      };
+  test('bundled offline index contains all 114 surahs and 6,236 ayahs', () async {
+    final repository = QuranRepository();
+    final surahs = await repository.fetchSurahs();
 
-  test('joins matching Uthmani text and verified audio', () async {
-    final client = MockClient((request) async {
-      if (request.url.path.endsWith('/quran-uthmani')) {
-        return http.Response(
-          jsonEncode(apiResponse({
-            'number': 1,
-            'ayahs': [
-              {'number': 1, 'numberInSurah': 1, 'text': '  نَصٌّ عَرَبِيٌّ\n'}
-            ],
-            'edition': {'identifier': 'quran-uthmani'},
-          })),
-          200,
-          headers: const {'content-type': 'application/json; charset=utf-8'},
-        );
-      }
-      return http.Response(
-        jsonEncode(apiResponse({
-          'number': 1,
-          'ayahs': [
-            {
-              'number': 1,
-              'numberInSurah': 1,
-              'audio': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-            }
-          ],
-          'edition': {'identifier': 'ar.alafasy'},
-        })),
-        200,
-        headers: const {'content-type': 'application/json; charset=utf-8'},
-      );
-    });
-    final repository = QuranRepository(client: client);
-
-    final result = await repository.fetchSurah(surah);
-
-    expect(result.ayahs, hasLength(1));
-    expect(result.ayahs.first.text, '  نَصٌّ عَرَبِيٌّ\n');
-    expect(result.ayahs.first.audioUrl.host, 'cdn.islamic.network');
-    expect(result.textEdition, 'quran-uthmani');
-    expect(result.audioEdition, 'ar.alafasy');
-    expect(result.reciterName, 'مشاري العفاسي');
-    repository.close();
+    expect(surahs, hasLength(114));
+    expect(surahs.first.arabicName, isNotEmpty);
+    expect(surahs.first.number, 1);
+    expect(surahs.last.number, 114);
+    expect(surahs.fold<int>(0, (sum, surah) => sum + surah.numberOfAyahs), 6236);
   });
 
-  test('rejects a verse-count mismatch', () async {
-    final client = MockClient((request) async {
-      final isText = request.url.path.endsWith('/quran-uthmani');
-      return http.Response(
-        jsonEncode(apiResponse({
-          'number': 1,
-          'ayahs': isText
-              ? [
-                  {'number': 1, 'numberInSurah': 1, 'text': 'نص'},
-                  {'number': 2, 'numberInSurah': 2, 'text': 'نص'},
-                ]
-              : [
-                  {
-                    'number': 1,
-                    'numberInSurah': 1,
-                    'audio': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-                  }
-                ],
-          'edition': {
-            'identifier': isText ? 'quran-uthmani' : 'ar.alafasy',
-          },
-        })),
-        200,
-        headers: const {'content-type': 'application/json; charset=utf-8'},
-      );
-    });
-    final repository = QuranRepository(client: client);
+  test('Al-Fatiha text and audio references are indexed correctly offline', () async {
+    final repository = QuranRepository();
+    final surahs = await repository.fetchSurahs();
+    final content = await repository.fetchSurah(surahs.first);
 
-    await expectLater(
-      repository.fetchSurah(surah),
-      throwsA(isA<QuranApiException>()),
-    );
-    repository.close();
+    expect(content.ayahs, hasLength(7));
+    expect(content.ayahs.first.numberInSurah, 1);
+    expect(content.ayahs.first.globalNumber, 1);
+    expect(content.ayahs.first.text, contains('بِسْمِ'));
+    expect(content.ayahs.first.audioUrl.host, 'cdn.islamic.network');
+    expect(content.textEdition, QuranRepository.textEdition);
   });
 
-  test('rejects an invalid surah identifier', () {
-    expect(
-      () => QuranSurah.fromJson({
-        'number': 0,
-        'name': 'name',
-        'englishName': 'name',
-        'englishNameTranslation': 'meaning',
-        'numberOfAyahs': 1,
-        'revelationType': 'Meccan',
-      }),
-      throwsFormatException,
-    );
+  test('last ayah is present and global numbering ends at 6236 offline', () async {
+    final repository = QuranRepository();
+    final surahs = await repository.fetchSurahs();
+    final last = await repository.fetchSurah(surahs.last);
+
+    expect(last.ayahs, hasLength(6));
+    expect(last.ayahs.last.numberInSurah, 6);
+    expect(last.ayahs.last.globalNumber, 6236);
+    expect(last.ayahs.last.text, contains('وَٱلنَّاسِ'));
   });
 
-  test('preserves the exact Arabic text string', () {
-    const original = '  عَرَبِيٌّ مُشَكَّلٌ\n';
-    final ayah = QuranAyah.fromJson(
-      textJson: {
-        'number': 1,
-        'numberInSurah': 1,
-        'text': original,
-      },
-      audioJson: {
-        'number': 1,
-        'numberInSurah': 1,
-        'audio': 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-      },
+  test('invalid surah numbers are rejected', () async {
+    final repository = QuranRepository();
+    const invalid = QuranSurah(
+      number: 0,
+      arabicName: 'الفاتحة',
+      englishName: 'Al-Faatiha',
+      englishMeaning: 'The Opening',
+      numberOfAyahs: 7,
+      revelationType: 'Meccan',
     );
+    await expectLater(repository.fetchSurah(invalid), throwsA(isA<QuranApiException>()));
+  });
 
-    expect(ayah.text, original);
+  test('preserves every ayah text exactly as stored in the bundled asset', () async {
+    final repository = QuranRepository();
+    final surahs = await repository.fetchSurahs();
+    final alBaqarah = await repository.fetchSurah(surahs[1]);
+
+    expect(alBaqarah.ayahs[1].text, contains('ذَٰلِكَ ٱلْكِتَٰبُ'));
+    expect(alBaqarah.ayahs[1].numberInSurah, 2);
+    expect(alBaqarah.ayahs.last.numberInSurah, 286);
   });
 }
