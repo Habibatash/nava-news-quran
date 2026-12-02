@@ -8,6 +8,7 @@ import '../l10n/admin_strings.dart';
 import '../services/admin_repository.dart';
 import '../widgets/empty_state.dart';
 import 'admin_article_editor_screen.dart';
+import 'admin_users_screen.dart';
 
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
@@ -31,6 +32,9 @@ class _AdminScreenState extends State<AdminScreen> {
       // Supabase Flutter processes the incoming native callback and emits the
       // authenticated session here, including when NAVA was already open.
       _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((state) {
+        if (state.event == AuthChangeEvent.passwordRecovery) {
+          AppConfig.passwordRecoveryPending = true;
+        }
         if (!mounted) return;
         setState(() {
           _roleFuture = state.session == null ? null : _repository.currentRole();
@@ -64,6 +68,16 @@ class _AdminScreenState extends State<AdminScreen> {
       );
     }
 
+    if (AppConfig.passwordRecoveryPending && _repository.currentUser != null) {
+      return _AdminSetPasswordScreen(
+        repository: _repository,
+        onCompleted: () {
+          AppConfig.passwordRecoveryPending = false;
+          _refreshRole();
+        },
+      );
+    }
+
     if (_repository.currentUser == null) {
       return _AdminLoginScreen(
         repository: _repository,
@@ -86,7 +100,7 @@ class _AdminScreenState extends State<AdminScreen> {
             body: EmptyState(
               icon: Icons.error_outline,
               title: strings.get('connection_error'),
-              message: snapshot.error.toString(),
+              message: strings.errorMessage(snapshot.error!),
               actionLabel: strings.get('retry'),
               onAction: _refreshRole,
             ),
@@ -153,6 +167,34 @@ class _AdminLoginScreenState extends State<_AdminLoginScreen> {
     super.dispose();
   }
 
+  Future<void> _sendPasswordReset() async {
+    final email = _emailController.text.trim();
+    final strings = AdminStrings.of(context);
+    if (!email.contains('@') || !email.contains('.')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(strings.get('valid_email'))),
+      );
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await widget.repository.sendPasswordRecovery(email);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.get('password_reset_sent'))),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.errorMessage(error))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _signIn() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _busy = true);
@@ -165,13 +207,13 @@ class _AdminLoginScreenState extends State<_AdminLoginScreen> {
     } on AuthException catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.message)),
+          SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))),
         );
       }
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.toString())),
+          SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))),
         );
       }
     } finally {
@@ -264,6 +306,11 @@ class _AdminLoginScreenState extends State<_AdminLoginScreen> {
                             : const Icon(Icons.login),
                         label: Text(strings.get('sign_in')),
                       ),
+                      TextButton.icon(
+                        onPressed: _busy ? null : _sendPasswordReset,
+                        icon: const Icon(Icons.lock_reset_rounded),
+                        label: Text(strings.get('reset_password')),
+                      ),
                       const SizedBox(height: 14),
                       Text(
                         strings.get('admin_security_note'),
@@ -272,6 +319,114 @@ class _AdminLoginScreenState extends State<_AdminLoginScreen> {
                           color: theme.colorScheme.onSurfaceVariant,
                           height: 1.5,
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AdminSetPasswordScreen extends StatefulWidget {
+  const _AdminSetPasswordScreen({required this.repository, required this.onCompleted});
+  final AdminRepository repository;
+  final VoidCallback onCompleted;
+  @override
+  State<_AdminSetPasswordScreen> createState() => _AdminSetPasswordScreenState();
+}
+
+class _AdminSetPasswordScreenState extends State<_AdminSetPasswordScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _password = TextEditingController();
+  final _confirm = TextEditingController();
+  bool _busy = false;
+  bool _hide = true;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    _confirm.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final strings = AdminStrings.of(context);
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _busy = true);
+    try {
+      await widget.repository.updatePassword(_password.text);
+      AppConfig.passwordRecoveryPending = false;
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(strings.get('password_updated'))),
+      );
+      widget.onCompleted();
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(strings.errorMessage(error))),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AdminStrings.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(strings.get('reset_password'))),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(22),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TextFormField(
+                        controller: _password,
+                        obscureText: _hide,
+                        decoration: InputDecoration(
+                          labelText: strings.get('new_password'),
+                          suffixIcon: IconButton(
+                            onPressed: () => setState(() => _hide = !_hide),
+                            icon: Icon(_hide ? Icons.visibility : Icons.visibility_off),
+                          ),
+                        ),
+                        validator: (value) => (value ?? '').length < 8
+                            ? strings.get('password_too_short')
+                            : null,
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _confirm,
+                        obscureText: _hide,
+                        decoration: InputDecoration(labelText: strings.get('confirm_password')),
+                        validator: (value) => value != _password.text
+                            ? strings.get('password_mismatch')
+                            : null,
+                      ),
+                      const SizedBox(height: 18),
+                      FilledButton(
+                        onPressed: _busy ? null : _save,
+                        child: _busy
+                            ? const SizedBox(
+                                width: 18, height: 18,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : Text(strings.get('password_updated')),
                       ),
                     ],
                   ),
@@ -348,7 +503,7 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
         _refresh();
       }
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))));
     }
   }
 
@@ -384,7 +539,7 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
         _refresh();
       }
     } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))));
     }
   }
 
@@ -403,7 +558,7 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.toString())),
+          SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))),
         );
       }
     }
@@ -456,7 +611,7 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
                   EmptyState(
                     icon: Icons.error_outline,
                     title: strings.get('connection_error'),
-                    message: snapshot.error.toString(),
+                    message: strings.errorMessage(snapshot.error!),
                     actionLabel: strings.get('retry'),
                     onAction: _refresh,
                   ),
@@ -511,6 +666,22 @@ class _AdminWorkspaceState extends State<_AdminWorkspace> {
                     _AdminMetricCard(icon: Icons.visibility_outlined, label: strings.get('total_views'), value: totalViews.toString()),
                   ],
                 ),
+                if (widget.role == 'admin') ...[
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.manage_accounts_outlined),
+                      title: Text(strings.get('manage_users')),
+                      subtitle: Text(strings.get('manage_users_note')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => AdminUsersScreen(repository: widget.repository),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                ],
                 const SizedBox(height: 22),
                 Row(
                   children: [
