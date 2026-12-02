@@ -71,6 +71,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
+          import re
           from pathlib import Path
           manifest = Path('android/app/src/main/AndroidManifest.xml')
           if not manifest.exists():
