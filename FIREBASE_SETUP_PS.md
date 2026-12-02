@@ -15,7 +15,7 @@
 3. یو اوږد او تصادفي webhook رمز جوړ کړئ او لاندې Secretونه په Supabase Dashboard → Edge Functions → Secrets کې ثبت کړئ:
    - `FIREBASE_SERVICE_ACCOUNT_JSON` = د Firebase Service Account بشپړ JSON.
    - `NAVA_PUSH_WEBHOOK_SECRET` = اوږد او تصادفي webhook رمز.
-   - `SUPABASE_SERVICE_ROLE_KEY` د Supabase د پروژې سروري کلید دی؛ که ستاسو Edge Function چاپېریال کې له مخکې موجود نه وي، همدا Secret په Dashboard کې ثبت کړئ. دا کلید هېڅکله په اپ یا GitHub کې مه اچوئ.
+   - د Supabase سروري Secret Key په Edge Function کې د Supabase له خوا په اوتومات ډول ورکول کېږي؛ کوډ د اوسني `SUPABASE_SECRET_KEYS` او پخواني `SUPABASE_SERVICE_ROLE_KEY` چاپېریال دواړه مني. دا کلید په موبایل یا GitHub کې مه اچوئ.
 
 ## ۳) د Push جدول او Edge Function
 په خپل پروژه کې د Supabase SQL Editor له لارې دا migration یو ځل اجرا کړئ:
