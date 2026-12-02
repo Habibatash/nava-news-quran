@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../app/app_config.dart';
 import '../l10n/nava_strings.dart';
 import '../models/news_article.dart';
 import '../services/news_repository.dart';
@@ -65,13 +64,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
           Expanded(
-            child: !AppConfig.supabaseInitialized
-                ? EmptyState(
-                    icon: Icons.cloud_off_outlined,
-                    title: strings.get('backend_title'),
-                    message: strings.get('backend_body'),
-                  )
-                : _results == null
+            child: _results == null
                     ? EmptyState(
                         icon: Icons.manage_search_outlined,
                         title: strings.get('search'),
