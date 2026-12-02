@@ -60,10 +60,10 @@ class NotificationService {
       ),
     );
     await _local.show(
-      message.messageId?.hashCode ?? DateTime.now().millisecondsSinceEpoch,
-      title,
-      body,
-      details,
+      id: message.messageId?.hashCode ?? DateTime.now().millisecondsSinceEpoch,
+      title: title,
+      body: body,
+      notificationDetails: details,
       payload: message.data['article_id']?.toString(),
     );
   }
