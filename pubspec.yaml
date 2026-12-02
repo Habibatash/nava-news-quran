@@ -1,7 +1,7 @@
 name: nava_news_quran
 description: NAVA — a cross-platform news and Quran reading application.
 publish_to: "none"
-version: 0.7.2+9
+version: 0.7.3+10
 
 environment:
   sdk: ">=3.11.0 <4.0.0"
@@ -22,6 +22,7 @@ dependencies:
   record: ^6.2.1
   path_provider: ^2.1.5
   http: ^1.6.0
+  timezone: ^0.10.1
 
 dev_dependencies:
   flutter_test:
