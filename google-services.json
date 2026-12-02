@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "600024374659",
+    "project_id": "nava-6b61c",
+    "storage_bucket": "nava-6b61c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:600024374659:android:7d0dac0ca767b3ff30aab6",
+        "android_client_info": {
+          "package_name": "com.nava.nava_news_quran"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDc2XDKA9txQd3ug98RpXh2Xa1XZrVOoNQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
