@@ -81,6 +81,19 @@ class NotificationService {
         authorization.authorizationStatus == AuthorizationStatus.authorized ||
         authorization.authorizationStatus == AuthorizationStatus.provisional;
     if (!allowed) return false;
+
+    // On Apple platforms, the APNs token may arrive shortly after the
+    // permission prompt. Wait for it before calling other FCM APIs.
+    if (Platform.isIOS) {
+      String? apnsToken;
+      for (var attempt = 0; attempt < 10; attempt++) {
+        apnsToken = await _messaging.getAPNSToken();
+        if (apnsToken != null && apnsToken.isNotEmpty) break;
+        await Future.delayed(const Duration(milliseconds: 500));
+      }
+      if (apnsToken == null || apnsToken.isEmpty) return false;
+    }
+
     await _messaging.subscribeToTopic(_topic);
     final preferences = await SharedPreferences.getInstance();
     await preferences.setBool(_enabledKey, true);
