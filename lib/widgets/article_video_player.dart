@@ -39,6 +39,9 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
           showFullscreenButton: true,
           privacyEnhancedMode: true,
         ),
+        onLoadError: (_) {
+          if (mounted) setState(() => _error = 'unavailable');
+        },
       );
     } else {
       unawaited(_initializeStream());
@@ -117,16 +120,6 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
     final theme = Theme.of(context);
 
     final youtube = _youtubeController;
-    if (youtube != null) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: YoutubePlayer(
-          controller: youtube,
-          aspectRatio: 16 / 9,
-        ),
-      );
-    }
-
     final controller = _streamController;
     if (_error != null) {
       return Card(
@@ -151,6 +144,16 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
               ),
             ],
           ),
+        ),
+      );
+    }
+
+    if (youtube != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: YoutubePlayer(
+          controller: youtube,
+          aspectRatio: 16 / 9,
         ),
       );
     }
