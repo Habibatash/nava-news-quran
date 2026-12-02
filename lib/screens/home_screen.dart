@@ -151,6 +151,20 @@ class _HomeScreenState extends State<HomeScreen> {
         final videos = articles
             .where((item) => item.videoUrl?.trim().isNotEmpty == true)
             .toList();
+        final categoryRails = <Widget>[];
+        for (final category in NewsCategory.defaults) {
+          final related = articles
+              .where((item) => item.categorySlug == category.slug)
+              .toList();
+          if (related.isNotEmpty) {
+            categoryRails.add(
+              _buildRail(
+                title: category.localizedName(_activeLanguage ?? 'ps'),
+                articles: related,
+              ),
+            );
+          }
+        }
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -161,6 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
               _buildRail(title: strings.get('featured'), articles: featured),
             if (videos.isNotEmpty)
               _buildRail(title: strings.get('video'), articles: videos),
+            ...categoryRails,
             _buildRail(title: strings.get('latest'), articles: articles),
           ],
         );
