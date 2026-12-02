@@ -1,7 +1,6 @@
-import 'dart:async';
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
+import 'package:flutter/services.dart' show rootBundle;
 
 import '../models/quran_models.dart';
 
@@ -14,94 +13,135 @@ class QuranApiException implements Exception {
   String toString() => message;
 }
 
+/// Bundled Tanzil Uthmani text: all 114 surahs and 6,236 ayahs work offline.
+/// Audio URLs are still streamed separately when the reader chooses playback.
 class QuranRepository {
-  QuranRepository({http.Client? client}) : _client = client ?? http.Client();
-
-  static const String _host = 'api.alquran.cloud';
-  static const String textEdition = 'quran-uthmani';
+  static const String textEdition = 'Tanzil Uthmani';
   static const String audioEdition = 'ar.alafasy';
   static const String reciterName = 'مشاري العفاسي';
 
-  final http.Client _client;
+  static Future<List<QuranSurah>>? _surahsFuture;
+  static Future<Map<String, dynamic>>? _textFuture;
 
-  Future<List<QuranSurah>> fetchSurahs() async {
-    final json = await _getJson('/v1/surah');
-    final data = json['data'];
-    if (data is! List || data.length != 114) {
-      throw const QuranApiException('The source did not return all 114 surahs.');
-    }
+  Future<List<QuranSurah>> fetchSurahs() =>
+      _surahsFuture ??= _loadSurahs();
 
-    final surahs = data
-        .whereType<Map>()
-        .map((row) => QuranSurah.fromJson(Map<String, dynamic>.from(row)))
-        .toList(growable: false);
-
-    if (surahs.length != 114) {
-      throw const QuranApiException('The surah index is incomplete.');
-    }
-    for (var index = 0; index < surahs.length; index++) {
-      if (surahs[index].number != index + 1) {
-        throw const QuranApiException('The surah index order is invalid.');
+  Future<List<QuranSurah>> _loadSurahs() async {
+    try {
+      final raw = jsonDecode(
+        await rootBundle.loadString('assets/quran/chapters.json'),
+      );
+      if (raw is! Map || raw['chapters'] is! List) {
+        throw const QuranApiException('Bundled Quran chapter metadata is invalid.');
       }
+      final chapters = raw['chapters'] as List;
+      if (chapters.length != 114) {
+        throw const QuranApiException('The bundled Quran index must contain 114 surahs.');
+      }
+
+      final surahs = <QuranSurah>[];
+      for (var index = 0; index < chapters.length; index++) {
+        final row = chapters[index];
+        if (row is! Map) {
+          throw const QuranApiException('A Quran chapter record is incomplete.');
+        }
+        final type = row['type'] == 'meccan' ? 'Meccan' :
+            row['type'] == 'medinan' ? 'Medinan' : null;
+        surahs.add(QuranSurah.fromJson({
+          'number': row['id'],
+          'name': row['name'],
+          'englishName': row['transliteration'],
+          'englishNameTranslation': row['translation'],
+          'numberOfAyahs': row['total_verses'],
+          'revelationType': type,
+        }));
+        if (surahs.last.number != index + 1) {
+          throw const QuranApiException('The bundled surah order is invalid.');
+        }
+      }
+      return List.unmodifiable(surahs);
+    } on QuranApiException {
+      rethrow;
+    } catch (_) {
+      throw const QuranApiException('Could not read the offline Quran index.');
     }
-    return surahs;
+  }
+
+  Future<Map<String, dynamic>> _loadFullText() async {
+    try {
+      final raw = jsonDecode(
+        await rootBundle.loadString('assets/quran/uthmani.json'),
+      );
+      if (raw is! Map || raw.length != 114) {
+        throw const QuranApiException('The bundled Arabic Quran text is incomplete.');
+      }
+      var totalAyahs = 0;
+      for (var surah = 1; surah <= 114; surah++) {
+        final rows = raw['$surah'];
+        if (rows is! List || rows.isEmpty) {
+          throw QuranApiException('The bundled text for surah $surah is missing.');
+        }
+        for (var index = 0; index < rows.length; index++) {
+          final row = rows[index];
+          if (row is! Map ||
+              row['chapter'] != surah ||
+              row['verse'] != index + 1 ||
+              row['text'] is! String ||
+              (row['text'] as String).isEmpty) {
+            throw QuranApiException('The bundled text for $surah:${index + 1} is invalid.');
+          }
+        }
+        totalAyahs += rows.length;
+      }
+      if (totalAyahs != 6236) {
+        throw const QuranApiException('The bundled Quran must contain exactly 6,236 ayahs.');
+      }
+      return Map<String, dynamic>.from(raw);
+    } on QuranApiException {
+      rethrow;
+    } catch (_) {
+      throw const QuranApiException('Could not read the offline Arabic Quran text.');
+    }
   }
 
   Future<QuranSurahContent> fetchSurah(QuranSurah surah) async {
-    final results = await Future.wait([
-      _getJson('/v1/surah/${surah.number}/$textEdition'),
-      _getJson('/v1/surah/${surah.number}/$audioEdition'),
-    ]);
-
-    final textData = results[0]['data'];
-    final audioData = results[1]['data'];
-    if (textData is! Map || audioData is! Map) {
-      throw const QuranApiException('The source returned an invalid surah.');
+    if (surah.number < 1 || surah.number > 114) {
+      throw const QuranApiException('Invalid surah number.');
     }
-
-    final textMap = Map<String, dynamic>.from(textData);
-    final audioMap = Map<String, dynamic>.from(audioData);
-    final textEditionInfo = textMap['edition'];
-    final audioEditionInfo = audioMap['edition'];
-
-    if ((textMap['number'] as num?)?.toInt() != surah.number ||
-        textEditionInfo is! Map ||
-        textEditionInfo['identifier'] != textEdition) {
-      throw const QuranApiException('The Arabic text edition could not be verified.');
-    }
-    if ((audioMap['number'] as num?)?.toInt() != surah.number ||
-        audioEditionInfo is! Map ||
-        audioEditionInfo['identifier'] != audioEdition) {
-      throw const QuranApiException('The audio edition could not be verified.');
-    }
-
-    final textAyahs = textMap['ayahs'];
-    final audioAyahs = audioMap['ayahs'];
-    if (textAyahs is! List ||
-        audioAyahs is! List ||
-        textAyahs.length != surah.numberOfAyahs ||
-        audioAyahs.length != surah.numberOfAyahs ||
-        textAyahs.length != audioAyahs.length) {
+    final fullText = await (_textFuture ??= _loadFullText());
+    final rows = fullText['${surah.number}'];
+    if (rows is! List || rows.length != surah.numberOfAyahs) {
       throw QuranApiException(
-        'Verse count for ${surah.englishName} did not match the surah metadata.',
+        'Offline verse count for ${surah.englishName} did not match chapter metadata.',
       );
+    }
+
+    final allSurahs = await fetchSurahs();
+    var firstGlobalNumber = 1;
+    for (final chapter in allSurahs) {
+      if (chapter.number == surah.number) break;
+      firstGlobalNumber += chapter.numberOfAyahs;
     }
 
     final ayahs = <QuranAyah>[];
-    for (var index = 0; index < textAyahs.length; index++) {
-      final textRow = textAyahs[index];
-      final audioRow = audioAyahs[index];
-      if (textRow is! Map || audioRow is! Map) {
-        throw const QuranApiException('A verse record is incomplete.');
+    for (var index = 0; index < rows.length; index++) {
+      final row = rows[index];
+      if (row is! Map ||
+          row['chapter'] != surah.number ||
+          row['verse'] != index + 1 ||
+          row['text'] is! String) {
+        throw QuranApiException('Invalid offline ayah ${surah.number}:${index + 1}.');
       }
-      final ayah = QuranAyah.fromJson(
-        textJson: Map<String, dynamic>.from(textRow),
-        audioJson: Map<String, dynamic>.from(audioRow),
-      );
-      if (ayah.numberInSurah != index + 1) {
-        throw const QuranApiException('Verse ordering could not be verified.');
-      }
-      ayahs.add(ayah);
+      final globalNumber = firstGlobalNumber + index;
+      ayahs.add(QuranAyah(
+        globalNumber: globalNumber,
+        numberInSurah: index + 1,
+        text: row['text'] as String,
+        audioUrl: Uri.https(
+          'cdn.islamic.network',
+          '/quran/audio/128/ar.alafasy/$globalNumber.mp3',
+        ),
+      ));
     }
 
     return QuranSurahContent(
@@ -113,37 +153,6 @@ class QuranRepository {
     );
   }
 
-  Future<Map<String, dynamic>> _getJson(String path) async {
-    final uri = Uri.https(_host, path);
-    late final http.Response response;
-    try {
-      response = await _client
-          .get(uri, headers: const {'Accept': 'application/json'})
-          .timeout(const Duration(seconds: 25));
-    } on TimeoutException {
-      throw const QuranApiException('The Quran source request timed out.');
-    } catch (_) {
-      throw const QuranApiException('Could not connect to the Quran source.');
-    }
-
-    if (response.statusCode != 200) {
-      throw QuranApiException('The Quran source returned HTTP ${response.statusCode}.');
-    }
-
-    late final dynamic decoded;
-    try {
-      decoded = jsonDecode(utf8.decode(response.bodyBytes));
-    } catch (_) {
-      throw const QuranApiException('The Quran source returned invalid JSON.');
-    }
-
-    if (decoded is! Map ||
-        decoded['code'] != 200 ||
-        decoded['status'] != 'OK') {
-      throw const QuranApiException('The Quran source did not confirm the response.');
-    }
-    return Map<String, dynamic>.from(decoded);
-  }
-
-  void close() => _client.close();
+  /// Kept for existing screen lifecycle compatibility; bundled assets need no client disposal.
+  void close() {}
 }
