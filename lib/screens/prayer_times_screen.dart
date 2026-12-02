@@ -153,7 +153,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
             for (final city in _cities)
               ListTile(
                 leading: const Icon(Icons.location_city_rounded),
-                title: Text(city.$3),
+                title: Text(Localizations.localeOf(context).languageCode == 'ps' ? city.$3 : city.$1),
                 subtitle: Text('${city.$1}, ${city.$2}'),
                 onTap: () => Navigator.pop(context, city),
               ),
@@ -296,9 +296,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
           Expanded(child: Text(s.get('ramadan_calendar'), style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900))),
           DropdownButton<int>(
             value: _hijriYear,
-            items: [for (var year = _hijriYear - 2; year <= _hijriYear + 3; year++)
+            items: [for (var year = 1430; year <= 1500; year++)
               DropdownMenuItem(value: year, child: Text('$year AH'))],
-            onChanged: (value) { if (value != null) setState(() => _hijriYear = value); },
+            onChanged: (value) { if (value != null) setState(() { _hijriYear = value; _ramadan = const []; }); },
           ),
         ]),
         const SizedBox(height: 5),
@@ -315,19 +315,23 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
           const SizedBox(height: 10),
           Card(child: Column(children: [
             Padding(padding: const EdgeInsets.all(12), child: Row(children: [
-              Expanded(child: Text(s.get('day'), style: const TextStyle(fontWeight: FontWeight.w900))),
-              Expanded(child: Text(s.get('suhoor'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w900))),
-              Expanded(child: Text(s.get('iftar'), textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w900))),
+              Expanded(flex: 1, child: Text(s.get('day'), style: const TextStyle(fontWeight: FontWeight.w900))),
+              Expanded(flex: 2, child: Text(s.get('gregorian_date'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w900))),
+              Expanded(flex: 2, child: Text(s.get('suhoor'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w900))),
+              Expanded(flex: 2, child: Text(s.get('iftar'), textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w900))),
             ])),
             const Divider(height: 1),
             for (final day in _ramadan)
               Builder(builder: (context) {
                 final timings = Map<String, dynamic>.from(day['timings'] as Map? ?? {});
-                final hijri = Map<String, dynamic>.from((day['date'] as Map? ?? {})['hijri'] as Map? ?? {});
+                final date = Map<String, dynamic>.from(day['date'] as Map? ?? {});
+                final hijri = Map<String, dynamic>.from(date['hijri'] as Map? ?? {});
+                final gregorian = Map<String, dynamic>.from(date['gregorian'] as Map? ?? {});
                 return Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), child: Row(children: [
-                  Expanded(child: Text(hijri['day']?.toString() ?? '')),
-                  Expanded(child: Text(_time(timings['Fajr']), textAlign: TextAlign.center)),
-                  Expanded(child: Text(_time(timings['Maghrib']), textAlign: TextAlign.end)),
+                  Expanded(flex: 1, child: Text(hijri['day']?.toString() ?? '')),
+                  Expanded(flex: 2, child: Text(gregorian['date']?.toString() ?? '', textAlign: TextAlign.center)),
+                  Expanded(flex: 2, child: Text(_time(timings['Fajr']), textAlign: TextAlign.center)),
+                  Expanded(flex: 2, child: Text(_time(timings['Maghrib']), textAlign: TextAlign.end)),
                 ]));
               }),
           ])),
