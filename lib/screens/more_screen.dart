@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app/app_controller.dart';
@@ -150,6 +151,15 @@ class MoreScreen extends StatelessWidget {
                   builder: (_) => SettingsScreen(controller: controller),
                 ),
               ),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.share_outlined),
+              title: Text(s.get('share_app')),
+              subtitle: Text('NAVA'),
+              trailing: const Icon(Icons.ios_share_rounded),
+              onTap: () { SharePlus.instance.share(ShareParams(text: 'NAVA')); },
             ),
           ),
           Card(
