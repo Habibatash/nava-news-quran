@@ -273,7 +273,7 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
         );
         final pages = QuranSixteenLineLayout.buildPages(
           ayahs: content.ayahs,
-          maxWidth: (constraints.maxWidth - 64).clamp(120, 1200),
+          maxWidth: (constraints.maxWidth - 64).clamp(120, 1200).toDouble(),
           textStyle: lineStyle,
         );
         return Column(
