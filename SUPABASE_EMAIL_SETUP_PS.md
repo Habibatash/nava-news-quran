@@ -14,8 +14,9 @@
    - Sender email (باید د provider له خوا تایید شوی وي)
    - Sender name: NAVA
 5. Save کړئ.
+6. د خپل SMTP provider له خوا د Sender domain لپاره SPF او DKIM (او که موجود وي DMARC) تایید کړئ، څو ایمیلونه Spam ته کم ولاړ شي.
 
-**مهم:** د Supabase ازمایښتي/default SMTP خدمت د عامو کاروونکو د ایمیلونو د لېږلو لپاره نه دی؛ یوازې د پروژې د ټیم مخکې اجازه ورکړل شویو ایمیلونو ته لېږل محدودوي. د عامو کاروونکو لپاره خپل Custom SMTP اړین دی. خپل SMTP رمز یوازې په Supabase Dashboard کې ثبت کړئ؛ په اپ، GitHub یا ChatGPT کې یې مه اچوئ.
+**مهم:** د Supabase ازمایښتي/default SMTP یوازې د پروژې د Organization د ټیم مخکې مجاز ایمیلونو ته لېږل کوي؛ نورو ته `Email address not authorized` خطا ورکوي. د دې خدمت اوسنی حد ۲ ایمیلونه په ساعت کې دی او دا مقدار بدلېدای شي. د NAVA د عامو کاروونکو لپاره Custom SMTP حتمي دی. خپل SMTP رمز یوازې په Supabase Dashboard کې ثبت کړئ؛ په اپ، GitHub یا ChatGPT کې یې مه اچوئ.
 
 ## ۲. د تایید ایمیل تنظیم
 1. Authentication → Providers → Email ته لاړ شئ.
