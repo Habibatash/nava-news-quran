@@ -123,7 +123,7 @@ class _MoreScreenState extends State<MoreScreen> {
                     onPressed: () => showAboutDialog(
                       context: context,
                       applicationName: 'NAVA',
-                      applicationVersion: '0.7.4',
+                      applicationVersion: '0.7.5',
                       applicationLegalese: s.get('creator_line'),
                       children: [Text(s.get('about_us_body'))],
                     ),
