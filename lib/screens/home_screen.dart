@@ -8,6 +8,7 @@ import '../services/news_repository.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/news_article_card.dart';
+import '../widgets/cached_news_image.dart';
 import 'article_detail_screen.dart';
 import 'category_feed_screen.dart';
 import 'search_screen.dart';
@@ -433,11 +434,14 @@ class _FeaturedArticleCard extends StatelessWidget {
                         child: Icon(Icons.article_rounded, color: Colors.white70, size: 56),
                       ),
                     )
-                  : Image.network(
-                      article.coverImageUrl!,
+                  : CachedNewsImage(
+                      url: article.coverImageUrl!,
+                      width: double.infinity,
+                      height: 190,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      placeholder: Container(
                         color: theme.colorScheme.primaryContainer,
+                        alignment: Alignment.center,
                         child: const Icon(Icons.broken_image_outlined, size: 48),
                       ),
                     ),
