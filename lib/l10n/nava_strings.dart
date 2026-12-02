@@ -106,6 +106,8 @@ class NavaStrings {
       'quran_sixteen_lines': "۱۶ کرښه‌ییز لوست",
       'quran_ayah_view': "آیت په آیت لوست",
       'quran_16line_note': "د مطالعې لپاره ۱۶ کرښې؛ دا د چاپي مصحف د اصلي مخونو کرښه‌مات نه دي.",
+      'email_smtp_not_configured': "Supabase لا تر عامو ایمیل ته د تایید پیغام نه لېږي. د پروژې مالک باید Custom SMTP فعال کړي؛ د لارښود فایل وګورئ.",
+      'email_rate_limited': "د تایید ایمیل د لېږلو حد پوره شوی. لږ وروسته بیا هڅه وکړئ.",
     },
     'fa': {
       'notifications_enabled': 'اعلان‌های خبر فعال شد.',
@@ -204,6 +206,8 @@ class NavaStrings {
       'quran_sixteen_lines': "مطالعه ۱۶ خطی",
       'quran_ayah_view': "مطالعه آیه به آیه",
       'quran_16line_note': "چیدمان ۱۶ خطی برای مطالعه؛ شکست‌خط‌ها عین صفحه‌بندی نسخه چاپی نیست.",
+      'email_smtp_not_configured': "SMTP پیش‌فرض Supabase به همه ایمیل‌ها پیام تأیید نمی‌فرستد. مالک پروژه باید SMTP سفارشی را تنظیم کند؛ راهنما را ببینید.",
+      'email_rate_limited': "محدودیت ارسال ایمیل تأیید پر شده است. کمی بعد دوباره تلاش کنید.",
     },
     'en': {
       'notifications_enabled': 'News notifications are enabled.',
@@ -302,6 +306,8 @@ class NavaStrings {
       'quran_sixteen_lines': "16-line reading",
       'quran_ayah_view': "Ayah-by-ayah reading",
       'quran_16line_note': "A responsive 16-line reading layout; line breaks are not an exact copy of a printed Mushaf.",
+      'email_smtp_not_configured': "Supabase default SMTP does not send confirmation mail to every address. The project owner must configure custom SMTP; see the setup guide.",
+      'email_rate_limited': "The confirmation email sending limit was reached. Please try again later.",
     },
     'ar': {
       'notifications_enabled': 'تم تفعيل إشعارات الأخبار.',
@@ -400,6 +406,8 @@ class NavaStrings {
       'quran_sixteen_lines': "قراءة من 16 سطراً",
       'quran_ayah_view': "قراءة آية بآية",
       'quran_16line_note': "تنسيق قراءة متجاوب من 16 سطراً؛ فواصل الأسطر ليست نسخة مطابقة لصفحات المصحف المطبوع.",
+      'email_smtp_not_configured': "خدمة SMTP الافتراضية في Supabase لا ترسل رسائل التأكيد إلى جميع العناوين. يجب على مالك المشروع إعداد SMTP مخصص؛ راجع الدليل.",
+      'email_rate_limited': "تم بلوغ حد إرسال رسائل التأكيد. حاول مرة أخرى لاحقاً.",
     },
   };
 
@@ -408,6 +416,17 @@ class NavaStrings {
   String errorMessage(Object error) {
     final text = error.toString().toLowerCase();
     if (text.contains('invalid login credentials') || text.contains('invalid_credentials') || text.contains('invalid password')) return get('invalid_credentials');
+    if (text.contains('email_address_not_authorized') ||
+        text.contains('email address not authorized') ||
+        text.contains('smtp is not configured') ||
+        text.contains('email sending is disabled')) {
+      return get('email_smtp_not_configured');
+    }
+    if (text.contains('over_email_send_rate_limit') ||
+        text.contains('email rate limit exceeded') ||
+        text.contains('too many requests')) {
+      return get('email_rate_limited');
+    }
     if (text.contains('email not confirmed') || text.contains('email_not_confirmed')) return get('email_not_confirmed');
     if (text.contains('duplicate key') || text.contains('unique constraint') || text.contains('already exists') || text.contains('username_lower_uidx')) return get('username_taken');
     if (text.contains('row-level security') || text.contains('permission denied') || text.contains('not authorized') || text.contains('forbidden')) return get('permission_denied');
