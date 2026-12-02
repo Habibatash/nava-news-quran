@@ -38,11 +38,11 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Install Android SDK 37 platform
+      - name: Install Android SDK 36 platform
         shell: bash
         run: |
           set -euo pipefail
-          sdkmanager "platforms;android-37"
+          sdkmanager "platforms;android-36"
       - name: Configure Firebase Android app
         shell: bash
         run: |
@@ -115,11 +115,11 @@ jobs:
           }
           '''
           if 'compileSdk = flutter.compileSdkVersion' in app_text:
-              app_text = app_text.replace('compileSdk = flutter.compileSdkVersion', 'compileSdk = 37', 1)
+              app_text = app_text.replace('compileSdk = flutter.compileSdkVersion', 'compileSdk = 36', 1)
           elif 'compileSdk = 36' in app_text:
-              app_text = app_text.replace('compileSdk = 36', 'compileSdk = 37', 1)
-          elif 'compileSdk = 37' not in app_text:
-              raise SystemExit('Unable to set Android compileSdk to 37 safely')
+              app_text = app_text.replace('compileSdk = 36', 'compileSdk = 36', 1)
+          elif 'compileSdk = 36' not in app_text:
+              raise SystemExit('Unable to set Android compileSdk to 36 safely')
           app_gradle.write_text(app_text)
 
           manifest_path = Path('android/app/src/main/AndroidManifest.xml')
