@@ -79,7 +79,13 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
     try {
       final data = await _getJson(_dayUri());
       if (!mounted) return;
-      setState(() => _timings = Map<String, dynamic>.from(data['timings'] as Map));
+
+      setState(() {
+        _timings = Map<String, dynamic>.from(data['timings'] as Map);
+        final date = data['date'] as Map?;
+        final hijri = date?['hijri'] as Map?;
+        _hijriYear = int.tryParse(hijri?['year']?.toString() ?? '') ?? _hijriYear;
+      });
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = NavaStrings.of(context).get('prayer_load_error'));
@@ -112,7 +118,11 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
         _latitude = position.latitude;
         _longitude = position.longitude;
         _gpsLocation = true;
+
         _timings = Map<String, dynamic>.from(data['timings'] as Map);
+        final date = data['date'] as Map?;
+        final hijri = date?['hijri'] as Map?;
+        _hijriYear = int.tryParse(hijri?['year']?.toString() ?? '') ?? _hijriYear;
         _placeLabel = NavaStrings.of(context).get('current_location');
         _error = null;
       });
