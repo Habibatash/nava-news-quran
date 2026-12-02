@@ -15,8 +15,8 @@ import 'services/notification_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Android Firebase settings are supplied by google-services.json at build time.
-  if (Platform.isAndroid) {
+  // Firebase native configuration is supplied per mobile platform.
+  if (Platform.isAndroid || Platform.isIOS) {
     try {
       await Firebase.initializeApp();
       FirebaseMessaging.onBackgroundMessage(
