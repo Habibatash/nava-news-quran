@@ -24,6 +24,7 @@ class ArticleVideoPlayer extends StatefulWidget {
 class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
   VideoPlayerController? _streamController;
   YoutubePlayerController? _youtubeController;
+  StreamSubscription<YoutubePlayerValue>? _youtubeSubscription;
   String? _error;
 
   @override
@@ -31,7 +32,7 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
     super.initState();
     final youtubeId = _youtubeVideoId(widget.url);
     if (youtubeId != null) {
-      _youtubeController = YoutubePlayerController.fromVideoId(
+      final controller = YoutubePlayerController.fromVideoId(
         videoId: youtubeId,
         autoPlay: false,
         params: const YoutubePlayerParams(
@@ -40,6 +41,12 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
           privacyEnhancedMode: true,
         ),
       );
+      _youtubeController = controller;
+      _youtubeSubscription = controller.stream.listen((value) {
+        if (value.hasError && mounted && _error == null) {
+          setState(() => _error = 'unavailable');
+        }
+      });
     } else {
       unawaited(_initializeStream());
     }
@@ -100,6 +107,10 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
   void dispose() {
     final stream = _streamController;
     if (stream != null) unawaited(stream.dispose());
+    final youtubeSubscription = _youtubeSubscription;
+    if (youtubeSubscription != null) {
+      unawaited(youtubeSubscription.cancel());
+    }
     final youtube = _youtubeController;
     if (youtube != null) unawaited(youtube.close());
     super.dispose();
