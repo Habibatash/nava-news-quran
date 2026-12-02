@@ -181,7 +181,7 @@ class NavaStrings {
       'manage_users': 'Manage users and administrators',
       'manage_users_note': 'Only an administrator can change user roles.',
       'no_users': 'No registered users yet.',
-      'role_changed': 'The user's role was updated.',
+      'role_changed': 'The user role was updated.',
       'make_reader': 'Reader',
       'make_editor': 'Editor',
       'make_admin': 'Administrator',
