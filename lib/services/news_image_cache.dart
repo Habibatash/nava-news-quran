@@ -33,7 +33,7 @@ class NewsImageCache {
       final response = await http.get(uri).timeout(const Duration(seconds: 25));
       if (response.statusCode != 200 ||
           response.bodyBytes.isEmpty ||
-          response.bodyBytes.length > 10 * 1024 * 1024) {
+          response.bodyBytes.length > 15 * 1024 * 1024) {
         return null;
       }
       final contentType = response.headers['content-type']?.toLowerCase() ?? '';
