@@ -58,8 +58,8 @@ void main() {
     final surahs = await repository.fetchSurahs();
     final alBaqarah = await repository.fetchSurah(surahs[1]);
 
-    expect(alBaqarah.ayahs.first.text, contains('ذَٰلِكَ ٱلْكِتَٰبُ'));
-    expect(alBaqarah.ayahs.first.numberInSurah, 1);
+    expect(alBaqarah.ayahs[1].text, contains('ذَٰلِكَ ٱلْكِتَٰبُ'));
+    expect(alBaqarah.ayahs[1].numberInSurah, 2);
     expect(alBaqarah.ayahs.last.numberInSurah, 286);
   });
 }
