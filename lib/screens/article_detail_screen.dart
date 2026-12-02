@@ -11,6 +11,7 @@ import '../l10n/nava_strings.dart';
 import '../models/news_article.dart';
 import '../services/social_repository.dart';
 import '../services/news_repository.dart';
+import '../widgets/cached_news_image.dart';
 
 class ArticleDetailScreen extends StatefulWidget {
   const ArticleDetailScreen({super.key, required this.article});
@@ -124,9 +125,17 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
             if (article.coverImageUrl != null && article.coverImageUrl!.isNotEmpty)
               ClipRRect(borderRadius: BorderRadius.circular(20), child: AspectRatio(
                 aspectRatio: 16 / 9,
-                child: Image.network(article.coverImageUrl!, fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(color: theme.colorScheme.primaryContainer,
-                    child: const Icon(Icons.broken_image_outlined, size: 48))),
+                child: CachedNewsImage(
+                  url: article.coverImageUrl!,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
+                  placeholder: Container(
+                    color: theme.colorScheme.primaryContainer,
+                    alignment: Alignment.center,
+                    child: const Icon(Icons.broken_image_outlined, size: 48),
+                  ),
+                ),
               )),
             const SizedBox(height: 18),
             if (article.categoryName != null) Text(article.categoryName!,
