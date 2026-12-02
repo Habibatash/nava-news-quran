@@ -47,3 +47,5 @@ flutter:
   assets:
     - assets/icon/nava_app_icon.png
     - assets/brand/nava_icon_user_source.webp
+    - assets/quran/uthmani.json
+    - assets/quran/chapters.json
