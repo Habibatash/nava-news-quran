@@ -31,7 +31,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   ];
 
   DateTime _date = DateTime.now();
-  int _hijriYear = DateTime.now().year - 579;
+  int _hijriYear = DateTime.now().year - 578;
   String _city = 'Kabul';
   String _country = 'Afghanistan';
   String _placeLabel = 'کابل';
