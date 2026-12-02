@@ -92,7 +92,8 @@ class NewsRepository {
           .from('categories')
           .select('id,slug,name_ps,name_fa,name_en,name_ar')
           .eq('is_active', true)
-          .order('sort_order');
+          .order('sort_order')
+          .timeout(const Duration(seconds: 8));
       final rows = response.map((row) => Map<String, dynamic>.from(row)).toList();
       await _writeCachedRows(cacheKey, rows);
       return rows.map(NewsCategory.fromMap).toList(growable: false);
@@ -150,7 +151,10 @@ class NewsRepository {
       if (search != null && search.isNotEmpty) {
         query = query.ilike('title', '%${_escapeLike(search)}%');
       }
-      final response = await query.order('published_at', ascending: false).limit(limit);
+      final response = await query
+          .order('published_at', ascending: false)
+          .limit(limit)
+          .timeout(const Duration(seconds: 8));
       final rows = response.map((row) => Map<String, dynamic>.from(row)).toList();
       await _writeCachedRows(cacheKey, rows);
       return parse(rows);
@@ -183,7 +187,8 @@ class NewsRepository {
           .gt('view_count', 0)
           .order('view_count', ascending: false)
           .order('published_at', ascending: false)
-          .limit(limit);
+          .limit(limit)
+          .timeout(const Duration(seconds: 8));
       final rows = response.map((row) => Map<String, dynamic>.from(row)).toList();
       await _writeCachedRows(cacheKey, rows);
       return parse(rows);
