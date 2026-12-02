@@ -54,7 +54,7 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
     _errorSubscription = _player.errorStream.listen((error) {
       if (!mounted) return;
       setState(() {
-        _audioError = error.message ?? error.toString();
+        _audioError = NavaStrings.of(context).errorMessage(error);
         _preparingAudio = false;
       });
     });

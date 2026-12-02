@@ -108,7 +108,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.toString())),
+          SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))),
         );
       }
     }
@@ -160,7 +160,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.toString())),
+          SnackBar(content: Text(AdminStrings.of(context).errorMessage(error))),
         );
       }
     } finally {
@@ -216,7 +216,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(snapshot.error.toString(), textAlign: TextAlign.center),
+                child: Text(snapshot.AdminStrings.of(context).errorMessage(error), textAlign: TextAlign.center),
               ),
             );
           }

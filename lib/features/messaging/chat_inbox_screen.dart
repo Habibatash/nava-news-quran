@@ -50,7 +50,7 @@ class _ChatInboxScreenState extends State<ChatInboxScreen> {
         _requests = values[2] as List<ChatRequest>;
       });
     } catch (error) {
-      if (mounted) setState(() => _loadError = error.toString());
+      if (mounted) setState(() => _loadError = ChatStrings.of(context).errorMessage(error));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -136,6 +136,8 @@ class _ChatInboxScreenState extends State<ChatInboxScreen> {
                   title: Text(strings.get('allow_requests')),
                   subtitle: Text(strings.get('requests_off')),
                 ),
+                Text(strings.get('username_auto_note')),
+                const SizedBox(height: 8),
                 Text(strings.get('chat_request_privacy')),
               ],
             ),
@@ -159,7 +161,7 @@ class _ChatInboxScreenState extends State<ChatInboxScreen> {
                 } catch (error) {
                   if (dialogContext.mounted) {
                     ScaffoldMessenger.of(dialogContext).showSnackBar(
-                      SnackBar(content: Text(error.toString())),
+                      SnackBar(content: Text(ChatStrings.of(context).errorMessage(error))),
                     );
                   }
                 }
@@ -181,7 +183,7 @@ class _ChatInboxScreenState extends State<ChatInboxScreen> {
       await _refresh();
       if (mounted && accept) _toast(strings.get('open_chat'));
     } catch (error) {
-      if (mounted) _toast(error.toString());
+      if (mounted) _toast(ChatStrings.of(context).errorMessage(error));
     }
   }
 
@@ -407,7 +409,7 @@ class _MemberAuthPanelState extends State<_MemberAuthPanel> {
     } on AuthException catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error.message)),
+          SnackBar(content: Text(ChatStrings.of(context).errorMessage(error))),
         );
       }
     } catch (_) {

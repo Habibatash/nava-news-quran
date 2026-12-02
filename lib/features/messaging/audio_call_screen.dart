@@ -41,7 +41,7 @@ class _AudioCallScreenState extends State<AudioCallScreen> {
         await widget.service.startOutgoingCall();
       }
     } catch (error) {
-      if (mounted) setState(() => _error = error.toString());
+      if (mounted) setState(() => _error = ChatStrings.of(context).errorMessage(error));
     } finally {
       if (mounted) setState(() => _starting = false);
     }

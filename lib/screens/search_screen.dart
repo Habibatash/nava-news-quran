@@ -87,7 +87,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             return EmptyState(
                               icon: Icons.error_outline,
                               title: strings.get('connection_error'),
-                              message: snapshot.error.toString(),
+                              message: NavaStrings.of(context).errorMessage(snapshot.error!),
                             );
                           }
                           final results = snapshot.data ?? const <NewsArticle>[];

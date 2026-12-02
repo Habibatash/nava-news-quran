@@ -112,7 +112,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
         if (_recordedSeconds >= 90) unawaited(_stopAndSendVoice());
       });
     } catch (error) {
-      if (mounted) _toast(error.toString());
+      if (mounted) _toast(ChatStrings.of(context).errorMessage(error));
     }
   }
 
@@ -135,7 +135,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
       );
       await file.delete().catchError((_) => file);
     } catch (error) {
-      if (mounted) _toast(error.toString());
+      if (mounted) _toast(ChatStrings.of(context).errorMessage(error));
     } finally {
       if (mounted) {
         setState(() {
@@ -299,7 +299,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
           );
           if (mounted) _toast(strings.get('report_sent'));
         } catch (error) {
-          if (mounted) _toast(error.toString());
+          if (mounted) _toast(ChatStrings.of(context).errorMessage(error));
         }
       }
     }
@@ -346,7 +346,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (snapshot.hasError) {
-                  return Center(child: Text(snapshot.error.toString()));
+                  return Center(child: Text(snapshot.ChatStrings.of(context).errorMessage(error)));
                 }
                 final messages = snapshot.data ?? const <ChatMessage>[];
                 if (messages.isEmpty) {

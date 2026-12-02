@@ -90,7 +90,7 @@ class _CategoryFeedScreenState extends State<CategoryFeedScreen> {
                         EmptyState(
                           icon: Icons.cloud_off_outlined,
                           title: strings.get('connection_error'),
-                          message: snapshot.error.toString(),
+                          message: NavaStrings.of(context).errorMessage(snapshot.error!),
                           actionLabel: strings.get('retry'),
                           onAction: _refresh,
                         ),
