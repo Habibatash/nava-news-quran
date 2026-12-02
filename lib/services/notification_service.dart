@@ -18,50 +18,33 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _local =
       FlutterLocalNotificationsPlugin();
 
-  static bool get isAvailable =>
-      (Platform.isAndroid || Platform.isIOS) && _initialized;
+  static bool get isAvailable => Platform.isAndroid && _initialized;
 
   static Future<void> initialize() async {
-    if ((!Platform.isAndroid && !Platform.isIOS) || _initialized) return;
+    if (!Platform.isAndroid || _initialized) return;
 
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      iOS: DarwinInitializationSettings(
-        requestAlertPermission: false,
-        requestBadgePermission: false,
-        requestSoundPermission: false,
-      ),
     );
     await _local.initialize(settings: settings);
 
-    if (Platform.isAndroid) {
-      final androidPlugin = _local.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-      await androidPlugin?.createNotificationChannel(
-        const AndroidNotificationChannel(
-          _channelId,
-          _channelName,
-          description: 'Alerts when new stories are published in NAVA.',
-          importance: Importance.high,
-        ),
-      );
-    } else {
-      // FCM permission is requested only when the user enables the switch.
-      await _messaging.setForegroundNotificationPresentationOptions(
-        alert: false,
-        badge: false,
-        sound: false,
-      );
-    }
+    final androidPlugin = _local.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    await androidPlugin?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _channelId,
+        _channelName,
+        description: 'Alerts when new stories are published in NAVA.',
+        importance: Importance.high,
+      ),
+    );
 
     FirebaseMessaging.onMessage.listen(_showForegroundNotification);
     await _messaging.setAutoInitEnabled(true);
     _initialized = true;
   }
 
-  static Future<void> _showForegroundNotification(
-    RemoteMessage message,
-  ) async {
+  static Future<void> _showForegroundNotification(RemoteMessage message) async {
     final title = message.notification?.title ?? 'NAVA';
     final body = message.notification?.body ?? '';
     if (body.isEmpty) return;
@@ -74,11 +57,6 @@ class NotificationService {
         importance: Importance.high,
         priority: Priority.high,
         icon: '@mipmap/ic_launcher',
-      ),
-      iOS: DarwinNotificationDetails(
-        presentAlert: true,
-        presentBadge: true,
-        presentSound: true,
       ),
     );
     await _local.show(

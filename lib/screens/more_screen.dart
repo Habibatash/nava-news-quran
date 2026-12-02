@@ -11,6 +11,7 @@ import '../app/app_controller.dart';
 import '../l10n/nava_strings.dart';
 import '../services/notification_service.dart';
 import 'settings_screen.dart';
+import 'prayer_times_screen.dart';
 
 class MoreScreen extends StatefulWidget {
   const MoreScreen({super.key, required this.controller});
@@ -107,7 +108,49 @@ class _MoreScreenState extends State<MoreScreen> {
               ),
             ),
           ),
+
           const SizedBox(height: 14),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const PrayerTimesScreen()),
+              ),
+              child: Ink(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topRight, end: Alignment.bottomLeft,
+                    colors: [Color(0xFF17254A), Color(0xFF344C91), Color(0xFF147D80)],
+                  ),
+                ),
+                padding: const EdgeInsets.all(18),
+                child: Row(children: [
+                  Container(
+                    width: 54, height: 54,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(17),
+                    ),
+                    child: const Icon(Icons.mosque_rounded, color: Colors.white, size: 30),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(s.get('prayer_times'), style: theme.textTheme.titleMedium?.copyWith(
+                        color: Colors.white, fontWeight: FontWeight.w900)),
+                      const SizedBox(height: 4),
+                      Text(s.get('prayer_times_subtitle'), style: theme.textTheme.bodySmall?.copyWith(
+                        color: Colors.white.withValues(alpha: 0.86), height: 1.4)),
+                    ],
+                  )),
+                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white70, size: 17),
+                ]),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           Card(
             child: ExpansionTile(
               leading: const Icon(Icons.info_outline_rounded),

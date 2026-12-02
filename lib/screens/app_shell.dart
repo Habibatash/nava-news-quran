@@ -109,8 +109,8 @@ class _AppShellState extends State<AppShell> {
             label: strings.get('messages'),
           ),
           NavigationDestination(
-            icon: const Icon(Icons.apps_outlined),
-            selectedIcon: const Icon(Icons.apps_rounded),
+            icon: const Icon(Icons.more_horiz_rounded),
+            selectedIcon: const Icon(Icons.more_rounded),
             label: strings.get('more'),
           ),
         ],
