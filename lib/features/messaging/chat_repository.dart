@@ -36,7 +36,19 @@ class ChatRepository {
     return _client.auth.signUp(
       email: email.trim(),
       password: password,
+      emailRedirectTo: AppConfig.authRedirectUrl,
       data: {'name': displayName.trim()},
+    );
+  }
+
+
+  Future<void> resendSignupConfirmation(String email) async {
+    final value = email.trim();
+    if (!value.contains('@')) throw ArgumentError('A valid email address is required.');
+    await _client.auth.resend(
+      type: OtpType.signup,
+      email: value,
+      emailRedirectTo: AppConfig.authRedirectUrl,
     );
   }
 
