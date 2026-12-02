@@ -14,6 +14,20 @@ void main() {
     );
   });
 
+  test('Supabase default SMTP authorization failures are explained', () {
+    expect(
+      NavaStrings('en').errorMessage(Exception('email_address_not_authorized')),
+      contains('custom SMTP'),
+    );
+  });
+
+  test('Supabase email rate limits are explained', () {
+    expect(
+      NavaStrings('ps').errorMessage(Exception('over_email_send_rate_limit')),
+      contains('لږ وروسته'),
+    );
+  });
+
   test('network failures show a friendly message', () {
     expect(
       NavaStrings('ps').errorMessage(Exception('SocketException: failed host lookup')),
