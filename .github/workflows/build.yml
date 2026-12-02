@@ -189,6 +189,8 @@ jobs:
               'android.permission.ACCESS_NETWORK_STATE',
               'android.permission.CHANGE_NETWORK_STATE',
               'android.permission.INTERNET',
+              'android.permission.ACCESS_COARSE_LOCATION',
+              'android.permission.ACCESS_FINE_LOCATION',
           ]
           for permission in permissions:
               node = f'<uses-permission android:name="{permission}" />'
@@ -293,6 +295,8 @@ jobs:
           data['CFBundleDisplayName'] = 'NAVA'
           data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
           data['NSMicrophoneUsageDescription'] = 'NAVA uses the microphone for voice messages and one-to-one audio calls.'
+          data['NSLocationWhenInUseUsageDescription'] = 'NAVA uses your location to calculate local prayer times.'
+          data['NSLocationWhenInUseUsageDescription'] = 'NAVA uses your location to calculate local prayer times.'
           callback = {
               'CFBundleURLName': 'com.nava.nava-news-quran.auth',
               'CFBundleTypeRole': 'Editor',
