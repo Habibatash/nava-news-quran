@@ -35,7 +35,6 @@ class SettingsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('NAVA', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
-                        Text(strings.get('about_note'), style: theme.textTheme.bodySmall),
                       ],
                     ),
                   ),
