@@ -407,13 +407,19 @@ class _QuranSurahReaderScreenState extends State<QuranSurahReaderScreen> {
             tooltip: strings.get(
               _sixteenLineMode ? 'quran_ayah_view' : 'quran_sixteen_lines',
             ),
-            onPressed: () => setState(() {
-              _sixteenLineMode = !_sixteenLineMode;
-              _mushafPage = 0;
-              if (_mushafPageController.hasClients) {
-                _mushafPageController.jumpToPage(0);
+            onPressed: () {
+              final enableSixteenLineMode = !_sixteenLineMode;
+              if (enableSixteenLineMode) {
+                unawaited(_player.pause());
               }
-            }),
+              setState(() {
+                _sixteenLineMode = enableSixteenLineMode;
+                _mushafPage = 0;
+                if (_mushafPageController.hasClients) {
+                  _mushafPageController.jumpToPage(0);
+                }
+              });
+            },
             icon: Icon(
               _sixteenLineMode ? Icons.format_list_bulleted_rounded : Icons.menu_book_rounded,
             ),
