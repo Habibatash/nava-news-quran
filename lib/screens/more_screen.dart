@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app/app_controller.dart';
@@ -230,8 +234,8 @@ class _WorldClockScreenState extends State<WorldClockScreen> {
           for (final city in _cities)
             Card(
               child: Builder(builder: (context) {
-                final location = tzdata.getLocation(city.$3);
-                final cityNow = tzdata.TZDateTime.from(_now.toUtc(), location);
+                final location = tz.getLocation(city.$3);
+                final cityNow = tz.TZDateTime.from(_now.toUtc(), location);
                 return ListTile(
                   leading: const CircleAvatar(child: Icon(Icons.location_city_rounded)),
                   title: Text(Localizations.localeOf(context).languageCode == 'ps' ? city.$2 : city.$1),
