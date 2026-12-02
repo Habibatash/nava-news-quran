@@ -6,7 +6,7 @@ import '../features/messaging/chat_inbox_screen.dart';
 import 'categories_screen.dart';
 import 'home_screen.dart';
 import 'quran_screen.dart';
-import 'settings_screen.dart';
+import 'more_screen.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.controller});
@@ -28,7 +28,7 @@ class _AppShellState extends State<AppShell> {
       const CategoriesScreen(),
       const QuranScreen(),
       const ChatInboxScreen(),
-      SettingsScreen(controller: widget.controller),
+      MoreScreen(controller: widget.controller),
     ];
 
     return Scaffold(
@@ -58,9 +58,9 @@ class _AppShellState extends State<AppShell> {
             label: strings.get('messages'),
           ),
           NavigationDestination(
-            icon: const Icon(Icons.tune_outlined),
-            selectedIcon: const Icon(Icons.tune_rounded),
-            label: strings.get('settings'),
+            icon: const Icon(Icons.more_horiz_rounded),
+            selectedIcon: const Icon(Icons.more_rounded),
+            label: strings.get('more'),
           ),
         ],
       ),
