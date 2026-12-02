@@ -384,7 +384,7 @@ jobs:
         shell: bash
         run: |
           if [[ -n "$SUPABASE_URL" && -n "$SUPABASE_ANON_KEY" ]]; then
-            flutter build ios --simulator --release --no-codesign \
+            flutter build ios --simulator --no-codesign --debug \
               --dart-define="SUPABASE_URL=$SUPABASE_URL" \
               --dart-define="SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
           else
