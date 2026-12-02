@@ -35,6 +35,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   String _city = 'Kabul';
   String _country = 'Afghanistan';
   String _placeLabel = 'کابل';
+  double? _latitude;
+  double? _longitude;
+  bool _gpsLocation = false;
   bool _loading = true;
   bool _ramadanLoading = false;
   String? _error;
@@ -44,7 +47,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   @override
   void initState() {
     super.initState();
-    _loadDay();
+    _useGps();
   }
 
   Future<Map<String, dynamic>> _getJson(Uri uri) async {
@@ -57,16 +60,24 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
     return Map<String, dynamic>.from(decoded['data'] as Map);
   }
 
-  Uri _cityUri(String endpoint) =>
-      Uri.parse('$_api/$endpoint/${_date.day}-${_date.month}-${_date.year}')
-          .replace(queryParameters: {
-        'city': _city, 'country': _country, 'method': '1', 'school': '1',
+  Uri _dayUri() {
+    final date = '${_date.day}-${_date.month}-${_date.year}';
+    if (_gpsLocation && _latitude != null && _longitude != null) {
+      return Uri.parse('$_api/timings/$date').replace(queryParameters: {
+        'latitude': _latitude.toString(),
+        'longitude': _longitude.toString(),
+        'method': '1', 'school': '1',
       });
+    }
+    return Uri.parse('$_api/timingsByCity/$date').replace(queryParameters: {
+      'city': _city, 'country': _country, 'method': '1', 'school': '1',
+    });
+  }
 
   Future<void> _loadDay() async {
     setState(() { _loading = true; _error = null; });
     try {
-      final data = await _getJson(_cityUri('timingsByCity'));
+      final data = await _getJson(_dayUri());
       if (!mounted) return;
       setState(() => _timings = Map<String, dynamic>.from(data['timings'] as Map));
     } catch (_) {
@@ -98,17 +109,21 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
       final data = await _getJson(uri);
       if (!mounted) return;
       setState(() {
+        _latitude = position.latitude;
+        _longitude = position.longitude;
+        _gpsLocation = true;
         _timings = Map<String, dynamic>.from(data['timings'] as Map);
         _placeLabel = NavaStrings.of(context).get('current_location');
-        _city = 'GPS';
-        _country = 'GPS';
         _error = null;
       });
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(NavaStrings.of(context).get('location_error'))),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(NavaStrings.of(context).get('location_error'))),
+        );
+        await _loadDay();
+      }
     }
   }
 
@@ -141,6 +156,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
       _city = choice.$1;
       _country = choice.$2;
       _placeLabel = choice.$3;
+      _gpsLocation = false;
     });
     await _loadDay();
   }
@@ -148,10 +164,15 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   Future<void> _loadRamadan() async {
     setState(() => _ramadanLoading = true);
     try {
-      final uri = Uri.parse('$_api/hijriCalendarByCity/$_hijriYear/9')
-          .replace(queryParameters: {
-        'city': _city, 'country': _country, 'method': '1', 'school': '1',
-      });
+      final uri = _gpsLocation && _latitude != null && _longitude != null
+          ? Uri.parse('$_api/hijriCalendar/$_hijriYear/9').replace(queryParameters: {
+              'latitude': _latitude.toString(),
+              'longitude': _longitude.toString(),
+              'method': '1', 'school': '1',
+            })
+          : Uri.parse('$_api/hijriCalendarByCity/$_hijriYear/9').replace(queryParameters: {
+              'city': _city, 'country': _country, 'method': '1', 'school': '1',
+            });
       final data = await _getJson(uri);
       final days = (data['data'] as List<dynamic>? ?? const [])
           .map((item) => Map<String, dynamic>.from(item as Map))
