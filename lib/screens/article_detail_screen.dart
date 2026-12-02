@@ -39,7 +39,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
   @override
   void initState() {
     super.initState();
-    _comments = _social.fetchComments(widget.article.id);
+    _comments = _social.fetchComments(widget.article.id).timeout(const Duration(seconds: 8));
     _viewCount = widget.article.viewCount;
     _loadLikes();
     unawaited(_recordArticleView());
@@ -54,7 +54,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
 
   Future<void> _recordArticleView() async {
     try {
-      final count = await _news.recordArticleView(widget.article.id);
+      final count = await _news.recordArticleView(widget.article.id).timeout(const Duration(seconds: 6));
       if (mounted && count != null) setState(() => _viewCount = count);
     } catch (_) {
       // View tracking must never stop a reader from opening a story.
@@ -63,7 +63,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
 
   Future<void> _loadLikes() async {
     try {
-      final state = await _social.loadLikeState(widget.article.id);
+      final state = await _social.loadLikeState(widget.article.id).timeout(const Duration(seconds: 6));
       if (!mounted) return;
       setState(() {
         _liked = state.liked;
@@ -83,7 +83,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
     if (_socialLoading) return;
     setState(() => _socialLoading = true);
     try {
-      final liked = await _social.toggleLike(widget.article.id);
+      final liked = await _social.toggleLike(widget.article.id).timeout(const Duration(seconds: 8));
       if (mounted) {
         setState(() {
           _liked = liked;
@@ -106,7 +106,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
     if (text.isEmpty || _sendingComment) return;
     setState(() => _sendingComment = true);
     try {
-      await _social.submitComment(widget.article.id, text);
+      await _social.submitComment(widget.article.id, text).timeout(const Duration(seconds: 8));
       _commentController.clear();
       _commentFocus.unfocus();
       if (mounted) _message(NavaStrings.of(context).get('comment_pending'));
