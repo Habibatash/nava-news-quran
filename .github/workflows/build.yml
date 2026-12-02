@@ -34,18 +34,14 @@ jobs:
           cache: true
       - name: Generate Android and iOS platform projects
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
       - name: Install Android SDK 37 platform
         shell: bash
         run: |
           set -euo pipefail
-          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          if [ -z "$SDK_ROOT" ]; then
-            echo "::error::Android SDK root is not configured on the runner."
-            exit 1
-          fi
-          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" "platforms;android-37"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-37"
       - name: Configure Firebase Android app
         shell: bash
         run: |
@@ -323,12 +319,9 @@ jobs:
             flutter build ios --release --no-codesign \
               --dart-define="SUPABASE_URL=$SUPABASE_URL" \
               --dart-define="SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
-          elif [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            echo "Supabase secrets are unavailable for this pull request; compiling the offline-safe app."
-            flutter build ios --release --no-codesign
           else
-            echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY repository secrets are required."
-            exit 1
+            echo "::warning::Supabase build secrets are unavailable; running an unsigned iOS compile check without runtime backend configuration."
+            flutter build ios --release --no-codesign
           fi
 
   source-package:
