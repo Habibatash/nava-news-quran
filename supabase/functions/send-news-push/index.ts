@@ -114,7 +114,16 @@ Deno.serve(async (request: Request) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const legacyServiceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  let serviceRoleKey = legacyServiceRoleKey;
+  if (!serviceRoleKey) {
+    try {
+      const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
+      serviceRoleKey = typeof secretKeys.default === "string" ? secretKeys.default : "";
+    } catch {
+      serviceRoleKey = "";
+    }
+  }
   const serviceAccountRaw = Deno.env.get("FIREBASE_SERVICE_ACCOUNT_JSON") ?? "";
   if (!supabaseUrl || !serviceRoleKey || !serviceAccountRaw) {
     return json({ error: "Required server secrets are not configured" }, 503);
