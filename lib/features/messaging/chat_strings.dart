@@ -45,6 +45,7 @@ class ChatStrings {
       'confirmation_resent': "د تایید پیغام د بیا لېږلو غوښتنه وشوه. Inbox او Spam وګورئ.",
       'email_delivery_note': "که ایمیل نه راځي، د NAVA مالک باید په Supabase کې خپل SMTP خدمت تنظیم کړي.",
       'resend_confirmation_error': "د تایید ایمیل بیا ونه لېږل شو. لږ وروسته بیا هڅه وکړئ.",
+      'refresh': "بیا تازه کول",
     },
     'fa': {
       'messages':'پیام‌ها','chat_setup':'راه‌اندازی ارتباط','chat_backend':'سرور گفتگو هنوز متصل نشده است.',
@@ -81,6 +82,7 @@ class ChatStrings {
       'confirmation_resent': "درخواست ارسال دوباره ایمیل تأیید ثبت شد. صندوق ورودی و هرزنامه را بررسی کنید.",
       'email_delivery_note': "اگر ایمیل نمی‌رسد، مالک NAVA باید سرویس SMTP سفارشی را در Supabase تنظیم کند.",
       'resend_confirmation_error': "ارسال دوباره ایمیل تأیید ناموفق بود. کمی بعد تلاش کنید.",
+      'refresh': "تازه‌سازی",
     },
     'en': {
       'messages':'Messages','chat_setup':'Messaging setup','chat_backend':'The messaging service is not connected yet.',
@@ -117,6 +119,7 @@ class ChatStrings {
       'confirmation_resent': "A new confirmation email was requested. Check Inbox and Spam.",
       'email_delivery_note': "If no email arrives, the NAVA owner must configure a custom SMTP provider in Supabase.",
       'resend_confirmation_error': "Could not request another confirmation email. Please try again later.",
+      'refresh': "Refresh",
     },
     'ar': {
       'messages':'الرسائل','chat_setup':'إعداد المراسلة','chat_backend':'خدمة المراسلة غير متصلة بعد.',
@@ -153,6 +156,7 @@ class ChatStrings {
       'confirmation_resent': "تم طلب إعادة إرسال رسالة التأكيد. تحقق من الوارد والرسائل غير المرغوب فيها.",
       'email_delivery_note': "إذا لم يصل البريد، فعلى مالك NAVA إعداد خدمة SMTP مخصصة في Supabase.",
       'resend_confirmation_error': "تعذرت إعادة طلب رسالة التأكيد. حاول مرة أخرى لاحقاً.",
+      'refresh': "تحديث",
     },
   };
 
