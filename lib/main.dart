@@ -44,6 +44,11 @@ Future<void> main() async {
         url: AppConfig.supabaseUrl,
         publishableKey: AppConfig.supabaseAnonKey,
       );
+      Supabase.instance.client.auth.onAuthStateChange.listen((state) {
+        if (state.event == AuthChangeEvent.passwordRecovery) {
+          AppConfig.passwordRecoveryPending = true;
+        }
+      });
       AppConfig.supabaseInitialized = true;
       AppConfig.supabaseStartupIssue = null;
     } catch (error) {

@@ -10,6 +10,7 @@ class AppConfig {
   /// Native callback used by Supabase email confirmation and recovery links.
   static const authRedirectUrl = 'com.nava.newsapp://auth-callback/';
 
+  static bool passwordRecoveryPending = false;
   static bool supabaseInitialized = false;
   static String? supabaseStartupIssue;
 

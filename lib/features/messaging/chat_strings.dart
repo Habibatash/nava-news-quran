@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../../l10n/nava_strings.dart';
 
 class ChatStrings {
   const ChatStrings(this.languageCode);
@@ -39,6 +40,7 @@ class ChatStrings {
       'play':'اورېدل','pause':'درول','message_error':'پیغام ونه لېږل شو. بیا هڅه وکړئ.',
       'member_only':'د پیغامونو لپاره حساب ته ننوتل اړین دي.','search_user':'کارن ونه موندل شو یا د غوښتنې منل یې بند کړي دي.',
       'conversation_actions':'د خبرو کړنې','close':'بندول'
+      'username_auto_note': 'ستاسو لپاره ځانګړی کارن‌نوم په اوتومات ډول جوړ شوی. د خلکو د موندلو لپاره د اړیکو غوښتنې فعالې کړئ.',
     },
     'fa': {
       'messages':'پیام‌ها','chat_setup':'راه‌اندازی ارتباط','chat_backend':'سرور گفتگو هنوز متصل نشده است.',
@@ -70,6 +72,7 @@ class ChatStrings {
       'play':'پخش','pause':'توقف','message_error':'پیام ارسال نشد. دوباره تلاش کنید.',
       'member_only':'برای گفتگو باید وارد حساب شوید.','search_user':'کاربر پیدا نشد یا دریافت درخواست را غیرفعال کرده است.',
       'conversation_actions':'عملیات گفتگو','close':'بستن'
+      'username_auto_note': 'یک نام کاربری ویژه به‌صورت خودکار ساخته شده است. برای قابل‌یافتن بودن، درخواست‌های ارتباط را فعال کنید.',
     },
     'en': {
       'messages':'Messages','chat_setup':'Messaging setup','chat_backend':'The messaging service is not connected yet.',
@@ -101,6 +104,7 @@ class ChatStrings {
       'play':'Play','pause':'Pause','message_error':'Message was not sent. Try again.',
       'member_only':'Sign in to use messaging.','search_user':'User not found or is not accepting requests.',
       'conversation_actions':'Chat actions','close':'Close'
+      'username_auto_note': 'A unique username was created automatically. Enable contact requests so others can find you.',
     },
     'ar': {
       'messages':'الرسائل','chat_setup':'إعداد المراسلة','chat_backend':'خدمة المراسلة غير متصلة بعد.',
@@ -132,8 +136,10 @@ class ChatStrings {
       'play':'تشغيل','pause':'إيقاف','message_error':'لم يتم إرسال الرسالة. حاول مرة أخرى.',
       'member_only':'سجّل الدخول لاستخدام المراسلة.','search_user':'لم يتم العثور على المستخدم أو أنه لا يستقبل الطلبات.',
       'conversation_actions':'إجراءات المحادثة','close':'إغلاق'
+      'username_auto_note': 'تم إنشاء اسم مستخدم فريد تلقائياً. فعّل طلبات التواصل ليتمكن الآخرون من العثور عليك.',
     },
   };
 
-  String get(String key) => _values[languageCode]?[key] ?? _values['en']?[key] ?? key;
+  String get(String key) => _values[languageCode]?[key] ?? NavaStrings(languageCode).get(key);
+  String errorMessage(Object error) => NavaStrings(languageCode).errorMessage(error);
 }

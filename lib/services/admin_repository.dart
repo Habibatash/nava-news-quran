@@ -10,10 +10,22 @@ class AdminRepository {
     return Supabase.instance.client;
   }
   User? get currentUser => AppConfig.supabaseInitialized ? Supabase.instance.client.auth.currentUser : null;
+  String? get currentUserId => currentUser?.id;
 
   Future<void> signIn({required String email, required String password}) async {
     await _client.auth.signInWithPassword(email: email.trim(), password: password);
   }
+  Future<void> sendPasswordRecovery(String email) async {
+    final value = email.trim();
+    if (!value.contains('@')) throw ArgumentError('A valid email address is required.');
+    await _client.auth.resetPasswordForEmail(value, redirectTo: AppConfig.authRedirectUrl);
+  }
+
+  Future<void> updatePassword(String password) async {
+    if (password.length < 8) throw ArgumentError('Password must be at least 8 characters.');
+    await _client.auth.updateUser(UserAttributes(password: password));
+  }
+
   Future<void> signOut() async => _client.auth.signOut();
 
   Future<String> currentRole() async {
@@ -22,6 +34,22 @@ class AdminRepository {
     final profile = await _client.from('user_profiles').select('role').eq('user_id', user.id).maybeSingle();
     final role = profile?['role'];
     return role is String ? role : 'reader';
+  }
+
+  Future<List<Map<String, dynamic>>> loadUserProfiles() async {
+    final rows = await _client.from('user_profiles')
+        .select('user_id,username,display_name,role,created_at')
+        .order('created_at', ascending: false).limit(300);
+    return rows.map((row) => Map<String, dynamic>.from(row)).toList(growable: false);
+  }
+
+  Future<void> updateUserRole({required String userId, required String role}) async {
+    final actor = currentUser;
+    if (actor == null) throw StateError('Authentication is required.');
+    if (await currentRole() != 'admin') throw StateError('Administrator permission is required.');
+    if (userId == actor.id) throw StateError('You cannot change your own role here.');
+    if (!{'reader', 'editor', 'admin'}.contains(role)) throw ArgumentError.value(role, 'role', 'Unsupported role.');
+    await _client.from('user_profiles').update({'role': role}).eq('user_id', userId);
   }
 
   Future<List<NewsCategory>> loadCategories() async {
