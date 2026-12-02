@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../app/app_controller.dart';
 import '../l10n/nava_strings.dart';
-import '../l10n/admin_strings.dart';
-import 'admin_screen.dart';
 import '../widgets/app_logo.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -14,7 +12,6 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = NavaStrings.of(context);
-    final adminStrings = AdminStrings.of(context);
     final theme = Theme.of(context);
     final language = Localizations.localeOf(context).languageCode;
 
@@ -43,18 +40,6 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 15),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.admin_panel_settings_outlined),
-              title: Text(adminStrings.get('admin_panel'), style: const TextStyle(fontWeight: FontWeight.w800)),
-              subtitle: Text(adminStrings.get('admin_sign_in_note')),
-              trailing: const Icon(Icons.chevron_left),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const AdminScreen()),
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
           _SettingsHeading(title: strings.get('language')),
           Card(
             child: Column(

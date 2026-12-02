@@ -22,7 +22,8 @@
 - د Supabase schema، RLS او د مدیر/اېډېټر رول بنسټ.
 - د قرآن آنلاین فهرست، د سورتونو عربي متن، د متن/آډیو د آیتونو د شمېر او ترتیب تایید، آنلاین تلاوت او د وروستي لوست ځای ساتل.
 - د NewsArticle او NewsCategory لپاره unit tests.
-- GitHub Actions د Android APK او د iOS بې‌لاسلیکه compile ازموینه.
+- GitHub Actions د Android APK، د iOS بې‌لاسلیکه compile ازموینه او د اصلي سرچینې ZIP جوړول.
+- د GPS له مخې د لمانځه ورځني وختونه، د ښار انتخاب او د هجري کال د رمضان جدول.
 
 ## محلي چلول
 اړتیاوې: Flutter stable او Dart SDK. د Android لپاره Android SDK؛ د iOS لپاره macOS او Xcode.
@@ -53,25 +54,28 @@ flutter run \
 
 د مدیر د لومړي حساب جوړولو طریقه:
 1. په Supabase Authentication > Users کې د خپل باوري برېښنالیک لپاره حساب جوړ کړئ.
-2. د هغه حساب UUID کاپي کړئ.
-3. په SQL Editor کې دا query اجرا کړئ، د UUID پر ځای خپل UUID ولیکئ:
+2. د هماغه حساب ایمیل په Supabase Auth کې تایید کړئ.
+3. په SQL Editor کې لاندې query اجرا کړئ؛ خپل دقیق Auth ایمیل د نمونې پر ځای ولیکئ:
 
 ```sql
-update public.user_profiles
+update public.user_profiles p
 set role = 'admin'
-where user_id = 'YOUR_AUTH_USER_UUID';
+from auth.users u
+where p.user_id = u.id
+  and lower(u.email) = lower('YOUR_LOGIN_EMAIL');
 ```
 
-وروسته د اپ Settings > News management ته لاړ شئ او په همدې حساب ننوتل وکړئ. یوازې `admin` او `editor` رولونه د منځپانګې مدیریت کولای شي؛ عام کارنان یوازې خپاره شوي خبرونه ویني. د تبصرو منظوري/ردول هم د همدې مدیر پینل له لارې کېږي.
+وروسته NAVA پرانیځئ او په کورپاڼه کې د لټون تر څنګ د مدیر آیکن ووهئ؛ د همدې Auth ایمیل او پټنوم په وسیله ننوځئ. که د اجازې پیغام ښکاره شي، په SQL Editor کې پورته query بیا اجرا کړئ او د ایمیل املا وګورئ. یوازې `admin` او `editor` رولونه د منځپانګې مدیریت کولای شي؛ عام کارنان یوازې خپاره شوي خبرونه ویني. د تبصرو منظوري/ردول هم د همدې مدیر پینل له لارې کېږي.
 
 د لیدنو شمېر د یوه اپ نصب لپاره د هر خبر یوه لیدنه په هره UTC ورځ حسابوي؛ IP پته، برېښنالیک او د کارونکي نوم د کتنو لپاره نه ساتل کېږي. د حذف عمل د تایید کړکۍ لري او تړلې تبصرې/لایکونه د ډیټابېس له cascade سره لرې کېږي.
 
-### Firebase Cloud Messaging (Android setup)
+### Firebase Cloud Messaging (Android and iOS setup)
 - د پروژې Android Firebase config د خصوصي Repository په Root کې د `google-services.json` په نوم ساتل کېږي.
 - GitHub Actions د package name `com.nava.nava_news_quran` تاییدوي، فایل د Build په وخت کې `android/app/google-services.json` ته کاپي کوي او Google Services Gradle plugin فعالوي.
 - په Flutter کې `firebase_core`، `firebase_messaging` او `flutter_local_notifications` کارول کېږي؛ د خبرتیاوو اجازه یوازې هغه وخت غوښتل کېږي چې کاروونکی د More برخې Notification switch فعال کړي.
-- د Android وسیله د `nava_news` FCM topic کې ګډون کوي. د واقعي اتومات Push لپاره لا هم باید د Firebase server credential په خوندي Supabase Edge Function Secret کې تنظیم شي او د published article event سره function ونښلول شي؛ د سرور private key په اپ یا ZIP کې مه ږدئ.
-- iOS لا بشپړ نه دی: د Firebase iOS app ثبت، `GoogleService-Info.plist`، Push Notifications capability او APNs authentication key ته اړتیا ده. تر دغو ګامونو iOS notifications مه فعال ګڼئ.
+- Android او iOS دواړه د `nava_news` FCM topic کې ګډون کولای شي، خو iOS یوازې د `GoogleService-Info.plist` او APNs تر تنظیم وروسته.
+- د خبر د خپرېدو اتومات Push لپاره `supabase/migrations/20261204_push_notifications.sql` اجرا، `send-news-push` Edge Function خپرول او د `articles` جدول Database Webhook جوړول اړین دي. بشپړ ګامونه په `FIREBASE_SETUP_PS.md` کې دي.
+- د Firebase Service Account private key یوازې په Supabase Edge Function Secret کې وساتئ؛ د موبایل اپ، GitHub سرچینې او ZIP برخه یې مه جوړوئ.
 
 ### د ایمیل تایید او د موبایل Deep Link
 - د NAVA د تایید callback: `com.nava.newsapp://auth-callback/`.
@@ -120,3 +124,9 @@ where user_id = 'YOUR_AUTH_USER_UUID';
 - د Android/iOS واقعي ازموینې او د Store لاسلیک.
 
 د پړاوونو تفصیلي نقشه: `docs/PROJECT_PLAN_PS.md`.
+
+
+## د لمانځه وختونه او رمضان
+- د «نور» په برخه کې د لمانځه وختونه شته. د GPS اجازې وروسته د موبایل اوسنی ځای اخلي؛ د ځای د ټاکلو لپاره د ښارونو لېست هم شته.
+- د محاسبې طریقه: Karachi (method 1) او Hanafi Asr (school 1). د خپل محل د جومات له تقویم سره یې پرتله کړئ.
+- د رمضان جدول د ټاکلي هجري کال لپاره د AlAdhan خدمت څخه ترلاسه کېږي؛ سحري د فجر او افطار د مغرب پر وخت ښودل کېږي.

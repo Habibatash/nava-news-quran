@@ -189,6 +189,8 @@ jobs:
               'android.permission.ACCESS_NETWORK_STATE',
               'android.permission.CHANGE_NETWORK_STATE',
               'android.permission.INTERNET',
+              'android.permission.ACCESS_COARSE_LOCATION',
+              'android.permission.ACCESS_FINE_LOCATION',
           ]
           for permission in permissions:
               node = f'<uses-permission android:name="{permission}" />'
@@ -282,6 +284,27 @@ jobs:
         run: flutter create --platforms=android,ios --org com.nava --project-name nava_news_quran .
       - name: Remove Flutter sample widget test
         run: rm -f test/widget_test.dart
+      - name: Configure Firebase iOS app (optional)
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GOOGLE_SERVICE_INFO_PLIST_BASE64" ]]; then
+            echo "::warning::GoogleService-Info.plist is not configured; iOS Firebase notifications will remain unavailable."
+            exit 0
+          fi
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > ios/Runner/GoogleService-Info.plist
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          path = Path('ios/Runner/GoogleService-Info.plist')
+          data = plistlib.loads(path.read_bytes())
+          expected = 'com.nava.navaNewsQuran'
+          if data.get('BUNDLE_ID') != expected:
+              raise SystemExit('Firebase iOS BUNDLE_ID mismatch. Expected ' + expected)
+          print('Firebase iOS configuration validated.')
+          PY
       - name: Add iOS media privacy messages
         run: |
           python3 - <<'PY'
@@ -293,6 +316,7 @@ jobs:
           data['CFBundleDisplayName'] = 'NAVA'
           data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
           data['NSMicrophoneUsageDescription'] = 'NAVA uses the microphone for voice messages and one-to-one audio calls.'
+          data['NSLocationWhenInUseUsageDescription'] = 'NAVA uses your location to calculate local prayer times.'
           callback = {
               'CFBundleURLName': 'com.nava.nava-news-quran.auth',
               'CFBundleTypeRole': 'Editor',
@@ -303,6 +327,49 @@ jobs:
               url_types.append(callback)
           with path.open('wb') as file:
               plistlib.dump(data, file)
+          PY
+      - name: Add iOS Push Notifications entitlement
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          
+          entitlements = Path('ios/Runner/Runner.entitlements')
+          entitlements.write_bytes(plistlib.dumps({'aps-environment': '$(APS_ENVIRONMENT)'}))
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          text = project.read_text()
+          for configuration in ('Debug', 'Release', 'Profile'):
+              marker = '/* ' + configuration + ' */ = {'
+              cursor = 0
+              while True:
+                  start = text.find(marker, cursor)
+                  if start < 0:
+                      break
+                  settings = text.find('buildSettings = {', start)
+                  end = text.find('name = ' + configuration + ';', settings)
+                  if settings < 0 or end < 0:
+                      cursor = start + len(marker)
+                      continue
+                  block = text[settings:end]
+                  if 'PRODUCT_BUNDLE_IDENTIFIER' not in block:
+                      cursor = end + len(configuration) + 8
+                      continue
+                  additions = []
+                  if 'CODE_SIGN_ENTITLEMENTS' not in block:
+                      additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
+                  if 'APS_ENVIRONMENT' not in block:
+                      value = 'development' if configuration == 'Debug' else 'production'
+                      additions.append('APS_ENVIRONMENT = ' + value + ';')
+                  if additions:
+                      insert_at = settings + len('buildSettings = {')
+                      text = text[:insert_at] + '\n\t\t\t\t' + '\n\t\t\t\t'.join(additions) + text[insert_at:]
+                      end += sum(len(line) + 5 for line in additions)
+                  cursor = end + len(configuration) + 8
+          if text.count('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;') < 3:
+              raise SystemExit('Could not configure Runner APNs entitlements in all build configurations')
+          project.write_text(text)
+          print('iOS APNs entitlement configured for Debug/Release/Profile.')
           PY
       - name: Resolve packages
         run: flutter pub get
@@ -355,6 +422,8 @@ jobs:
               'android.permission.ACCESS_NETWORK_STATE',
               'android.permission.CHANGE_NETWORK_STATE',
               'android.permission.INTERNET',
+              'android.permission.ACCESS_COARSE_LOCATION',
+              'android.permission.ACCESS_FINE_LOCATION',
           ]
           for permission in permissions:
               if permission not in text:
@@ -395,6 +464,7 @@ jobs:
           data['CFBundleDisplayName'] = 'NAVA'
           data['NSPhotoLibraryUsageDescription'] = 'NAVA lets editors choose a cover image for a news article.'
           data['NSMicrophoneUsageDescription'] = 'NAVA uses the microphone for voice messages and one-to-one audio calls.'
+          data['NSLocationWhenInUseUsageDescription'] = 'NAVA uses your location to calculate local prayer times.'
           callback = {
               'CFBundleURLName': 'com.nava.nava-news-quran.auth',
               'CFBundleTypeRole': 'Editor',
@@ -405,6 +475,49 @@ jobs:
               url_types.append(callback)
           with plist_path.open('wb') as handle:
               plistlib.dump(data, handle)
+          PY
+      - name: Add iOS Push Notifications entitlement to source package
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          
+          entitlements = Path('ios/Runner/Runner.entitlements')
+          entitlements.write_bytes(plistlib.dumps({'aps-environment': '$(APS_ENVIRONMENT)'}))
+          project = Path('ios/Runner.xcodeproj/project.pbxproj')
+          text = project.read_text()
+          for configuration in ('Debug', 'Release', 'Profile'):
+              marker = '/* ' + configuration + ' */ = {'
+              cursor = 0
+              while True:
+                  start = text.find(marker, cursor)
+                  if start < 0:
+                      break
+                  settings = text.find('buildSettings = {', start)
+                  end = text.find('name = ' + configuration + ';', settings)
+                  if settings < 0 or end < 0:
+                      cursor = start + len(marker)
+                      continue
+                  block = text[settings:end]
+                  if 'PRODUCT_BUNDLE_IDENTIFIER' not in block:
+                      cursor = end + len(configuration) + 8
+                      continue
+                  additions = []
+                  if 'CODE_SIGN_ENTITLEMENTS' not in block:
+                      additions.append('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;')
+                  if 'APS_ENVIRONMENT' not in block:
+                      value = 'development' if configuration == 'Debug' else 'production'
+                      additions.append('APS_ENVIRONMENT = ' + value + ';')
+                  if additions:
+                      insert_at = settings + len('buildSettings = {')
+                      text = text[:insert_at] + '\n\t\t\t\t' + '\n\t\t\t\t'.join(additions) + text[insert_at:]
+                      end += sum(len(line) + 5 for line in additions)
+                  cursor = end + len(configuration) + 8
+          if text.count('CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;') < 3:
+              raise SystemExit('Could not configure Runner APNs entitlements in all build configurations')
+          project.write_text(text)
+          print('iOS APNs entitlement configured for Debug/Release/Profile.')
           PY
       - name: Resolve Flutter dependencies and lock versions
         run: flutter pub get
