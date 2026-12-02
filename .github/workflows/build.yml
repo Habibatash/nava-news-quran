@@ -269,7 +269,7 @@ jobs:
           retention-days: 30
 
   ios-check:
-    name: iOS compile check (unsigned)
+    name: iOS simulator compile check (unsigned)
     runs-on: macos-latest
     steps:
       - name: Checkout source
@@ -377,14 +377,14 @@ jobs:
         run: dart run flutter_launcher_icons
       - name: Run NAVA tests
         run: flutter test --reporter expanded
-      - name: Compile iOS without signing with Supabase configuration
+      - name: Compile iOS simulator without signing with Supabase configuration
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         shell: bash
         run: |
           if [[ -n "$SUPABASE_URL" && -n "$SUPABASE_ANON_KEY" ]]; then
-            flutter build ios --release --no-codesign \
+            flutter build ios --simulator --release --no-codesign \
               --dart-define="SUPABASE_URL=$SUPABASE_URL" \
               --dart-define="SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
           else
