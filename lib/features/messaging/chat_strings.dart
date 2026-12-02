@@ -39,7 +39,7 @@ class ChatStrings {
       'call_turn_note':'د غږیز زنګ د باوري کار لپاره د سرور د TURN معلومات هم تنظیمول اړین دي.',
       'play':'اورېدل','pause':'درول','message_error':'پیغام ونه لېږل شو. بیا هڅه وکړئ.',
       'member_only':'د پیغامونو لپاره حساب ته ننوتل اړین دي.','search_user':'کارن ونه موندل شو یا د غوښتنې منل یې بند کړي دي.',
-      'conversation_actions':'د خبرو کړنې','close':'بندول'
+      'conversation_actions':'د خبرو کړنې','close':'بندول',
       'username_auto_note': 'ستاسو لپاره ځانګړی کارن‌نوم په اوتومات ډول جوړ شوی. د خلکو د موندلو لپاره د اړیکو غوښتنې فعالې کړئ.',
     },
     'fa': {
@@ -71,7 +71,7 @@ class ChatStrings {
       'call_turn_note':'برای تماس صوتی پایدار باید اطلاعات سرور TURN نیز تنظیم شود.',
       'play':'پخش','pause':'توقف','message_error':'پیام ارسال نشد. دوباره تلاش کنید.',
       'member_only':'برای گفتگو باید وارد حساب شوید.','search_user':'کاربر پیدا نشد یا دریافت درخواست را غیرفعال کرده است.',
-      'conversation_actions':'عملیات گفتگو','close':'بستن'
+      'conversation_actions':'عملیات گفتگو','close':'بستن',
       'username_auto_note': 'یک نام کاربری ویژه به‌صورت خودکار ساخته شده است. برای قابل‌یافتن بودن، درخواست‌های ارتباط را فعال کنید.',
     },
     'en': {
@@ -103,7 +103,7 @@ class ChatStrings {
       'call_turn_note':'Reliable voice calls also require TURN server settings on the backend.',
       'play':'Play','pause':'Pause','message_error':'Message was not sent. Try again.',
       'member_only':'Sign in to use messaging.','search_user':'User not found or is not accepting requests.',
-      'conversation_actions':'Chat actions','close':'Close'
+      'conversation_actions':'Chat actions','close':'Close',
       'username_auto_note': 'A unique username was created automatically. Enable contact requests so others can find you.',
     },
     'ar': {
@@ -135,7 +135,7 @@ class ChatStrings {
       'call_turn_note':'تتطلب المكالمات الصوتية الموثوقة أيضاً إعدادات خادم TURN في الخلفية.',
       'play':'تشغيل','pause':'إيقاف','message_error':'لم يتم إرسال الرسالة. حاول مرة أخرى.',
       'member_only':'سجّل الدخول لاستخدام المراسلة.','search_user':'لم يتم العثور على المستخدم أو أنه لا يستقبل الطلبات.',
-      'conversation_actions':'إجراءات المحادثة','close':'إغلاق'
+      'conversation_actions':'إجراءات المحادثة','close':'إغلاق',
       'username_auto_note': 'تم إنشاء اسم مستخدم فريد تلقائياً. فعّل طلبات التواصل ليتمكن الآخرون من العثور عليك.',
     },
   };
