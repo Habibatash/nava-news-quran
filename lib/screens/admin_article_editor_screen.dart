@@ -216,7 +216,7 @@ class _AdminArticleEditorScreenState extends State<AdminArticleEditorScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(snapshot.AdminStrings.of(context).errorMessage(error), textAlign: TextAlign.center),
+                child: Text(strings.errorMessage(snapshot.error!), textAlign: TextAlign.center),
               ),
             );
           }

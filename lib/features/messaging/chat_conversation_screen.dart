@@ -346,7 +346,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (snapshot.hasError) {
-                  return Center(child: Text(snapshot.ChatStrings.of(context).errorMessage(error)));
+                  return Center(child: Text(strings.errorMessage(snapshot.error!)));
                 }
                 final messages = snapshot.data ?? const <ChatMessage>[];
                 if (messages.isEmpty) {
