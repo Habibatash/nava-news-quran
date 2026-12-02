@@ -96,6 +96,7 @@ class NavaStrings {
       'notifications_device_enabled': "دا وسیله د خبرتیاوو له ډلې سره ونښلول شوه. د خبرونو رارسېدو لپاره د سرور Push برخه هم باید فعاله وي.",
       'notifications_device_ready': "د دې وسیلې ګډون فعالولای شئ؛ د سرور د خبرونو لېږلو تنظیم هم اړین دی.",
       'notifications_setup_required': "د دې وسیلې Firebase تنظیم بشپړ نه دی. د Android یا iPhone تنظیمات وګورئ.",
+      'gregorian_date': "میلادي نېټه",
     },
     'fa': {
       'notifications_enabled': 'اعلان‌های خبر فعال شد.',
@@ -184,6 +185,7 @@ class NavaStrings {
       'notifications_device_enabled': "این دستگاه به گروه اعلان‌ها متصل شد. برای دریافت خبرها، ارسال Push از سرور نیز باید فعال باشد.",
       'notifications_device_ready': "می‌توانید اشتراک این دستگاه را فعال کنید؛ تنظیم ارسال خبر از سرور نیز لازم است.",
       'notifications_setup_required': "تنظیم Firebase این دستگاه کامل نیست. تنظیمات Android یا iPhone را بررسی کنید.",
+      'gregorian_date': "تاریخ میلادی",
     },
     'en': {
       'notifications_enabled': 'News notifications are enabled.',
@@ -272,6 +274,7 @@ class NavaStrings {
       'notifications_device_enabled': "This device joined the news topic. Server-side push delivery must also be configured before news alerts arrive.",
       'notifications_device_ready': "You can enable this device's subscription. Server-side news delivery must also be configured.",
       'notifications_setup_required': "Firebase is not configured for this device. Check the Android or iPhone setup.",
+      'gregorian_date': "Gregorian date",
     },
     'ar': {
       'notifications_enabled': 'تم تفعيل إشعارات الأخبار.',
@@ -360,6 +363,7 @@ class NavaStrings {
       'notifications_device_enabled': "تم ربط هذا الجهاز بمجموعة الإشعارات. يجب أيضاً إعداد إرسال Push من الخادم لوصول الأخبار.",
       'notifications_device_ready': "يمكنك تفعيل اشتراك هذا الجهاز؛ كما يلزم إعداد إرسال الأخبار من الخادم.",
       'notifications_setup_required': "لم يكتمل إعداد Firebase لهذا الجهاز. تحقق من إعدادات Android أو iPhone.",
+      'gregorian_date': "التاريخ الميلادي",
     },
   };
 
