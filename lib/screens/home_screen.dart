@@ -112,12 +112,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           letterSpacing: 1.5,
                         ),
                       ),
-                      Text(
-                        strings.get('about_note'),
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
                     ],
                   ),
                 ),
