@@ -87,7 +87,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
       if (mounted) {
         setState(() {
           _liked = liked;
-          _likeCount = (_likeCount + (liked ? 1 : -1)).clamp(0, 1 << 31);
+          _likeCount = (_likeCount + (liked ? 1 : -1)).clamp(0, 1 << 31).toInt();
         });
       }
     } catch (_) {
